@@ -482,3 +482,14 @@ main.press-read h1.press-t{position:static;width:auto;height:auto;overflow:visib
 .projets .card .card-text .ps-desc,.ps-text .ps-desc{margin:10px 0 0}
 .projets .card .card-text .yr,.ps-text .yr{margin:0}
 }
+/* Mode « carte seule » : la page projet est affichée dans un cadre sur Projets et l'accueil */
+html.embed header,html.embed footer,html.embed dialog,html.embed .cartlink{display:none!important}
+html.embed main>*:not(:has(.carte)):not(.carte){display:none!important}
+html.embed main>.story>*:not(:has(.carte)){display:none!important}
+html.embed .cc-sec>*:not(.carte){display:none!important}
+html.embed body,html.embed main{padding:0!important;margin:0!important;max-width:none!important;overflow:hidden}
+html.embed main section.carte{position:fixed!important;inset:0;height:100vh!important;max-height:none!important;min-height:0!important;width:100%!important;max-width:none!important;margin:0!important;border-radius:0}
+.mapframe{display:none}
+@media(min-width:761px){
+.mapframe{display:block;flex:1 1 0;min-height:280px;width:100%;border:0;background:#dfe8ea}
+}
