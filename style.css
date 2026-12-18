@@ -471,3 +471,14 @@ main.press-read h1.press-t{position:static;width:auto;height:auto;overflow:visib
 .thumbs img{aspect-ratio:4/5}
 .thumbs img:nth-child(n+3){display:none}
 }
+/* Ajustement : les photos remplissent toute la hauteur au-dessus du texte, texte très resserré en bas */
+@media(min-width:761px){
+.projets .card .card-text,.ps-panel .ps-text{gap:16px}
+.thumbs{display:block;position:relative;flex:1 1 0;min-height:0}
+.thumbs img{position:absolute;top:0;height:100%;width:calc(50% - 7px);aspect-ratio:auto}
+.thumbs img:nth-child(1){left:0}
+.thumbs img:nth-child(2){left:calc(50% + 7px)}
+.projets .card .card-text h2,.ps-text h3{margin:0 0 6px}
+.projets .card .card-text .ps-desc,.ps-text .ps-desc{margin:10px 0 0}
+.projets .card .card-text .yr,.ps-text .yr{margin:0}
+}
