@@ -464,3 +464,10 @@ main.press-read h1.press-t{position:static;width:auto;height:auto;overflow:visib
 .projets .card .card-text .thumbs img,.ps-text .thumbs img{margin:0;transition:none}
 .ps-panel{align-items:stretch}
 }
+/* Ajustement : deux photos plus grandes, texte resserré en bas comme avant */
+@media(min-width:761px){
+.projets .card .card-text,.ps-panel .ps-text{justify-content:flex-end;gap:22px}
+.thumbs{grid-template-columns:repeat(2,1fr);gap:14px}
+.thumbs img{aspect-ratio:4/5}
+.thumbs img:nth-child(n+3){display:none}
+}
