@@ -143,3 +143,21 @@
   }
   setInterval(function(){ if(tries<8) check(); },1500);
 })();
+
+/* Accueil (ordinateur) : la photo défile plus lentement que la page */
+(function(){
+  var sec=document.querySelector('.hero-photo'); if(!sec) return;
+  var img=sec.querySelector('img'); if(!img) return;
+  var mq=window.matchMedia('(min-width:761px)'), ticking=false;
+  function update(){
+    ticking=false;
+    if(!mq.matches){ img.style.transform=''; return; }
+    var h=sec.offsetHeight, max=h*0.35;
+    var y=Math.min(Math.max(window.scrollY,0),h);
+    img.style.transform='translate3d(0,'+(-(y/h)*max).toFixed(1)+'px,0)';
+  }
+  function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',onScroll);
+  update();
+})();
