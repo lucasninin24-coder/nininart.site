@@ -455,3 +455,12 @@ main.press-read h1.press-t{position:static;width:auto;height:auto;overflow:visib
 .projets .card .card-text .yr{display:block;margin:0}
 .projets .card .card-text .ps-desc{display:block}
 }
+/* Ordinateur : petites photos au-dessus du texte, à côté de la grande photo (Projets et « Dernier projet ») */
+.thumbs{display:none}
+@media(min-width:761px){
+.projets .card .card-text,.ps-panel .ps-text{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;gap:28px}
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.thumbs img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#1C1C1C}
+.projets .card .card-text .thumbs img,.ps-text .thumbs img{margin:0;transition:none}
+.ps-panel{align-items:stretch}
+}
