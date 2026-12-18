@@ -1,0 +1,1520 @@
+[
+ {
+  "id": "offrandes-numeriques",
+  "wixId": "afa06fdf-6689-4344-bf38-44b5e2f2811f",
+  "name": "Offrandes Numériques",
+  "price": 45.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_9a3df9dcc8f144b0b5e625216ceefac6~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_9857ea35650e4b98953638b2dd4cea1b~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_c13c17a6356042408b58449f3c4fc8d0~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_c7e72de652da4bbc95d47e0838411e82~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_25ea693b7fdf42f98fe8d15b30a89f24~mv2.jpeg"
+  ],
+  "description": "Sérigraphie du croquis de la fresque CEREMONIA de novembre.\n30 x 40 cm. \n20 exemplaires signés et numérotes.",
+  "created": "2026-12-05",
+  "stock": 20
+ },
+ {
+  "id": "le-silence",
+  "wixId": "2a87eadc-096f-442d-aaaf-34e361fa748a",
+  "name": "Le silence",
+  "price": 750.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_7fb711234fc943c3bc95bb4e69e11ce4~mv2.jpeg"
+  ],
+  "description": "Peinture à l’huile sur bois toilé.\nCadre ancien.\n50 x 40 cm encadré.",
+  "created": "2026-11-16",
+  "stock": 1
+ },
+ {
+  "id": "chakana-la-collection",
+  "wixId": "3bb90c5d-b9b0-4150-8fe0-02a9e62c6669",
+  "name": "Chakana - Support + 12 sérigraphies",
+  "price": 360.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_7116334642b84fb9b0e260ebfe6accd2~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_8ffedb1cc48e473fbe50981630f3aaab~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_cf128c0de82a4887ba69d022de068d77~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_5fa16aa5561b4ab5b6bfdd2fef76db5d~mv2.jpeg"
+  ],
+  "description": "Support en bois aimanté + 12 illustrations en serigraphie.\nUne œuvre évolutive qui se construite pendant un an. Après chaque peinture dans l’espace publique, une nouvelle ilustración intègre la collection.\nTu recevras le support en bois ainsi qu’une serigraphie par mois pendant les 12 mois du projet CEREMONIA.\nSupport en bois: 50 x 50 cm.\nSérigraphies sur bois toilé: 10 x 10 cm. \nLa livraison est offerte en France.",
+  "created": "2026-09-28",
+  "stock": null
+ },
+ {
+  "id": "septembre-kulla-raymi",
+  "wixId": "bb137a15-5312-4426-9d43-04bc14ecdf99",
+  "name": "Sérigraphie individuelle - Septembre",
+  "price": 35.0,
+  "available": true,
+  "visible": false,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_65821afd413f457986b33a9f0f0ed8b2~mv2.jpeg"
+  ],
+  "description": "Serigraphie sur bois toilé.\n10 x 10 cm.",
+  "created": "2026-09-27",
+  "stock": null
+ },
+ {
+  "id": "chakana-le-support",
+  "wixId": "81a24587-437f-450d-b656-9ca0e17dc44d",
+  "name": "Chakana - Le Support",
+  "price": 120.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c4da6d95c0494848ba787e9092f4b9c6~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_527436431bd642d6bc623ff594bb1c2c~mv2.jpeg"
+  ],
+  "description": "Support en bois aimanté, vêtu d’un placage de feuille de bois naturel nourri à l’huile de lin.\n50 x 50 cm.",
+  "created": "2026-09-27",
+  "stock": 1
+ },
+ {
+  "id": "contrastes",
+  "wixId": "1e3dbe84-d019-95a1-6656-e0aafd82d618",
+  "name": "Contrastes",
+  "price": 550.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_6cfa68efe98a48ce881b9a54a0b0f528~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur toile.\n20 x 30 cm.\n2025",
+  "created": "2025-11-29",
+  "stock": 1
+ },
+ {
+  "id": "condor",
+  "wixId": "52f5b4c5-1204-f86a-1661-f19f0487dbf6",
+  "name": "Condor",
+  "price": 900.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_0924bf7ef0f34faeac9bd4e56cb87870~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur toile.\n40 x 50 cm.\n2025.",
+  "created": "2025-11-29",
+  "stock": 1
+ },
+ {
+  "id": "la-camazotza-deesse-chauve-souris",
+  "wixId": "690ceccb-33e1-555a-f3e5-5ddb447215e3",
+  "name": "La Camazotza – Déesse Chauve-souris",
+  "price": 40.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_baf3cbed7d334e47b3482e6dd20e0ef2~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_eaacc30f23a94f1ea39b1a20c956773c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_bda9573e77644899a9753bb9cbb7b184~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_875fc366cf854307a17582ed3037fc60~mv2.jpg"
+  ],
+  "description": "Collaboration avec Noty-Aroz\nDigigraphie en édition limitée\nNumérotés & signés par les 2 artistes\n2 versions – 50 exemplaires chacune⁠\nPapier satiné 180g\nFormat Standard A2 (58,4x42cm)",
+  "created": "2025-10-07",
+  "stock": 24
+ },
+ {
+  "id": "la-chola",
+  "wixId": "7d456036-117f-c881-8377-1ac4ed48f817",
+  "name": "La Chola",
+  "price": 1900.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_fabb3b9df2574c6a8dfc28ebd6598e29~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_64856d1e82ba4435a9e6994fbba84c68~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_2d5a5ac7862a4552b25c5777a8a08b89~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur toile\nEncadrée dans caisse américaine bois brut\n80 x 100 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "l-eau",
+  "wixId": "f5b107cd-d619-2027-3117-7bbf56d4b076",
+  "name": "L’Eau",
+  "price": 1900.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c7a6fe694c034acf8d8087fb102c2454~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_98ec2ed03e744f3b91b7a814d513f46d~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_29853bfd11fd4bc9aa8a5db0f01baa3b~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur toile\nEncadrée dans caisse américaine bois brut\n80 x 100 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "les-racines",
+  "wixId": "e7b8af7b-c375-4555-4a6b-cce5ae9c2cb9",
+  "name": "Les Racines",
+  "price": 1500.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_ac60c3557c24499b942ba48313a469b7~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_ccf2c6e6b8b14770835129e556912f1f~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_445e5e71acd643b2aa36374ef163ee45~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur toile\nEncadrée dans caisse américaine bois brut\n60 x 81 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "fragment-08",
+  "wixId": "4f0e3de0-064a-8ce1-bf46-4fe53d933cab",
+  "name": "Fragment 08",
+  "price": 250.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_e5f15c4d11d24f61949d6bf1de96ce2a~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur papier 300 grammes.\nEncadrée\n21 x 29,7 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "fragment-06",
+  "wixId": "2d90c25c-14c9-cb83-b7b2-21c4634c3fa1",
+  "name": "Fragment 06",
+  "price": 250.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_39dc28b07e4f4baa92935bbb88cf9df2~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur papier 300 grammes.\nEncadrée\n21 x 29,7 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "fragment-05",
+  "wixId": "b559db5c-c773-e5f6-4394-36a0234b254c",
+  "name": "Fragment 05",
+  "price": 250.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_9167118042d5446b8d85adb75cfbaa7e~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur papier 300 grammes.\nEncadrée\n21 x 29,7 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "fragment-03",
+  "wixId": "f66330b3-5465-b695-a208-583119301c7a",
+  "name": "Fragment 03",
+  "price": 250.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_abe01426935e4d1abb3364f224309cc1~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur papier 300 grammes.\nEncadrée\n21 x 29,7 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "fragment-02",
+  "wixId": "f3e8bf75-c8d9-4d60-45a6-102635f1d9f1",
+  "name": "Fragment 02",
+  "price": 250.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_2ea5557d73ed4c9295ae398625130bcb~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur papier 300 grammes.\nEncadrée\n21 x 29,7 cm.",
+  "created": "2025-07-05",
+  "stock": 1
+ },
+ {
+  "id": "affiche-chroniques-de-resistances",
+  "wixId": "5cc60d00-7a75-b173-97b3-7b24156be3fb",
+  "name": "Affiche Chroniques de Résistances",
+  "price": 60.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_2745ec7a7f1347d59c15e72e1edb7d39~mv2.png"
+  ],
+  "description": "Sérigraphie sur papier 250g\nTâchée au café\nLimitées à 29 exemplaires.\n50 x 65 cm.",
+  "created": "2025-07-05",
+  "stock": 10
+ },
+ {
+  "id": "chroniques-de-resistances",
+  "wixId": "cfe52643-7a1f-b23b-ba9a-57b56bf576e3",
+  "name": "Chroniques de Résistances",
+  "price": 20.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_a444b615827f421e822563e4574316cc~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_7cd1ecc3fbcd42ddb7d1f344ae362aa9~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_4e084a0a4127467b97f4452de4aba3e7~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_b05241702b10411bad7f8e765f74b5f6~mv2.png"
+  ],
+  "description": "Chroniques de Résistances – Première édition\nConçue entre septembre 2024 et mars 2025 en Amérique latine,\nÉdition réalisée à La Cale – Imprimée par Les Perroquets à Montrouge.\n50 exemplaires – Avril 2025.\n.\nAu fil de mes voyages à travers l'Amérique latine, je cherche à comprendre et à capturer l'âme de ce continent, marqué par son histoire et les luttes contemporaines.\nDu Mexique à l'Argentine, chaque étape de ce périple est une rencontre avec la mémoire des peuples, un témoignage vivant de la résistance qui traverse le temps.",
+  "created": "2025-04-10",
+  "stock": 34
+ },
+ {
+  "id": "10-memoire-collective",
+  "wixId": "6d1514bb-e1f3-ec83-0851-40a9d5b1cbdd",
+  "name": "10. Mémoire collective",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_a2a234c736d8489999873867f840ca2e~mv2.png"
+  ],
+  "description": "Linogravure sur papier 300 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Paris Mars 2025.\n.\nEntre les murmures des montagnes et les souffles des vents, l’Amérique latine abrite une force intemporelle : celle de la résistance et de la préservation des identités face aux tentatives d’effacement et d’exploitation. Des rues colorées de Oaxaca aux sommets sacrés des Andes, des rives du Titicaca aux marchés boliviens, chaque peuple porte en lui l’héritage de luttes ancestrales et la fierté de ses racines. Cette mémoire collective ne se limite pas au passé ; elle nourrit les combats d’aujourd’hui, rappelant que la justice, la liberté et le respect des cultures sont des conquêtes perpétuelles. Dans un monde en mutation, ces voix porteuses de traditions résonnent encore, nous invitant à repenser notre rapport à l’histoire, à la nature et aux sociétés que nous construisons.",
+  "created": "2025-04-03",
+  "stock": 10
+ },
+ {
+  "id": "08-09-miroir-du-passe-i-ii",
+  "wixId": "e9fb85c6-16e4-b238-c1cc-244ed06f5b2d",
+  "name": "08 / 09. Miroir du Passé",
+  "price": 60.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_db8d41d45ab7475b9147c705b80d5be5~mv2.png"
+  ],
+  "description": "Linogravure sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Cordoba, Argentine. Janvier 2025.\n.\nDans le nord de l’Argentine, un miroir du passé nous renvoie l’image de Potosí, où l’exploitation des ressources a appauvri les communautés locales tout en enrichissant des empires lointains. Aujourd’hui, avec l’extraction du lithium, une nouvelle quête des ressources semble reproduire les mêmes injustices. Les peuples indigènes se lèvent avec détermination pour défendre leurs terres, leur culture et leur mode de vie face à cette exploitation. Ils exigent un développement qui ne sacrifie ni l’environnement ni leur avenir. Leur lutte est un appel à une gestion plus juste et durable des ressources naturelles, où respect de la nature et des droits humains vont de pair.",
+  "created": "2025-01-22",
+  "stock": 5
+ },
+ {
+  "id": "09-miroir-du-passe-ii",
+  "wixId": "ab1fa84d-504c-a3d9-acf6-8436e452d7d6",
+  "name": "09. Miroir du Passé II",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_9c76fd6ce2c9497cb7c7a316299092ba~mv2.png"
+  ],
+  "description": "Linogravure sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Cordoba, Argentine. Janvier 2025.\n.\nDans le nord de l’Argentine, un miroir du passé nous renvoie l’image de Potosí, où l’exploitation des ressources a appauvri les communautés locales tout en enrichissant des empires lointains. Aujourd’hui, avec l’extraction du lithium, une nouvelle quête des ressources semble reproduire les mêmes injustices. Les peuples indigènes se lèvent avec détermination pour défendre leurs terres, leur culture et leur mode de vie face à cette exploitation. Ils exigent un développement qui ne sacrifie ni l’environnement ni leur avenir. Leur lutte est un appel à une gestion plus juste et durable des ressources naturelles, où respect de la nature et des droits humains vont de pair.",
+  "created": "2025-01-22",
+  "stock": 5
+ },
+ {
+  "id": "miroir-du-passe-i",
+  "wixId": "90ab7c1f-31c2-5544-4ce9-31bb4c363cf2",
+  "name": "08. Miroir du Passé I",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c0cc8c99082b47c1bdfa47552e1b5b68~mv2.png"
+  ],
+  "description": "Linogravure sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Cordoba, Argentine. Janvier 2025.\n.\nDans le nord de l’Argentine, un miroir du passé nous renvoie l’image de Potosí, où l’exploitation des ressources a appauvri les communautés locales tout en enrichissant des empires lointains. Aujourd’hui, avec l’extraction du lithium, une nouvelle quête des ressources semble reproduire les mêmes injustices. Les peuples indigènes se lèvent avec détermination pour défendre leurs terres, leur culture et leur mode de vie face à cette exploitation. Ils exigent un développement qui ne sacrifie ni l’environnement ni leur avenir. Leur lutte est un appel à une gestion plus juste et durable des ressources naturelles, où respect de la nature et des droits humains vont de pair.",
+  "created": "2025-01-22",
+  "stock": 5
+ },
+ {
+  "id": "07-chola",
+  "wixId": "4f4bcd05-b81e-37dd-8098-71c0853de6dd",
+  "name": "07. Chola",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_3330e912970244c0aa44a3f3e201a9f5~mv2.png"
+  ],
+  "description": "Linogravure sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Puno, Pérou. Novembre 2024.\n.\nEn Bolivie, la chola est bien plus qu’une femme en jupe traditionnelle ; elle est un symbole vivant d’identité et de résistance. Sa tenue vestimentaire, née au XVIe siècle sous l’imposition coloniale, a été transformée au fil du temps en un emblème de fierté indigène et métisse.\nVictimes de discrimination et de racisme, les cholas ont fait de leur style un étendard de lutte, défiant les normes imposées et revendiquant des espaces auparavant interdits : la politique, le milieu académique, l’art et les médias.\nAujourd’hui, la chola porte non seulement les couleurs et les tissus de sa culture, mais aussi la force de générations qui ont résisté. À travers sa démarche, elle incarne la dignité et la lutte d’un peuple.",
+  "created": "2024-12-09",
+  "stock": 10
+ },
+ {
+  "id": "06-titicaca",
+  "wixId": "592631d4-b01a-0db6-25e4-d5e457502293",
+  "name": "06. Titicaca",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_b312429de19c47bd89cd64109e34d8e1~mv2.png"
+  ],
+  "description": "Linogravure sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Puno, Pérou. Novembre 2024.\n.\nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.\nToutefois, rassure-toi : si l'une de tes cartes venait à se perdre, je m'engage à te la réimprimer dès mon retour à Paris.\n.\nAu cœur du lac navigable le plus haut du monde, le majestueux Titicaca, berceau du soleil selon la mythologie andine et centre spirituel de la cosmovision quechua et aymara, se trouvent certaines des communautés les plus ancestrales d’Amérique du Sud. Ces communautés habitent ces terres depuis des millénaires, forgeant un lien unique avec leur environnement. Le lac, qui leur a servi de refuge naturel face aux invasions et aux menaces extérieures, leur a également offert subsistance, identité et protection. Dans cet équilibre sacré, les habitants ont préservé non seulement ce lieu, mais aussi des traditions, des savoirs et des modes de vie qui témoignent de leur résistance et de leur harmonie avec la nature.",
+  "created": "2024-11-21",
+  "stock": 10
+ },
+ {
+  "id": "05-apus-cusco",
+  "wixId": "51c45998-f9fc-bfe7-4ced-5af596452858",
+  "name": "05. Apus - Cusco",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_ef45dc75d2824b71b70aa93903b36e25~mv2.png"
+  ],
+  "description": "Linogravure sur papier 290 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Cusco, Pérou. Novembre 2024.\n.\nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.\nToutefois, rassure-toi : si l'une de tes cartes venait à se perdre, je m'engage à te la réimprimer dès mon retour à Paris.\n.\nDans la vision du monde inca, les montagnes, ou Apus, ne sont pas de simples reliefs géographiques, mais des entités sacrées, des esprits protecteurs qui veillent sur la vie de leur peuple. Cette cosmovision, transmise de génération en génération, inspire les peuples andins dans leur lutte contre les menaces extérieures qui pèsent sur leurs terres, telles que l’exploitation minière et la déforestation. C’est un héritage de résistance et de respect pour la nature qui reste profondément ancré dans le cœur et les pratiques des peuples andins.",
+  "created": "2024-11-11",
+  "stock": 10
+ },
+ {
+  "id": "03-04-reve-de-liberte-cuba",
+  "wixId": "f92450dd-deba-1474-8432-a4fa1f4c44d1",
+  "name": "03 / 04 Rêve de Liberté - Cuba",
+  "price": 60.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_e916c10039b744ed9f7000d18fe3fde7~mv2.png"
+  ],
+  "description": "Deux Linogravures sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Trinidad, Cuba, Octobre 2024.\n.\nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.\nToutefois, rassure-toi : si l'une de tes cartes venait à se perdre, je m'engage à te la réimprimer dès mon retour à Paris.\n.\nSur la plus grande île des Caraïbes, le soleil frappe aussi fort que l’histoire. Une histoire qui oscille sans cesse entre oppression, lutte et désir de liberté.\nCinq siècles de pillages et d’invasions ont forgé la personnalité d’un peuple qui s’est levé aux côtés des esclaves ainsi qu’en mémoire des Taïnos pour expulser les envahisseurs.\nUn peuple qui a travaillé dur, se sacrifiant pour ses idéaux de liberté\nUn peuple qui aujourd’hui ne se tait pas en voyant ces idéaux ternis par la même ambition qui a amené les colons sur ses terres.\nUn peuple qui, lorsqu’il le décide, frappe plus fort que l’histoire.",
+  "created": "2024-11-02",
+  "stock": 2
+ },
+ {
+  "id": "04-desir-de-liberte-ii-cuba",
+  "wixId": "cd1281ef-0b77-8015-d2c9-739c9982c18a",
+  "name": "04. Rêve de Liberté II - Cuba",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_4ba87a4b20e34d3baef5c8aecf6f3ae0~mv2.png"
+  ],
+  "description": "Linogravure sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Trinidad, Cuba, Octobre 2024.\n.\nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.\nToutefois, rassure-toi : si l'une de tes cartes venait à se perdre, je m'engage à te la réimprimer dès mon retour à Paris.\n.\nSur la plus grande île des Caraïbes, le soleil frappe aussi fort que l’histoire. Une histoire qui oscille sans cesse entre oppression, lutte et désir de liberté.\nCinq siècles de pillages et d’invasions ont forgé la personnalité d’un peuple qui s’est levé aux côtés des esclaves ainsi qu’en mémoire des Taïnos pour expulser les envahisseurs.\nUn peuple qui a travaillé dur, se sacrifiant pour ses idéaux de liberté\nUn peuple qui aujourd’hui ne se tait pas en voyant ces idéaux ternis par la même ambition qui a amené les colons sur ses terres.\nUn peuple qui, lorsqu’il le décide, frappe plus fort que l’histoire.",
+  "created": "2024-11-02",
+  "stock": 4
+ },
+ {
+  "id": "03-desir-de-liberte-i-cuba",
+  "wixId": "6323490d-1cba-3336-b5d9-e09ae1493a5f",
+  "name": "03. Rêve de Liberté I - Cuba",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c4820cfed8214281a842740eb3d6b770~mv2.png"
+  ],
+  "description": "Linogravure sur papier 250 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Trinidad, Cuba, Octobre 2024.\n.\nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.\nToutefois, rassure-toi : si l'une de tes cartes venait à se perdre, je m'engage à te la réimprimer dès mon retour à Paris.\n.\nSur la plus grande île des Caraïbes, le soleil frappe aussi fort que l’histoire. Une histoire qui oscille sans cesse entre oppression, lutte et désir de liberté.\nCinq siècles de pillages et d’invasions ont forgé la personnalité d’un peuple qui s’est levé aux côtés des esclaves ainsi qu’en mémoire des Taïnos pour expulser les envahisseurs.\nUn peuple qui a travaillé dur, se sacrifiant pour ses idéaux de liberté\nUn peuple qui aujourd’hui ne se tait pas en voyant ces idéaux ternis par la même ambition qui a amené les colons sur ses terres.\nUn peuple qui, lorsqu’il le décide, frappe plus fort que l’histoire.",
+  "created": "2024-11-02",
+  "stock": 5
+ },
+ {
+  "id": "02-la-resistance-oaxaca",
+  "wixId": "99c95395-3bbd-26b9-8bf1-fcd8e3372ff4",
+  "name": "02 La Résistance - Oaxaca",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_9edf0bbb83a9403bb08a1e560d7dd76f~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a9b2b928dc44445cb2a06e31bb99747a~mv2.jpg"
+  ],
+  "description": "Linogravure sur papier 200 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Oaxaca, septembre 2024.\n.\nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.\nToutefois, rassure-toi : si l'une de tes cartes venait à se perdre, je m'engage à te la réimprimer dès mon retour à Paris.\n.\nQuand on arrive à Oaxaca de Juárez, une phrase inscrite sur la montagne nous accueille : « Le respect du droit d’autrui signifie la paix ». En descendant ses ruelles étroites, au milieu des marchands ambulants et des passants, je remarque sur les façades colorées une multitude d'affiches, illustrations et peintures qui racontent l’histoire de ce peuple. Une histoire de résistance, de luttes et de victoires. Les Oaxaqueños ont toujours su préserver leur esprit de rébellion, depuis les invasions espagnoles jusqu’à aujourd’hui, se battant avec détermination pour revendiquer ce qu’ils estiment juste. Aujourd’hui, 417 des 570 municipalités fonctionnent en autogestion, un succès qui témoigne de leur persévérance. Pourtant, beaucoup reste à accomplir, et ils en sont bien conscients. Cette phrase inscrite sur la montagne nous rappelle qu’à Oaxaca, sans justice pour tous, il n’y aura de paix pour personne.",
+  "created": "2024-10-03",
+  "stock": 7
+ },
+ {
+  "id": "01-mexico",
+  "wixId": "4aa871bf-8e2b-492b-c209-b405abe9c218",
+  "name": "01 Les Racines - Ciudad de México",
+  "price": 35.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_e0144f4a4a2747119a7254633c97813a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_2e800c69e8c9478488eb220fc8bf7cb3~mv2.jpg"
+  ],
+  "description": "Linogravure sur papier 200 grammes.\n15 x 21 cm.\nSignés et numérotés.\nLimités à 29 exemplaires.\nFaites à Mexico, septembre 2024.\n.\nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.\nToutefois, rassure-toi : si l'une de tes cartes venait à se perdre, je m'engage à te la réimprimer dès mon retour à Paris.\n.\nAprès 10 jours à Mexico, ce qui m’a le plus marqué, c’est la revendication de leurs origines indigènes. Les symboles des différentes cultures ancestrales sont partout. En tant que Latino-américain, c’est émouvant de voir la mise en valeur de cette partie de notre identité que l’on a voulu enterrer il y a quelque temps. Cela me rappelle l’importance d’ancrer le passé dans le présent afin de construire un avenir plus éveillé.",
+  "created": "2024-09-20",
+  "stock": 6
+ },
+ {
+  "id": "fantasma",
+  "wixId": "8f46a1f0-c004-1c3e-a20b-34d7421df75a",
+  "name": "Fantasma",
+  "price": 450.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_5d451836d5b745348e90abbaf22c86c0~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur toile.\n24 x 30 cm.\nEncadré dans une caisse américaine en bois.",
+  "created": "2024-08-31",
+  "stock": 0
+ },
+ {
+  "id": "coffret-premium-cartes-post-coloni-ales",
+  "wixId": "09d98165-3a7c-45bd-1b18-bf57986c880e",
+  "name": "Coffret Premium Cartes Post(coloni)ales",
+  "price": 400.0,
+  "available": false,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_00e03c096b894752945ee7b91084884a~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_c1ddd9281ad24d6287061e827ec50cac~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_f6f452fa3bd849dcb051f67408a16cab~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_f0d4d3753cdd47769b2a03e6348a1e32~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_9033bb58af0f4a99adab441620a0470e~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_c7a7f4f1e88f4142bc61d24082adcf70~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_1a29722c06b2457e8753498d0641d44d~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_1df5bd1266c5464cb368abe927ed4f0c~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_e109cbb605014fc3b099e83c2000ffb1~mv2.png"
+  ],
+  "description": "Un projet de correspondance exclusif.\n \nUn périple de 5 mois à travers 5 pays d'Amérique Latine : le Mexique, Cuba, le Pérou, la Bolivie et l'Argentine.\n \nContenu du coffret :\nUne peinture originale format carte postale :\n réalisée au cours du voyage et envoyée à mon retour à Paris.\n\tUn coffret sérigraphié : réalisé à la main, il est parfait pour conserver précieusement toutes vos cartes postales.\n\tUne première carte postale exclusive en format A5 : envoyée depuis Paris pour débuter notre correspondance.\n\t10 cartes postales personnalisées, signées et numérotées : créées sur du papier d'art 250 g en format A5, elles s'inspireront de mes découvertes durant le voyage. Chaque carte sera envoyée au fur et à mesure de mes déplacements, accompagnée d'un message personnalisé écrit à la main.\n\tUn poster en édition limitée : réalisé à mon retour, il rassemblera des visuels du voyage et sera sérigraphié à la Cale, mon atelier de Montrouge.\n \n.\n \nChaque carte racontera l'histoire inspirante de la victoire post-coloniale d'un peuple d'Amérique latine découverte sur place. Les cartes seront créées et imprimées sur la route entre septembre 2024 et mars 2025, avec la technique de linogravure et au gré de mes découvertes. Elles seront envoyées à ton adresse personnelle par courrier.\n \nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire",
+  "created": "2024-08-26",
+  "stock": 0
+ },
+ {
+  "id": "coffret-cartes-post-coloni-ales",
+  "wixId": "10a934e8-db3f-694a-60c6-d343b23bc3e9",
+  "name": "Coffret Cartes Post(coloni)ales",
+  "price": 250.0,
+  "available": false,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_2087b266ecf5462598c4f982dd4e6308~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_a7b2bcb1f05c4abeb5c5bd5c1f8ff22f~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_21bfd42760b2426d8858ea591a05e17a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_04aed0356b83417e89433ea2cf250ed4~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_62ca3be4d7dd4f189dd2dabeea8cc6a3~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_c4d38f3a25f64a4aafe5a72f1e2eb393~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_136f6ac70f3f4f699b2a602023f7d3b3~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_f0faffaf2f6a4e4688aaae70d0c630f3~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_1851689fb2ec4d5692576bae41074aaf~mv2.png"
+  ],
+  "description": "Un projet de correspondance exclusif.\n \nUn périple de 5 mois à travers 5 pays d'Amérique Latine : le Mexique, Cuba, le Pérou, la Bolivie et l'Argentine.\n \nContenu du coffret :\n\tUn coffret sérigraphié : réalisé à la main, il est parfait pour conserver précieusement toutes vos cartes postales.\n\tUne première carte postale exclusive en format A5 : envoyée depuis Paris pour débuter notre correspondance.\n\t10 cartes postales personnalisées, signées et numérotées : créées sur du papier d'art 250 g en format A5, elles s'inspireront de mes découvertes durant le voyage. Chaque carte sera envoyée au fur et à mesure de mes déplacements, accompagnée d'un message personnalisé écrit à la main.\n\tUn poster en édition limitée : réalisé à mon retour, il rassemblera des visuels du voyage et sera sérigraphié à la Cale, mon atelier de Montrouge.\n \n.\n \nChaque carte racontera l'histoire inspirante de la victoire post-coloniale d'un peuple d'Amérique latine découverte sur place. Les cartes seront créées et imprimées sur la route entre septembre 2024 et mars 2025, avec la technique de linogravure et au gré de mes découvertes. Elles seront envoyées à ton adresse personnelle par courrier.\n \nLe délai de réception dépend des services de courrier de chaque pays. Il peut parfois être nécessaire de faire preuve de patience. Ceci d'autant plus que mes enquêtes vont peut-être me mener dans des contrées reculées.",
+  "created": "2024-08-26",
+  "stock": 0
+ },
+ {
+  "id": "vestigios-de-modernidad",
+  "wixId": "6b813624-3b16-bbc5-60a3-e562d8756a2b",
+  "name": "Vestigios de Modernidad",
+  "price": 1500.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_04ba27613fd3494a935555e4da0d3f9f~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_62fc698779cd44e1855c27aa2f83201f~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_5163bcde317548588dce88a424432abe~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_a293fe75d1d5415bb3de18774e071c57~mv2.jpeg"
+  ],
+  "description": "Peinture à l’huile sur toile de lin.\n60 x 80 cm.\nŒuvre unique.",
+  "created": "2024-07-07",
+  "stock": 1
+ },
+ {
+  "id": "nino-01-10",
+  "wixId": "e4a9acdb-5398-f90c-b4a4-5706752900e1",
+  "name": "Niño 01/10",
+  "price": 380.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_e8a397db93a54abe92a85b447b09b8b4~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_93a1212e6b3849309d82a1584023b3d4~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_cb7be2a13d574d838d24d913a8effb76~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_64f6b17b17df4446a586b87de3263073~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCrée en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 1
+ },
+ {
+  "id": "nino-02-10",
+  "wixId": "76f4cebc-bd8b-b9d2-f07e-130752509f67",
+  "name": "Niño 02/10",
+  "price": 380.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_6d9921e1fc614ed7843bfa53ac42f7e9~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_85f6dfc67ee340f89d152004a0348c77~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_939706467cc1489a83c3a09f8c5949e0~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_d6bca383c6ee48738a4d542b1abd60ab~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 0
+ },
+ {
+  "id": "nino-03-10",
+  "wixId": "90523144-d259-f57c-903b-80f95e911520",
+  "name": "Niño 03/10",
+  "price": 380.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_76d845e6a16e4a86aa837e4d323d9097~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_3d9e7a96e3f84e42bc090b0be030f562~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_f29a04a225fb4131bed80782472a9f6e~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_2f76cd81fcd0470eb13c480d1c048bff~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 0
+ },
+ {
+  "id": "nino-04-10",
+  "wixId": "79197f00-5bfa-d179-9018-38c62b2fd353",
+  "name": "Niño 04/10",
+  "price": 380.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c809ef4eb57a437c9db4e9f888fdc187~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_81c07f7b5932413b8b19273009b67e84~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_5d34373787e64a06ad0f5c1efb6ec994~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_14f13035a8b24ad091e9b0b89ec7e34f~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 0
+ },
+ {
+  "id": "nino-05-10",
+  "wixId": "fb37f8b0-d8f8-be25-70ea-279443bbb3b6",
+  "name": "Niño 05/10",
+  "price": 380.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_e0c7525d21154307af38ba981aa5f3b6~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_d62da9af1e9345689e781f944a541641~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_476ec068dfd9439186f069e7478f8778~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_ea5730578cb5465383c2c6793d269bdd~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 1
+ },
+ {
+  "id": "nino-06-10",
+  "wixId": "8df4e40f-ee8e-3f52-406a-ce820699eaa5",
+  "name": "Niño 06/10",
+  "price": 380.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_65d1725471094e4390e42e59570f2fd3~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_3dcbe59e5cfa4756aaaeba1161d0615f~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_f85b511c049942a2804356d10c96024a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_20b360c935974688aa4365c68d1e708d~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 1
+ },
+ {
+  "id": "nino-07-10",
+  "wixId": "42b73a24-0d25-82a4-4310-6bdbff5ac202",
+  "name": "Niño 07/10",
+  "price": 380.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_713d111fab794f9a84096a3a1370d47e~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_bd37cef5c57e4f4bb3b8e8e99b174d74~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_d998161d1526401894575a0c8c469967~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_530279d2736e4d718d0c127568dbe5f6~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 0
+ },
+ {
+  "id": "nino-08-10",
+  "wixId": "0a38d2d3-e0c5-d2f7-bdaa-a2a49648e35a",
+  "name": "Niño 08/10",
+  "price": 380.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_0e3e3f6775174b8ca3f4862b5be498a0~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_5c01a7a5166b41c2b02223bc89156fe5~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_c507fd7eb5e048dc8aa211d728889c66~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_5b401f228f2c407189bb589a4a3268f0~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 0
+ },
+ {
+  "id": "nino-09-10",
+  "wixId": "05452083-a676-88c0-07e1-c63e06d43fef",
+  "name": "Niño 09/10",
+  "price": 380.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_b100e62003d14d5192c0f13fe521615c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_009e133966724b57bc60bd029695bccf~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_923b8d558fa940438d4db84d8519e140~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_73343e5be3c7432395977e185a1d2f43~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 1
+ },
+ {
+  "id": "nino-10-10",
+  "wixId": "c1a0544b-9049-69d7-d227-9284a416f30b",
+  "name": "Niño 10/10",
+  "price": 380.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_29dd2282ac7f4ebe8c84aa87bb4ca265~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_ac01424336ab4773a345174f651b2ac7~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_b38137b9c1614d559c216bf267f9d813~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_b164475e67ba4a5f920ac7b10124c70e~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_a37114ab879d4ce8ae43e06c5d6c980a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_054f047576bd49e1b63362490cc8524c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_fea864d71cd840e686c6b36d7708009e~mv2.jpg"
+  ],
+  "description": "Estampage de faïence blanche lisse\nDécors à l’émail coloré\n11x13x10 cm\nChaque sculpture est accompagnée par des fragments de processus du Niño : une sérigraphie des croquis préparatoires et une tuile de recherche d’émail coloré.\nL’ensemble dans une boîte en bois sérigraphiée a à main.\n.\nCreé en collaboration avec Pauline Boré (@onceupon_aplate)",
+  "created": "2024-05-21",
+  "stock": 0
+ },
+ {
+  "id": "carnaval",
+  "wixId": "93571d90-5652-48fa-2a43-1d17f085bc4c",
+  "name": "Carnaval",
+  "price": 70.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c5f42e75d99442d1bf512c137834559b~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_95fd5b667d5f4cce92336adde0c7e406~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_698d1be13e754061b6a906457ee82c07~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_494775be9b0d4d2d873926fabf251698~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_92ea8aa545e44d9fa61c288072f4a5c7~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_5e0a7f89d358413687804ae3f5a8328a~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_641f06c291a24c6f8e4973f00b05d52c~mv2.jpeg"
+  ],
+  "description": "Sérigraphie 2 passages.\n(Light chrome et dark chrome)\nA3 (29,7 x 42 cm)\n15 exemplaires numérotés et signés.\nFaite à la main à La Cale.",
+  "created": "2024-03-07",
+  "stock": 5
+ },
+ {
+  "id": "el-refugio",
+  "wixId": "0d05601f-108f-daec-186c-5f025479e665",
+  "name": "El Refugio",
+  "price": 250.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_06b0b1ef960f41e79419c47bfede231c~mv2.jpeg"
+  ],
+  "description": "Peinture à l’huile sur papier blanc 250 grammes.\n20 x 24 cm.\nOeuvre unique encadré sous verre anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2024-01-23",
+  "stock": 0
+ },
+ {
+  "id": "el-viaje-de-tlaloc-iii",
+  "wixId": "8a8257ae-d6c0-1a15-7fea-66c4d4c7ba41",
+  "name": "El Viaje de Tlaloc III",
+  "price": 550.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_6a21d786470f433c8bef1146906c98b2~mv2.jpeg"
+  ],
+  "description": "Peinture à l’huile sur toile texturé.\n33 x 40 cm.\nŒuvre unique.",
+  "created": "2024-01-12",
+  "stock": 1
+ },
+ {
+  "id": "el-viaje-de-tlaloc-ii",
+  "wixId": "4568c4f7-25aa-c41f-2f65-08d21c9dce91",
+  "name": "El Viaje de Tlaloc II",
+  "price": 750.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_fce5a831f67148ee844c339cf8875815~mv2.jpeg"
+  ],
+  "description": "Peinture à l’huile sur toile.\n50 x 60 cm.\nŒuvre unique.",
+  "created": "2024-01-12",
+  "stock": 1
+ },
+ {
+  "id": "el-viaje-de-tlaloc-i",
+  "wixId": "10815ad8-3484-a1b6-101f-908acfb4ee08",
+  "name": "El Viaje de Tlaloc I",
+  "price": 850.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_6aa607f50d7448e3a29d5f48be5cdcde~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_d2f9f0eb86fe4071a361d138fbc4acdf~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_36b090da80394b80b57d61f46acf3878~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_1676e21689b44a70ad3001c28d061ecf~mv2.png"
+  ],
+  "description": "Peinture à l’huile sur toile.\n50 x 61 cm.\nŒuvre unique.",
+  "created": "2024-01-12",
+  "stock": 1
+ },
+ {
+  "id": "el-encierro",
+  "wixId": "f5f4c057-b086-4add-48d9-0f9962aa9e13",
+  "name": "El Encierro",
+  "price": 450.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_29f27281fe194e619394d80928d5f4f3~mv2.jpeg"
+  ],
+  "description": "Peinture à l’huile sur toile.\n25 x 25 cm.\nŒuvre unique.",
+  "created": "2023-12-17",
+  "stock": 0
+ },
+ {
+  "id": "el-nido",
+  "wixId": "ba348213-bf70-2f91-c1f7-d87ba252d0fb",
+  "name": "El Nido",
+  "price": 250.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_8117a9f209584f498b38aafea2fba7d3~mv2.jpeg"
+  ],
+  "description": "Peinture à l’huile sur papier blanc 250 grammes.\n20 x 24 cm.\nOeuvre unique encadré sous verre anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-12-14",
+  "stock": 0
+ },
+ {
+  "id": "permis-de-construire",
+  "wixId": "fe6c3baf-30d2-a0b5-d527-798cc12012c5",
+  "name": "Permis de construire",
+  "price": 60.0,
+  "available": false,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_57eed33db313460f9186a54283ccb5e7~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_92c159937aa74eed8559e44349e8ad3f~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_c753a13b2a5543128a85b207fde8928c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_7e0a71b3535a4b5fa7aa77f39d669c7f~mv2.jpg"
+  ],
+  "description": "Sérigraphie 4 passages rehaussées à la main sur papier Lokta 105 grammes.\n21 x 29,7 cm.\n10 exemplaires.",
+  "created": "2023-11-23",
+  "stock": 0
+ },
+ {
+  "id": "09",
+  "wixId": "11f85afb-9c5f-53b4-abe2-5b56507639df",
+  "name": "09",
+  "price": 250.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_e0b994b1c99649d4be12b152cafafcca~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_6999addf9eae41838aaf7b64dda6cb68~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_cb413327d115494e989634c07a97cc2d~mv2.jpeg"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n15 x 21 cm.\nOeuvre unique encadré sous verte anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-31",
+  "stock": 0
+ },
+ {
+  "id": "08",
+  "wixId": "b6d8bb18-465d-3af3-45da-fb4ce4d20a81",
+  "name": "08",
+  "price": 250.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_43f2f24e0f9b42249c07775bb8d0eeb8~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_ec5669af4d4b4d96a4a21fc5b8f2c92c~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_f549c70b0f9e4f5f8027b5712d343b2b~mv2.jpeg"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n15 x 21 cm.\nOeuvre unique encadré sous verte anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-31",
+  "stock": 0
+ },
+ {
+  "id": "07",
+  "wixId": "9713d9b9-3987-fcbd-841e-72f12bc9f09e",
+  "name": "07",
+  "price": 250.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_7b9c443935ac4643a12039c6a7725100~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_75e11a388b1d49f083d98eb12f7c0a71~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_7b287e93d1d14c6a98972493ade33c13~mv2.jpeg"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n20 x 24 cm.\nOeuvre unique encadré sous verre anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-26",
+  "stock": 0
+ },
+ {
+  "id": "06",
+  "wixId": "bfb0a06b-486b-164c-03eb-f99eb4d522a3",
+  "name": "06",
+  "price": 250.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_bc826dc428884cfaaf107501cc961aa6~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_b276cfb9385f4e5199aa63169179aad3~mv2.jpeg"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n20 x 23 cm.\nOeuvre unique encadré sous verre anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-23",
+  "stock": 1
+ },
+ {
+  "id": "05",
+  "wixId": "3b98ee49-55e2-8fcc-b9cb-b73224d44f4a",
+  "name": "05",
+  "price": 250.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_47a1dcdcdc5944c9a4c7b3b5769031c4~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_1c656f95fd37459195f087e8248ee2d1~mv2.jpeg"
+  ],
+  "description": "Huile sur papier 300 grammes.\n22 x 18 cm.\nOeuvre unique encadré sous verte anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-19",
+  "stock": 1
+ },
+ {
+  "id": "04",
+  "wixId": "62b470dd-5e82-652b-27ba-c51faf8329b8",
+  "name": "04",
+  "price": 250.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_1ecb1c90565d4798a209439c59c59258~mv2.jpeg",
+   "https://static.wixstatic.com/media/cdd08d_25e4fab045ec4751af4ae2707353816d~mv2.jpeg"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n18 x 25 cm.\nOeuvre unique encadré sous verre anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-17",
+  "stock": 1
+ },
+ {
+  "id": "03",
+  "wixId": "86d82ad3-3a4a-f86e-28da-1281e0191adf",
+  "name": "03",
+  "price": 200.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c24050380dfa4836afefc336800b9c7b~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_57e643add3c74d7daf1b8d01deb929b2~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_05cbcfdb7b1b4396a0514baef1c4d4c8~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_9e11442ff0be40dfac0f83b379430487~mv2.jpg"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n17 x 23 cm.\nOeuvre unique encadré sous verte anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-15",
+  "stock": 0
+ },
+ {
+  "id": "02",
+  "wixId": "1668efa7-53c4-3d7b-d922-551a5ea9d432",
+  "name": "02",
+  "price": 150.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_18ffab44bce64c789a626eefb4c22e9c~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_6ae97093a4a242ecbc06a0e7e27dab4e~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_d16175e4354045a7b7b4e649a61af293~mv2.png"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n15 x 15 cm.\nOeuvre unique encadré sous verte anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-15",
+  "stock": 0
+ },
+ {
+  "id": "01",
+  "wixId": "21385426-1b56-4086-edfb-2403b912200c",
+  "name": "01",
+  "price": 250.0,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_37043d1731be4e8ab93d136024579c52~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_159953a6905e4a38a7d2d8a3d22098aa~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_16f81a4a794e44ca9e5c9ceffa9af13a~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_8c36abdc2d98479e91dfd142dd36de10~mv2.jpg"
+  ],
+  "description": "Huile sur papier naturel 250 grammes.\n17 x 23 cm.\nOeuvre unique encadré sous verte anti reflet/UV\n.\nPOUR MESURE DE SÉCURITÉ EN CAS DE LIVRAISON, L’ŒUVRE SERA ENVOYÉE SANS CADRE.\nLivraison offerte, code promo: LivraisonGratuite",
+  "created": "2023-10-15",
+  "stock": 1
+ },
+ {
+  "id": "el-hijo-del-oro",
+  "wixId": "ba43aca6-a5d9-13c0-3e2a-df0313655144",
+  "name": "El Hijo del Oro",
+  "price": 1400.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_d78f6303e3ed4920aac93d138a9ebaac~mv2.png"
+  ],
+  "description": "Acrylique sur toile.\n81x 100 cm\nEncadré en caisse américaine.",
+  "created": "2023-09-26",
+  "stock": 1
+ },
+ {
+  "id": "la-hija-del-mais",
+  "wixId": "da50dfab-25b8-5a09-a251-15c6b58c85e3",
+  "name": "La Hija del Mais",
+  "price": 1400.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c1b19ed59639468a99ffef8b6a84b20c~mv2.png"
+  ],
+  "description": "Acrylique sur toile.\n81 x 100 cm.\nEncadré en caisse américaine.",
+  "created": "2023-09-26",
+  "stock": 0
+ },
+ {
+  "id": "colgados",
+  "wixId": "444380ee-3771-98d8-94f2-c904feeeee60",
+  "name": "Colgados",
+  "price": 650.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_24e1a472040d45df8974e3c83998c022~mv2.png"
+  ],
+  "description": "Acrylique sur plâtre.\n52 x 35 cm",
+  "created": "2023-09-26",
+  "stock": 0
+ },
+ {
+  "id": "la-guerra-del-agua",
+  "wixId": "3ee47704-8a16-c9bb-3419-129b19848115",
+  "name": "La Guerra del Agua",
+  "price": 650.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_3c3df162f61c4e84b3a2db5ba02c8c1b~mv2.png"
+  ],
+  "description": "Acrylique sur plâtre.\n52 x 35 cm.",
+  "created": "2023-09-26",
+  "stock": 0
+ },
+ {
+  "id": "el-planton",
+  "wixId": "3db410d2-3d31-8105-a8d9-9e5e990dc866",
+  "name": "El Plantón",
+  "price": 1200.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_f7c4d7d1b9da432dbd795ffeab3cc261~mv2.png"
+  ],
+  "description": "Acrylique sur toile.\n65 x 92 cm.\nEncadré en caisse américaine.",
+  "created": "2023-09-26",
+  "stock": 1
+ },
+ {
+  "id": "las-senoritas-de-chiapas",
+  "wixId": "5b0ff117-6917-1dd2-b63a-3baf0f2ec940",
+  "name": "Las señoritas de Chiapas",
+  "price": 1200.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_19a1964bb6aa45c1be6840009dbf704a~mv2.png"
+  ],
+  "description": "Acrylique sur toile.\n80 x 80 cm.\nEncadré en caisse américaine.",
+  "created": "2023-09-26",
+  "stock": 1
+ },
+ {
+  "id": "el-grito-maya",
+  "wixId": "264b3c68-c486-81ed-9210-d1bd9bcc932d",
+  "name": "El Grito Maya",
+  "price": 850.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_1775616b23994f569116d12b4ca82ef2~mv2.png"
+  ],
+  "description": "Sculpture en bois peint à l’acrylique.\n57 x 45 x 15 cm",
+  "created": "2023-09-26",
+  "stock": 1
+ },
+ {
+  "id": "el-chichicastenango",
+  "wixId": "b19beef3-567c-2456-a4df-9cf61002c3b0",
+  "name": "El Chichicastenango",
+  "price": 170.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c1400a295d614b379d33d9afdb211575~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_ed2a176032f84fe48f064212c84517ef~mv2.jpg"
+  ],
+  "description": "Sérigraphie 7 passages sur papier 300 grammes.\n50 x 65 cm.",
+  "created": "2023-09-24",
+  "stock": 1
+ },
+ {
+  "id": "carnet-de-voyage",
+  "wixId": "62eed68c-808d-9e2a-a714-771d9259fe14",
+  "name": "Carnet de Voyage",
+  "price": 140.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_f50991fe5a444cf58a431f03602153c3~mv2.jpg"
+  ],
+  "description": "Sérigraphie 3 passages sur papier 300 grammes.\n50 x 50 cm.",
+  "created": "2023-09-24",
+  "stock": 7
+ },
+ {
+  "id": "argentine",
+  "wixId": "eb4548a1-5688-9d84-f6f8-ac6f48b586ef",
+  "name": "Argentine",
+  "price": 120.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_264f2238fe0e49fa9973693d28f6cdaa~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_dd9d5ba0753e430f934ba34b367cdc41~mv2.jpg"
+  ],
+  "description": "Sérigraphie 3 passages sur bois.\n29,7 x 42 cm.",
+  "created": "2023-09-24",
+  "stock": 8
+ },
+ {
+  "id": "perou",
+  "wixId": "94cbc1f3-5668-fd75-0511-9209a71f694b",
+  "name": "Pérou",
+  "price": 100.0,
+  "available": false,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_f7203ab2884643d780044b09af3caae7~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_665ab273214f47b6bd8897f421bd2d73~mv2.jpg"
+  ],
+  "description": "Sérigraphie 2 passages sur ardoise.\n32 x 22 cm.",
+  "created": "2023-09-24",
+  "stock": 0
+ },
+ {
+  "id": "mexique",
+  "wixId": "2a57d14b-2bdb-be9e-e030-3d5c5149f6b7",
+  "name": "Mexique",
+  "price": 120.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_bf0d950bf9354eb3b1fd9964e165132b~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_8e9a6982d3a04c34bc4831856404d37f~mv2.jpg"
+  ],
+  "description": "Sérigraphie 3 passage sur papyrus.\n29,7 x 42 cm.",
+  "created": "2023-09-24",
+  "stock": 5
+ },
+ {
+  "id": "guatemala",
+  "wixId": "e02d6ae1-67fa-13ab-1c85-fb553f2dd2e1",
+  "name": "Guatemala",
+  "price": 100.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_b8b90d6b16d24e6d816925066982394e~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_c090fbeb71fb44808abc8592c6dd1fbe~mv2.jpg"
+  ],
+  "description": "Sérigraphie sur ardoise.\n22 x 32 cm.",
+  "created": "2023-09-24",
+  "stock": 5
+ },
+ {
+  "id": "equateur",
+  "wixId": "c4629d24-1c74-69af-946a-56094a6e9f85",
+  "name": "Équateur",
+  "price": 120.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_1a023dc9ad1f4627a65a6a7394fc6cfe~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_9906db9fbb564ec3b708b54967dc0dd5~mv2.jpg"
+  ],
+  "description": "Sérigraphie sur toile de jute.\n40 x 60 cm.",
+  "created": "2023-09-24",
+  "stock": 4
+ },
+ {
+  "id": "el-juego",
+  "wixId": "37ef7462-b7b4-c92e-bf03-30a4eef80583",
+  "name": "El Juego",
+  "price": 450.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_c0844c897c234b4b8433d3083e949803~mv2.jpeg"
+  ],
+  "description": "Acrylique sur bois.\n25 x 25 cm.\nOeuvre unique.",
+  "created": "2023-08-12",
+  "stock": 0
+ },
+ {
+  "id": "la-espera",
+  "wixId": "671a2b1f-28dd-ff9d-740d-ff3578b09380",
+  "name": "La Espera",
+  "price": 380.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_8669e1d2c9f845d2933597d74eb884da~mv2.jpeg"
+  ],
+  "description": "Acrylique sur bois.\n25 x 25 cm.\nPièce unique.",
+  "created": "2023-08-12",
+  "stock": 1
+ },
+ {
+  "id": "le-conte-des-reveurs",
+  "wixId": "99c0e9b2-6188-7c74-c058-ad9d98eff081",
+  "name": "Le Conte des Rêveurs",
+  "price": 750.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_fccffec3a2784ae6bd84b0d66f6dc0bb~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_c63dc6dbc53d4d7183a2de15a9edfefc~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_ce6a702b33fa46b18472623af3746c62~mv2.jpg"
+  ],
+  "description": "Interpretación du texte écrit par Théo Haggai.\nAcrylique sur bois.\n50 x 60 cm encadré.",
+  "created": "2023-07-04",
+  "stock": 1
+ },
+ {
+  "id": "ouvrir",
+  "wixId": "6b8a11c7-860e-cd16-5077-ef4a73619db0",
+  "name": "Ouvrir",
+  "price": 580.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_ec278d1104ff41aaa0426b784f7af96b~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_e17536d2ee08400f89d179d73332c1ae~mv2.jpg"
+  ],
+  "description": "Acrylique sur bois.\n40 x 40 cm.\nOeuvre unique.\nEncadré \n2023",
+  "created": "2023-05-25",
+  "stock": 1
+ },
+ {
+  "id": "briser-le-mur",
+  "wixId": "8c37e035-7b35-d893-8987-8e5c1548267d",
+  "name": "Briser le mur",
+  "price": 680.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_d267f6bb31564a9da2db2cad65cdff79~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_32c62e06a0dc4f9a849d58f69b8a8534~mv2.jpg"
+  ],
+  "description": "Acrylique sur bois\n40 x 50 cm.\nOeuvre unique.\nEncadré.",
+  "created": "2023-02-16",
+  "stock": 1
+ },
+ {
+  "id": "la-derniere",
+  "wixId": "8eee2bd4-aca2-90d1-f3b8-47aa69d89858",
+  "name": "La Derniére",
+  "price": 480.0,
+  "available": false,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_4bc76022ed344a2babe3fbc805f4caf4~mv2.jpg"
+  ],
+  "description": "Acrylique sur bois\n25 x 35 cm.\nOeuvre unique.",
+  "created": "2023-02-16",
+  "stock": 0
+ },
+ {
+  "id": "permis-de-construir",
+  "wixId": "568d52d8-6672-c7bb-ea91-37a030d77d72",
+  "name": "Permis de Construir",
+  "price": 450.0,
+  "available": true,
+  "visible": true,
+  "category": "originaux",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_9673762ae89047a2b7ec04d5e2d946ae~mv2.png",
+   "https://static.wixstatic.com/media/cdd08d_1193e85e959b41ec911e67959b5e1b63~mv2.jpg",
+   "https://static.wixstatic.com/media/cdd08d_5f31ad1214fb448ea2adbb8695cb2ce4~mv2.jpg"
+  ],
+  "description": "Acrylique sur Papyrus.\n50 x 70 cm. Encadré.\nŒuvre unique.",
+  "created": "2023-01-23",
+  "stock": 1
+ },
+ {
+  "id": "la-joconda",
+  "wixId": "8ff18fb1-2e3b-54ba-9ba8-ce58885d2c54",
+  "name": "La Joconda",
+  "price": 150.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_19a069194d2841f1bc68c7ba69ff3c41~mv2.jpg"
+  ],
+  "description": "Serigraphie 7 passages\n50 x 65 cm. Papier 250 grammes.\n20 Exemplaires",
+  "created": "2021-10-07",
+  "stock": 1
+ },
+ {
+  "id": "jesus",
+  "wixId": "15de1eb0-8fbc-a630-0038-beeae44785b8",
+  "name": "Jesus",
+  "price": 130.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_6e2f5ab54e30410492734adb4cbcfc86~mv2.jpg"
+  ],
+  "description": "Serigraphie 5 passages\n50 x 65 cm. Papier 250 grammes.\n20 Exemplaires",
+  "created": "2021-10-07",
+  "stock": 3
+ },
+ {
+  "id": "gotico-latino-americano",
+  "wixId": "6a290c25-9034-512b-bca9-784fe0967479",
+  "name": "Gotico Latino-Americano",
+  "price": 150.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_89351a377da54ed0a3e95fa761583c47~mv2.jpg"
+  ],
+  "description": "Serigraphie 6 passages\n50 x 65 cm. Papier 250 grammes.\n20 Exemplaires",
+  "created": "2021-10-07",
+  "stock": 5
+ },
+ {
+  "id": "la-mariana",
+  "wixId": "a95dfdd0-fb0d-c5de-286e-47891832e6d9",
+  "name": "La Mariana",
+  "price": 130.0,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [
+   "https://static.wixstatic.com/media/cdd08d_9a14175bd38440338205de96c10e1d5c~mv2.jpg"
+  ],
+  "description": "Serigraphie 4 passages\n50 x 65 cm. Papier 250 grammes.",
+  "created": "2021-10-07",
+  "stock": 5
+ }
+]

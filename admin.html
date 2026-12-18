@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gestion – Ninin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body class="adm">
+
+<section id="login" class="login">
+  <p id="checking" class="loginbox checking" hidden>Ouverture de la gestion…</p>
+  <form id="loginForm" class="loginbox">
+    <a class="logo" href="index.html">Ninin</a>
+    <p class="meta">Gestion des œuvres</p>
+    <label>Mot de passe<input type="password" name="password" required autocomplete="current-password"></label>
+    <button class="btn" type="submit">Se connecter</button>
+    <p class="err" role="alert" hidden></p>
+    <p class="demo-hint" hidden>L’interface de gestion fonctionne sur le site en ligne (nininart.com). En attendant, vous pouvez <button type="button" class="linkbtn" id="demoBtn">l’essayer en mode démo</button>.</p>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <header class="abar">
+    <a class="logo" href="index.html">Ninin <span>Gestion</span></a>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="oeuvres" aria-selected="true">Œuvres</button>
+      <button role="tab" data-tab="commandes" aria-selected="false">Commandes <span class="count" id="ordCount"></span></button>
+      <button role="tab" data-tab="livraison" aria-selected="false">Livraison</button>
+    </nav>
+    <div class="aright">
+      <a href="boutique.html" target="_blank" rel="noopener">Voir les œuvres ↗</a>
+      <button type="button" class="linkbtn" id="logout">Déconnexion</button>
+    </div>
+  </header>
+  <p class="demo-banner" id="demoBanner" hidden>Mode démo : vous pouvez tout essayer, mais rien n’est enregistré.</p>
+
+  <!-- Œuvres -->
+  <section class="panel" data-panel="oeuvres">
+    <div class="tools">
+      <input type="search" id="q" placeholder="Rechercher une œuvre…" aria-label="Rechercher">
+      <select id="fCat" aria-label="Type">
+        <option value="">Tous les types</option>
+        <option value="originaux">Œuvres uniques</option>
+        <option value="editions">Éditions</option>
+      </select>
+      <select id="fState" aria-label="État">
+        <option value="">Tous les états</option>
+        <option value="vente">En vente</option>
+        <option value="vendu">Vendues</option>
+        <option value="masque">Masquées</option>
+        <option value="astock">Stock à renseigner</option>
+      </select>
+      <button class="btn" type="button" id="newBtn">+ Nouvelle œuvre</button>
+    </div>
+    <p class="stats" id="stats"></p>
+    <div class="plist" id="plist"></div>
+  </section>
+
+  <!-- Commandes -->
+  <section class="panel" data-panel="commandes" hidden>
+    <div class="tools">
+      <select id="fOrd" aria-label="Statut">
+        <option value="">Toutes les commandes</option>
+        <option value="payée">À expédier</option>
+        <option value="expédiée">Expédiées</option>
+        <option value="annulée">Annulées</option>
+      </select>
+      <button class="btn btn-light" type="button" id="refreshOrd">Actualiser</button>
+    </div>
+    <div id="olist"></div>
+  </section>
+
+  <!-- Livraison -->
+  <section class="panel" data-panel="livraison" hidden>
+    <form id="shipForm" class="shipform">
+      <p class="meta">Frais de livraison par commande</p>
+      <label>France<span class="eur"><input type="number" name="FR" min="0" step="0.5" required></span></label>
+      <label>Union européenne<span class="eur"><input type="number" name="EU" min="0" step="0.5" required></span></label>
+      <label>Reste du monde<span class="eur"><input type="number" name="WORLD" min="0" step="0.5" required></span></label>
+      <label>Livraison offerte à partir de<span class="eur"><input type="number" name="freeFrom" min="0" step="1" placeholder="Jamais"></span></label>
+      <button class="btn" type="submit">Enregistrer</button>
+      <p class="ok" role="status" hidden>Enregistré.</p>
+    </form>
+    <div class="shipform wiximp">
+      <p class="meta">Photos de la boutique</p>
+      <p>Copie sur ce site les photos des œuvres encore hébergées chez Wix, pour qu’elles restent en ligne même sans Wix.</p>
+      <button class="btn" type="button" id="wixImport">Copier les photos depuis Wix</button>
+      <p class="ok" id="wixStatus" role="status" hidden></p>
+    </div>
+  </section>
+</div>
+
+<!-- Fiche d'édition -->
+<dialog id="editor" class="editor">
+  <form id="pform" method="dialog">
+    <div class="edhead">
+      <p class="meta" id="edTitle">Modifier l’œuvre</p>
+      <button type="button" class="x" data-close aria-label="Fermer">×</button>
+    </div>
+    <label>Titre<input name="name" required maxlength="140"></label>
+    <div class="row2">
+      <label>Prix<span class="eur"><input type="number" name="price" min="1" step="0.01" required></span></label>
+      <label>Type<select name="category">
+        <option value="originaux">Œuvre unique</option>
+        <option value="editions">Édition</option>
+      </select></label>
+    </div>
+    <label>Description<textarea name="description" rows="5" placeholder="Technique, dimensions, nombre d’exemplaires…"></textarea></label>
+    <label>Exemplaires disponibles<input type="number" name="stock" min="0" max="9999" step="1" required inputmode="numeric" placeholder="ex. 1">
+      <small>1 pour une œuvre unique, 10, 20, 30… pour une édition numérotée. Le nombre baisse tout seul à chaque vente et l’œuvre passe en « Vendu » à 0.</small></label>
+    <div class="checks">
+      <label class="check"><input type="checkbox" name="visible"> Visible sur le site</label>
+    </div>
+    <fieldset class="photos">
+      <legend>Photos</legend>
+      <div class="pgrid" id="pgrid"></div>
+      <label class="addphoto btn btn-light">Ajouter des photos<input type="file" id="pfile" accept="image/jpeg,image/png,image/webp" multiple hidden></label>
+      <small>La première photo est l’image principale. Les photos sont allégées automatiquement.</small>
+      <p class="uploading" id="uploading" hidden>Envoi des photos…</p>
+    </fieldset>
+    <details class="optbox">
+      <summary>Options (couleur, numéro d’exemplaire…)</summary>
+      <label>Nom de l’option<input name="optName" placeholder="ex. Couleur"></label>
+      <label>Choix possibles, un par ligne<textarea name="optChoices" rows="4" placeholder="Bleu&#10;Violet&#10;Doré"></textarea></label>
+    </details>
+    <p class="err" id="edErr" role="alert" hidden></p>
+    <div class="edfoot">
+      <button type="button" class="linkbtn danger" id="delBtn">Supprimer</button>
+      <button type="button" class="btn danger" id="delConfirm" hidden>Confirmer la suppression</button>
+      <span class="sp"></span>
+      <button type="button" class="btn btn-light" data-close>Annuler</button>
+      <button type="submit" class="btn" id="saveBtn">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="admin.js"></script>
+</body>
+</html>
