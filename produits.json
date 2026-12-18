@@ -92,7 +92,7 @@
   "wixId": "1e3dbe84-d019-95a1-6656-e0aafd82d618",
   "name": "Contrastes",
   "price": 550.0,
-  "available": true,
+  "available": false,
   "visible": true,
   "category": "originaux",
   "options": [],
@@ -101,7 +101,7 @@
   ],
   "description": "Peinture à l’huile sur toile.\n20 x 30 cm.\n2025",
   "created": "2025-11-29",
-  "stock": 1
+  "stock": 0
  },
  {
   "id": "condor",
