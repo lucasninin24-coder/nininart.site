@@ -229,7 +229,9 @@
         root.querySelector('.cart-total').textContent = euro(total);
         var shipRow = root.querySelector('.cart-ship'), grand = root.querySelector('.cart-grand');
         if (shopSettings) {
-          var ship = shopSettings.shipping[form.pays.value] || 0;
+          var top = cart.reduce(function (m, l) { var q = find(l.id); return Math.max(m, q ? q.price : 0); }, 0);
+          var extra = top > 300 ? 15 : top > 70 ? 5 : 0;
+          var ship = (shopSettings.shipping[form.pays.value] || 0) + (form.pays.value === 'PICKUP' ? 0 : extra);
           if (shopSettings.freeFrom && total >= shopSettings.freeFrom) ship = 0;
           shipRow.hidden = false; grand.hidden = false;
           shipRow.querySelector('span').textContent = form.pays.value === 'PICKUP' ? 'Retrait à l’atelier' : 'Livraison';

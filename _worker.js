@@ -106,7 +106,10 @@ async function priceCart(env, request, items, zone) {
   }
   const settings = await getSettings(env);
   const subtotal = lines.reduce((s, l) => s + l.unit * l.qty, 0);
-  let shipping = cents(settings.shipping[zone] || 0);
+  /* Supplément selon l'œuvre la plus chère du panier : jusqu'à 70 € rien, de 70 à 300 € +5 €, au-delà +15 € */
+  const top = Math.max(...lines.map(l => l.unit));
+  const extra = top > cents(300) ? cents(15) : top > cents(70) ? cents(5) : 0;
+  let shipping = cents(settings.shipping[zone] || 0) + extra;
   if (zone === 'PICKUP' || (settings.freeFrom != null && subtotal >= cents(settings.freeFrom))) shipping = 0;
   return { lines, subtotal, shipping, total: subtotal + shipping, zone };
 }
