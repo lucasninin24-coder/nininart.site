@@ -554,3 +554,18 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 
 .reportages .rep-cq img:first-child{object-position:20% 45%}
 .reportages .rep-cq img:nth-child(2){object-position:50% 50%}
+
+/* Reportages : deux petites photos côte à côte au-dessus du titre */
+.reportages .rep-sq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;aspect-ratio:auto;gap:10px}
+.reportages .rep-sq.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.reportages .rep-sq img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.reportages .rep-sq.three img:nth-child(3){object-position:50% 30%}
+.reportages .rep-mx img:first-child{object-position:50% 50%}
+.reportages .rep-mx img:nth-child(2){object-position:50% 30%}
+.reportages .rep-sl img:first-child{object-position:50% 40%}
+.reportages .rep-sl img:nth-child(2){object-position:50% 35%}
+.reportages .rep-ch img:nth-child(2){object-position:50% 30%}
+
+/* Reportages : photos entières, côte à côte, même hauteur */
+.reportages .rep-sq,.reportages .rep-sq.three{display:flex;gap:10px;align-items:flex-start}
+.reportages .rep-sq img{width:auto;min-width:0;height:auto;aspect-ratio:auto;object-fit:contain;object-position:50% 50%!important}
