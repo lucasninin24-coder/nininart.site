@@ -513,3 +513,10 @@ html.embed main section.carte{position:fixed!important;inset:0;height:100vh!impo
 .fresque .chap-img.wide{max-width:100%}
 .fresque .chap-img.wide img{width:100%}
 }
+/* Pages projets, version ordinateur : texte, photos et carte sur la même largeur (960 px), carte plus grande, tout justifié */
+@media(min-width:761px){
+main.project .intro,.story{max-width:960px}
+main section.carte{max-width:960px}
+main section.carte{height:72vh;min-height:480px;max-height:760px}
+.press-leg{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
+}
