@@ -676,4 +676,4 @@ main.press.press-read{display:block;padding-top:50px;max-width:1280px}
 .press-reader img[alt^="Stuart"]{max-width:1000px}
 }
 @media(min-width:761px){.home-bio .bio-l1{margin-bottom:0}}
-@media(min-width:761px){.projets .slides img{transition:opacity 2s ease}}
+@media(max-width:760px){.projets .slides img{transition:opacity 2s ease}}

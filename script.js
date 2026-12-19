@@ -41,9 +41,9 @@
     var pj=!!sl.closest('.projets'),dk=function(){return window.matchMedia&&matchMedia('(min-width:761px)').matches};
     function tick(){
       im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');
-      setTimeout(tick,pj?(dk()?18000:10000):3500);
+      setTimeout(tick,pj?(dk()?10000:18000):3500);
     }
-    setTimeout(function(){setTimeout(tick,pj?(dk()?18000:10000):3500)},pj?n*3000:n*900);
+    setTimeout(function(){setTimeout(tick,pj?(dk()?10000:18000):3500)},pj?n*3000:n*900);
   });
 })();
 (function(){
