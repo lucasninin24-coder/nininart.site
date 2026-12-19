@@ -670,3 +670,8 @@ main.press{row-gap:170px}
 .press-pod:has(.press-extra) .press-cover{flex:0 0 auto;max-width:560px;width:auto}
 .press-pod:has(.press-extra){gap:48px}
 }
+@media(min-width:761px){
+main.press.press-read{display:block;padding-top:50px;max-width:1280px}
+.press-reader img{max-width:1180px}
+.press-reader img[alt^="Stuart"]{max-width:1000px}
+}
