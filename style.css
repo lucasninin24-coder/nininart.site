@@ -610,3 +610,5 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 }
 .cp-more .cp-big{display:block;margin-bottom:6px}
 .cp-more .cp-big img{display:block}
+@media(min-width:761px){.home-bio .bio-l1{display:block;margin-bottom:.35em;white-space:nowrap}}
+@media(min-width:761px) and (max-width:1060px){.home-bio .bio-l1{white-space:normal}}
