@@ -666,3 +666,7 @@ main.press{row-gap:170px}
 .press-pod:has(.press-extra) .press-extra img{height:100%;aspect-ratio:auto}
 }
 @media(min-width:761px){main.reportages{padding-top:110px}.reportages .rep-feat{margin-bottom:150px}}
+@media(min-width:761px){
+.press-pod:has(.press-extra) .press-cover{flex:0 0 auto;max-width:560px;width:auto}
+.press-pod:has(.press-extra){gap:48px}
+}
