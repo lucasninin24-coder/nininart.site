@@ -520,3 +520,12 @@ main section.carte{max-width:960px}
 main section.carte{height:72vh;min-height:480px;max-height:760px}
 .press-leg{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
 }
+/* Chroniques : lien vers la page des cartes postcoloniales, et flèche de retour */
+.cp-link{margin:0;font-size:1.05rem;text-align:left!important;hyphens:none!important}
+.cp-link a{color:var(--accent);text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.cp-more .chap-img a{display:block}
+.backlink{display:inline-block;margin:0 0 26px;color:var(--accent);text-decoration:none;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase}
+.backlink span{display:inline-block;margin-right:8px;font-size:1.1rem;transition:transform .2s}
+.backlink:hover{text-decoration:underline;text-underline-offset:4px}
+.backlink:hover span{transform:translateX(-4px)}
+.backlink.bottom{margin:48px 0 0}
