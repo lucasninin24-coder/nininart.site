@@ -633,3 +633,5 @@ main.press{max-width:1180px}
 .press-pod .press-cover img{width:auto;max-width:100%;max-height:500px;object-fit:contain}
 .press-pod .press-body{align-self:flex-end}
 }
+@media(min-width:761px){.reportages .rep-feat-wi .rep-video .docvid{object-fit:contain;background:#fff}}
+@media(min-width:761px){.reportages .rep-feat-wi .rep-fill{min-height:200px}}
