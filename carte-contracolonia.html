@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Contracolonia – Ninin</title>
+<meta name="description" content="Contracolonia, 2020-2023 : vidéo documentaire, muralisme, installation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+
+  .carte{touch-action:none;-webkit-user-select:none;user-select:none;position:relative;height:56vh;min-height:360px;max-height:560px;max-width:820px;margin:32px auto 40px;border-radius:6px;background:#dfe8ea;overflow:hidden;overflow:clip}
+  #map{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+  #map.drag{cursor:grabbing}
+  #map .land{fill:#f3efe7;stroke:#c9bfae;stroke-linejoin:round}
+  #map .lake{fill:#dfe8ea;stroke:#c9bfae}
+  #map .route{fill:none;stroke:var(--accent);stroke-opacity:.45;stroke-linecap:round;stroke-linejoin:round}
+  .pinlayer{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;overflow:clip}
+  .clbl{position:absolute;left:0;top:0;transform-origin:0 0;font:500 11px/1 Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a39886;white-space:nowrap;pointer-events:none}
+  .clbl span{display:block;transform:translate(-50%,-50%)}
+  .mpin{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;box-sizing:border-box;border-radius:50%;background:var(--accent);color:#fff;border:3px solid #fff;font:600 14px/1 Poppins,sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.3);padding:0;touch-action:none;transition:box-shadow .15s}
+.carte.zfar .mpin{width:26px;height:26px;margin:-13px 0 0 -13px;font-size:12px;border-width:2px}
+  .mpin.on,.mpin:hover,.mpin:focus-visible{box-shadow:0 0 0 8px rgba(107,58,38,.2),0 2px 6px rgba(0,0,0,.3);outline:none}
+  .tools{position:absolute;z-index:5;right:16px;top:16px;display:flex;flex-direction:column;gap:8px}
+  .tools button{width:42px;height:42px;border-radius:50%;border:0;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer;font:500 1.1rem Poppins,sans-serif;color:var(--ink)}
+  .tools button:hover{color:var(--accent)}
+  .panel-wrap{position:absolute;z-index:6;top:0;left:0;width:250px;display:none}
+  .panel-wrap.open{display:block}
+  .panel{background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.2);font-family:Poppins,system-ui,sans-serif;color:var(--ink);overflow:hidden;position:relative;width:250px}
+  .pcar{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x;scrollbar-width:none;background:#eee}
+  .pcar::-webkit-scrollbar{display:none}
+  .pcar img{flex:0 0 100%;width:100%;height:230px;object-fit:contain;scroll-snap-align:center;cursor:zoom-in;display:block}
+  .pcount{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:.7rem;padding:2px 8px;border-radius:10px;pointer-events:none}
+  .panel-img{display:block;width:100%;height:auto;max-height:230px;object-fit:contain;background:#eee;cursor:zoom-in}
+  .panel-body .more{font-size:.75rem;color:#8a8072;margin:6px 0 0}
+  .panel-body{padding:12px 14px 14px}
+  .panel-body .step{font-size:.75rem;color:var(--accent);margin:0 0 4px;letter-spacing:.08em}
+  .panel-body h2{font-size:1rem;margin:0 0 4px;font-weight:500}
+  .panel-body .when{font-size:.85rem;color:var(--accent);margin:0}
+  .close{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);cursor:pointer;font-size:1.2rem;line-height:1;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.2)}
+  @media(max-width:760px){.carte{height:64vh;min-height:420px;max-height:none;width:auto;margin:24px 28px 32px}}
+</style>
+<script>if(/[?&]embed=1/.test(location.search))document.documentElement.className+=" embed"</script>
+</head>
+<body class="inner"><main><section class="carte" aria-label="Carte des fresques de Contracolonia, du Mexique à l'Argentine">
+  <svg id="map" viewBox="0 0 1044 412" preserveAspectRatio="none" role="application" aria-label="Carte Contracolonia, du Mexique à l'Argentine">
+    <rect x="-3000" y="-3000" width="7000" height="7000" fill="#dfe8ea"/>
+    <path class="land" d="M34.8 52.2 L52.2 40.6 L69.6 37.7 L113.1 40.6 L150.8 40.6 L188.5 46.4 L246.5 46.4 L275.5 43.5 L284.2 52.2 L266.8 58.0 L249.4 69.6 L255.2 78.3 L284.2 84.1 L292.9 92.8 L295.8 75.4 L298.7 63.8 L313.2 66.7 L333.5 69.6 L342.2 81.2 L359.6 92.8 L348.0 107.3 L330.6 113.1 L319.0 118.9 L319.0 124.7 L307.4 127.6 L301.6 136.3 L301.6 142.1 L287.1 153.7 L289.71 166.75 L288.84 170.52 L284.78 167.91 L282.17 162.4 L278.4 156.6 L271.15 155.44 L263.9 156.02 L262.45 158.92 L258.1 158.05 L249.98 157.47 L246.5 158.92 L240.12 162.98 L239.54 168.49 L238.67 174.0 L238.38 178.93 L240.12 183.86 L243.02 187.63 L245.92 189.66 L248.24 190.82 L253.75 189.66 L256.94 189.08 L258.97 186.18 L259.84 182.7 L265.06 181.25 L269.7 181.25 L270.28 184.15 L267.96 188.5 L266.22 192.56 L265.93 197.2 L267.96 197.78 L272.6 197.49 L277.24 197.78 L280.72 200.1 L279.85 204.45 L279.56 210.25 L281.01 214.6 L285.36 217.5 L290.0 216.63 L292.9 215.76 L297.54 218.37 L295.8 222.14 L291.45 221.85 L288.84 222.14 L285.65 220.4 L281.59 220.11 L279.27 217.79 L273.47 214.89 L273.47 211.12 L268.83 206.19 L265.35 205.32 L261.0 203.58 L256.65 203.0 L254.33 201.26 L249.69 197.49 L247.37 196.62 L242.15 198.07 L236.93 196.33 L232.87 195.17 L227.36 192.27 L221.85 190.53 L217.79 187.34 L215.76 184.15 L216.63 180.96 L215.18 178.06 L211.99 174.58 L207.64 170.52 L205.03 166.75 L201.26 162.69 L196.62 158.63 L194.01 153.12 L189.08 151.38 L189.37 156.02 L192.56 160.08 L196.91 168.2 L202.13 173.42 L204.74 176.32 L203.0 177.19 L199.52 173.13 L196.62 171.68 L191.4 165.01 L188.5 160.95 L184.44 154.57 L182.41 149.35 L178.35 145.0 L171.1 142.1 L162.4 127.6 L162.4 110.2 L162.4 101.5 L150.8 95.7 L136.3 81.2 L121.8 72.5 L98.6 66.7 L81.2 72.5 L63.8 78.3 L46.4 84.1 L63.8 75.4 L52.2 69.6 L40.6 63.8 L46.4 55.1 Z"/>
+    <path class="land" d="M310.3 17.4 L348.0 5.8 L435.0 2.9 L469.8 11.6 L464.0 34.8 L452.4 40.6 L406.0 55.1 L397.3 69.6 L377.0 58.0 L365.4 46.4 L353.8 26.1 Z"/>
+    <path class="land" d="M297.54 218.37 L299.28 218.66 L302.76 216.34 L303.05 212.86 L305.08 211.41 L309.43 210.83 L312.62 209.09 L314.94 207.64 L315.81 209.96 L313.49 211.7 L314.36 213.44 L315.81 214.89 L315.52 211.99 L319.0 210.25 L322.19 210.54 L324.22 212.86 L330.02 212.86 L335.82 212.86 L340.17 213.15 L342.49 214.6 L345.68 218.66 L348.58 219.53 L352.64 223.3 L356.12 226.2 L359.89 226.49 L365.4 227.07 L368.59 227.94 L372.36 231.42 L375.55 238.09 L377.0 242.15 L381.06 245.63 L383.38 245.34 L386.86 246.21 L392.66 248.24 L395.85 250.56 L401.65 252.01 L406.29 252.01 L410.35 254.33 L414.12 257.52 L419.05 258.68 L420.79 263.61 L420.79 267.38 L419.63 270.86 L414.7 275.5 L410.64 281.01 L408.9 285.65 L408.32 294.64 L406.58 300.44 L403.39 307.11 L400.2 310.01 L396.72 310.3 L392.66 311.17 L387.73 313.2 L382.8 317.26 L381.06 320.16 L381.06 325.67 L378.16 328.28 L374.97 333.5 L370.91 336.98 L367.14 341.33 L365.11 343.94 L361.92 344.81 L358.73 344.81 L354.38 343.36 L352.35 343.65 L355.83 346.55 L357.57 349.16 L355.25 354.09 L350.9 355.83 L341.33 356.12 L341.91 361.05 L336.98 362.79 L333.21 362.5 L333.79 366.56 L337.56 367.72 L335.24 369.75 L332.63 372.94 L328.86 374.1 L325.96 378.45 L331.47 381.64 L325.38 388.31 L321.9 393.24 L323.64 395.56 L323.06 397.3 L326.83 401.65 L332.92 403.1 L324.8 404.55 L317.55 403.39 L311.75 399.62 L305.66 396.72 L303.05 388.6 L303.05 379.9 L306.24 375.55 L307.98 370.04 L308.56 364.53 L308.27 359.31 L308.85 353.8 L310.59 349.45 L313.78 342.2 L314.65 336.98 L314.94 330.6 L315.23 323.35 L316.97 317.26 L317.84 312.04 L318.71 305.66 L318.13 296.96 L314.65 293.77 L309.43 290.87 L303.92 287.97 L300.73 283.62 L298.12 278.4 L295.22 273.18 L291.45 266.51 L286.52 261.29 L286.52 256.65 L289.13 253.46 L290.29 249.98 L287.39 246.5 L289.71 241.28 L293.19 239.54 L296.09 236.06 L297.83 232.0 L297.54 224.17 L296.09 222.72 Z"/>
+    <path class="land" d="M275.64 180.21 L277.24 178.64 L281.3 177.19 L285.36 176.47 L288.84 176.9 L292.03 178.64 L295.51 178.93 L298.41 180.96 L302.47 182.41 L306.82 184.73 L306.24 185.6 L302.76 185.89 L296.67 185.89 L298.12 183.86 L294.35 182.12 L292.03 180.96 L288.26 179.8 L284.78 179.22 L281.88 177.77 L277.53 180.09 Z"/>
+    <path class="land" d="M306.24 190.24 L310.88 185.89 L314.36 185.89 L319.29 186.76 L323.64 189.66 L319.29 190.82 L314.94 192.56 L310.88 191.11 Z"/>
+    <path class="land" d="M294.93 190.24 L300.73 190.82 L298.99 191.69 L296.09 191.69 Z"/>
+    <path class="land" d="M327.12 189.95 L331.76 190.24 L331.18 191.4 L327.12 191.4 Z"/>
+    <path class="land" d="M495.9 136.3 L495.9 118.9 L516.2 118.9 L519.1 110.2 L510.4 104.4 L527.8 95.7 L536.5 89.9 L545.2 87.0 L548.1 78.3 L553.9 84.1 L562.6 87.0 L577.1 87.0 L582.9 78.3 L591.6 72.5 L606.1 69.6 L588.7 69.6 L585.8 58.0 L594.5 55.1 L582.9 52.2 L571.3 63.8 L577.1 69.6 L568.4 81.2 L556.8 81.2 L553.9 72.5 L536.5 72.5 L536.5 63.8 L562.6 49.3 L580.0 40.6 L603.2 37.7 L638.0 49.3 L649.6 46.4 L675.7 46.4 L696.0 43.5 L725.0 31.9 L754.0 31.9 L774.3 26.1 L812.0 20.3 L846.8 29.0 L899.0 37.7 L928.0 34.8 L986.0 40.6 L1015.0 40.6 L1044.0 46.4 L1044.0 55.1 L1038.2 60.9 L1015.0 69.6 L994.7 72.5 L974.4 95.7 L971.5 78.3 L936.7 72.5 L919.3 87.0 L930.9 104.4 L913.5 118.9 L896.1 124.7 L896.1 142.1 L887.4 142.1 L887.4 133.4 L875.8 127.6 L864.2 133.4 L872.9 150.8 L875.8 156.6 L861.3 176.9 L841.0 182.7 L829.4 185.6 L835.2 200.1 L838.1 211.7 L826.5 217.5 L817.8 205.9 L812.0 205.9 L812.0 220.4 L823.6 240.7 L814.9 234.9 L806.2 220.4 L806.2 197.2 L794.6 194.3 L788.8 179.8 L777.2 179.8 L754.0 200.1 L745.3 220.4 L733.7 194.3 L730.8 182.7 L716.3 171.1 L687.3 171.1 L684.4 165.3 L667.0 156.6 L661.2 156.6 L669.9 171.1 L684.4 171.1 L693.1 179.8 L672.8 197.2 L646.7 205.9 L635.1 182.7 L623.5 162.4 L620.6 153.7 L626.4 139.2 L609.0 137.8 L597.4 127.6 L588.7 133.4 L582.9 127.6 L577.1 121.8 L562.6 113.1 L556.8 116.0 L548.1 116.0 L542.3 118.9 L530.7 118.9 L522.0 130.5 L519.1 136.3 L507.5 139.2 Z"/>
+    <path class="land" d="M472.7 182.7 L475.6 162.4 L493.0 156.6 L495.9 142.1 L504.6 139.2 L522.0 139.2 L551.0 136.3 L553.9 147.9 L580.0 153.7 L609.0 153.7 L614.8 153.7 L620.6 162.4 L629.3 179.8 L635.1 197.2 L646.7 208.8 L669.9 208.8 L667.0 220.4 L649.6 237.8 L638.0 252.3 L635.1 266.8 L638.0 287.1 L623.5 301.6 L623.5 316.1 L614.8 327.7 L600.3 342.2 L580.0 345.1 L574.2 336.4 L565.5 321.9 L556.8 292.9 L559.7 272.6 L548.1 246.5 L548.1 232.0 L536.5 226.2 L516.2 229.1 L498.8 232.0 L484.3 220.4 L472.7 203.0 Z"/>
+    <path class="land" d="M852.6 307.4 L852.6 342.2 L864.2 345.1 L881.6 339.3 L901.9 333.5 L919.3 345.1 L922.2 345.1 L930.9 353.8 L945.4 356.7 L957.0 350.9 L965.7 330.6 L965.7 316.1 L945.4 298.7 L933.8 275.5 L930.9 292.9 L916.4 287.1 L901.9 278.4 L890.3 284.2 L875.8 292.9 Z"/>
+    <path class="land" d="M899.0 153.7 L901.9 145.0 L916.4 145.0 L928.0 142.1 L930.9 133.4 L933.8 127.6 L930.9 121.8 L942.5 116.0 L933.8 113.1 L928.0 121.8 L925.1 133.4 L916.4 139.2 L904.8 142.1 L899.0 147.9 Z"/>
+    <path class="land" d="M797.5 227.7 L806.2 232.0 L823.6 249.4 L829.4 261.0 L823.6 259.6 L812.0 246.5 L800.4 234.9 Z"/>
+    <path class="land" d="M838.1 237.8 L849.7 234.9 L861.3 223.3 L867.1 229.1 L864.2 240.7 L858.4 255.2 L843.9 252.3 L838.1 246.5 Z"/>
+    <path class="land" d="M829.4 261.0 L852.6 263.9 L852.6 268.2 L829.4 265.3 Z"/>
+    <path class="land" d="M901.9 246.5 L922.2 249.4 L948.3 261.0 L957.0 272.6 L936.7 269.7 L922.2 266.8 L904.8 255.2 Z"/>
+    <path class="land" d="M870.0 191.4 L875.8 191.4 L875.8 203.0 L887.4 223.3 L884.5 226.2 L875.8 220.4 L870.0 203.0 Z"/>
+    <path class="land" d="M754.0 216.0 L759.8 223.3 L754.0 226.2 Z"/>
+    <path class="land" d="M649.6 316.1 L658.3 316.1 L667.0 287.1 L664.1 278.4 L649.6 292.9 Z"/>
+    <path class="land" d="M1020.8 342.2 L1029.5 350.9 L1038.2 353.8 L1029.5 362.5 L1023.7 362.5 L1015.0 377.0 L1006.3 377.0 L1020.8 362.5 Z"/>
+    <path class="land" d="M507.5 98.6 L524.9 95.7 L527.8 89.9 L522.0 87.0 L516.2 81.2 L516.2 75.4 L507.5 75.4 L504.6 81.2 L507.5 84.1 L513.3 87.0 L510.4 92.8 Z"/>
+    <path class="land" d="M493.0 92.8 L504.6 92.8 L504.6 84.1 L498.8 84.1 L493.0 87.0 Z"/>
+    <path class="land" d="M452.4 55.1 L481.4 52.2 L481.4 58.0 L458.2 60.9 Z"/>
+    <path class="land" d="M290.0 31.9 L324.8 40.6 L342.2 49.3 L313.2 60.9 L290.0 58.0 L261.0 40.6 Z"/>
+    <path class="lake" d="M320.16 287.97 L321.61 288.84 L322.77 290.87 L321.9 291.74 L320.74 290.58 L319.0 289.42 L319.29 288.26 Z"/>
+    <path class="route" d="M234.52 187.25 L262.1 182.79 L257.78 200.27 L292.23 254.1 L313.06 282.17 L332.31 315.49"/>
+  </svg>
+  <div class="pinlayer" id="pinlayer"></div>
+  <div class="tools">
+    <button type="button" id="zin" aria-label="Zoom avant">+</button>
+    <button type="button" id="zout" aria-label="Zoom arrière">&minus;</button>
+    <button type="button" id="reset" aria-label="Recentrer" title="Recentrer">&#x26F6;</button>
+  </div>
+  <div class="panel-wrap" id="panel">
+    <div class="panel">
+      <button class="close" id="close" aria-label="Fermer">×</button>
+      <div class="pcar" id="pcar"></div><span class="pcount" id="pcount"></span>
+      <div class="panel-body">
+        <p class="step" id="pstep"></p>
+        <h2 id="ptitle"></h2>
+        <p class="when" id="pdate"></p>
+        <p class="more" id="pmore"></p>
+      </div>
+    </div>
+  </div>
+</section></main><script src="script.js"></script>
+<script>
+(function(){
+  var PLACES=[{"name": "Mexico City, Mexique", "date": "", "x": 234.52, "y": 187.25, "img": "img/contracolonia/mx-01.jpg", "photos": ["img/contracolonia/mx-02.jpg", "img/contracolonia/mx-03.jpg", "img/contracolonia/mx-04.jpg", "img/contracolonia/mx-05.jpg", "img/contracolonia/mx-06.jpg"]}, {"name": "Yucatán, Mexique", "date": "", "x": 262.1, "y": 182.79, "img": "img/contracolonia/yu-01.jpg", "photos": ["img/contracolonia/yu-02.jpg", "img/contracolonia/yu-03.jpg", "img/contracolonia/yu-04.jpg", "img/contracolonia/yu-05.jpg", "img/contracolonia/yu-06.jpg", "img/contracolonia/yu-07.jpg", "img/contracolonia/yu-08.jpg", "img/contracolonia/yu-09.jpg"]}, {"name": "Chichicastenango, Guatemala", "date": "", "x": 257.78, "y": 200.27, "img": "img/contracolonia/ch-01.jpg", "photos": ["img/contracolonia/ch-02.jpg", "img/contracolonia/ch-03.jpg", "img/contracolonia/ch-04.jpg", "img/contracolonia/ch-05.jpg", "img/contracolonia/ch-06.jpg", "img/contracolonia/ch-07.jpg"]}, {"name": "Saraguro, Équateur", "date": "", "x": 292.23, "y": 254.1, "img": "img/contracolonia/sa-01.jpg", "photos": ["img/contracolonia/sa-02.jpg", "img/contracolonia/sa-03.jpg", "img/contracolonia/sa-04.jpg", "img/contracolonia/sa-05.jpg", "img/contracolonia/sa-06.jpg"]}, {"name": "Choquecancha, Pérou", "date": "", "x": 313.06, "y": 282.17, "img": "img/contracolonia/cq-01.jpg", "photos": ["img/contracolonia/cq-02.jpg", "img/contracolonia/cq-03.jpg", "img/contracolonia/cq-04.jpg", "img/contracolonia/cq-05.jpg", "img/contracolonia/cq-06.jpg", "img/contracolonia/cq-07.jpg"]}, {"name": "Salta, Argentine", "date": "", "x": 332.31, "y": 315.49, "img": "img/contracolonia/sl-01.jpg", "photos": ["img/contracolonia/sl-02.jpg", "img/contracolonia/sl-03.jpg", "img/contracolonia/sl-04.jpg", "img/contracolonia/sl-05.jpg"]}];
+  var LABELS=[{"t": "Mexique", "x": 224.75, "y": 172.55}, {"t": "Cuba", "x": 292.9, "y": 182.12}, {"t": "Guatemala", "x": 260.13, "y": 198.36}, {"t": "Colombie", "x": 308.85, "y": 232.0}, {"t": "Venezuela", "x": 329.73, "y": 223.3}, {"t": "Équateur", "x": 294.64, "y": 247.37}, {"t": "Pérou", "x": 303.05, "y": 269.7}, {"t": "Brésil", "x": 374.1, "y": 272.6}, {"t": "Bolivie", "x": 334.95, "y": 297.25}, {"t": "Paraguay", "x": 353.22, "y": 311.17}, {"t": "Chili", "x": 317.84, "y": 333.5}, {"t": "Argentine", "x": 333.5, "y": 348.0}, {"t": "Uruguay", "x": 359.6, "y": 338.43}];
+  var BOX={x0:179.8,y0:147.9,x1:423.4,y1:406.0};
+  var WORLD={w:1044,h:412}, MINW=0.8, MAXW=1044;
+  var svg=document.getElementById('map'), area=document.querySelector('.carte'), layer=document.getElementById('pinlayer'), panel=document.getElementById('panel');
+  var rect=svg.getBoundingClientRect(), vb={x:0,y:0,w:1044}, cur=-1, anim=null;
+  var MP=[];
+  LABELS.forEach(function(l){ var d=document.createElement('div'); d.className='clbl'; var s=document.createElement('span'); s.textContent=l.t; d.appendChild(s); layer.appendChild(d); MP.push({el:d,x:l.x,y:l.y,label:true}); });
+  PLACES.forEach(function(p,i){ var b=document.createElement('button'); b.type='button'; b.className='mpin'; b.textContent=i+1; b.setAttribute('data-i',i); b.setAttribute('aria-label',(i+1)+'. '+p.name+', '+p.date); layer.appendChild(b); MP.push({el:b,x:p.x,y:p.y}); });
+  function H(){ return vb.w*rect.height/rect.width; }
+  function S(){ return vb.w/rect.width; }
+  function clamp(){
+    vb.w=Math.min(Math.max(vb.w,MINW),MAXW); var h=H();
+    if(vb.w>=WORLD.w) vb.x=(WORLD.w-vb.w)/2; else vb.x=Math.min(Math.max(vb.x,0),WORLD.w-vb.w);
+    if(h>=WORLD.h) vb.y=(WORLD.h-h)/2; else vb.y=Math.min(Math.max(vb.y,0),WORLD.h-h);
+  }
+  function render(){
+    if(area.scrollLeft||area.scrollTop){ area.scrollLeft=0; area.scrollTop=0; }
+    if(layer.scrollLeft||layer.scrollTop){ layer.scrollLeft=0; layer.scrollTop=0; }
+    clamp();
+    svg.setAttribute('viewBox',vb.x+' '+vb.y+' '+vb.w+' '+H());
+    var s=S();
+    svg.querySelectorAll('.land,.lake').forEach(function(l){l.setAttribute('stroke-width',1*s);});
+    var r=svg.querySelector('.route'); r.setAttribute('stroke-width',2*s); r.setAttribute('stroke-dasharray',(6*s)+' '+(6*s));
+    var ox=rect.left-area.getBoundingClientRect().left, oy=rect.top-area.getBoundingClientRect().top;
+    var showLbl=vb.w<700;
+    area.classList.toggle('zfar',vb.w>150);
+    MP.forEach(function(m){
+      if(m.label){ m.el.style.display=showLbl?'':'none'; if(!showLbl) return; }
+      m.el.style.transform='translate('+(ox+(m.x-vb.x)/s).toFixed(1)+'px,'+(oy+(m.y-vb.y)/s).toFixed(1)+'px)';
+    });
+    placeCard();
+  }
+  function toMap(cx,cy){ return {x:vb.x+(cx-rect.left)*S(), y:vb.y+(cy-rect.top)*S()}; }
+  function zoomAround(px,py,newW){ var sx=(px-vb.x)/S(), sy=(py-vb.y)/S(); vb.w=Math.min(Math.max(newW,MINW),MAXW); vb.x=px-sx*S(); vb.y=py-sy*S(); render(); }
+  function stopAnim(){ if(anim){ cancelAnimationFrame(anim); anim=null; } }
+  function ease(t){ return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2; }
+  function animZoom(px,py,tw,ms){ stopAnim(); var w0=vb.w,t0=performance.now(); tw=Math.min(Math.max(tw,MINW),MAXW);
+    (function step(now){ var t=Math.min(1,(now-t0)/ms); zoomAround(px,py,w0*Math.pow(tw/w0,ease(t))); anim=t<1?requestAnimationFrame(step):null; })(t0); }
+  function flyTo(cx,cy,w,ms){ stopAnim(); var c0={x:vb.x+vb.w/2,y:vb.y+H()/2}, w0=vb.w, t0=performance.now();
+    (function step(now){ var t=Math.min(1,(now-t0)/ms), k=ease(t); vb.w=w0*Math.pow(w/w0,k); vb.x=c0.x+(cx-c0.x)*k-vb.w/2; vb.y=c0.y+(cy-c0.y)*k-H()/2; render(); anim=t<1?requestAnimationFrame(step):null; })(t0); }
+  function homeView(){ var bw=BOX.x1-BOX.x0, bh=BOX.y1-BOX.y0; return {x:BOX.x0+bw/2,y:BOX.y0+bh/2,w:Math.max(bw*1.05,bh*1.05*rect.width/rect.height)}; }
+  function showHome(a){ var v=homeView(); if(a) flyTo(v.x,v.y,v.w,600); else { vb.w=v.w; vb.x=v.x-vb.w/2; vb.y=v.y-H()/2; render(); } }
+  function centerPt(){ return {x:vb.x+vb.w/2,y:vb.y+H()/2}; }
+  document.getElementById('zin').onclick=function(){ var c=centerPt(); animZoom(c.x,c.y,vb.w/2,250); };
+  document.getElementById('zout').onclick=function(){ var c=centerPt(); animZoom(c.x,c.y,vb.w*2,250); };
+  document.getElementById('reset').onclick=function(){ closePanel(); showHome(true); };
+  function ignore(t){ return !!(t&&t.closest&&t.closest('.tools,.panel-wrap')); }
+  var lastTap={t:0,x:0,y:0};
+  function tapAt(target,x,y){
+    var pin=target&&target.closest?target.closest('.mpin'):null;
+    if(pin){
+      var i=+pin.getAttribute('data-i'), r=pin.getBoundingClientRect(), near=false;
+      layer.querySelectorAll('.mpin').forEach(function(o){ if(o===pin) return; var q=o.getBoundingClientRect(); if(Math.hypot(q.left-r.left,q.top-r.top)<r.width*1.1) near=true; });
+      if(near && vb.w>MINW*2){ closePanel(); var p=PLACES[i]; animZoom(p.x,p.y,vb.w/4,450); return; }
+      openPanel(i); return;
+    }
+    var now=performance.now();
+    if(now-lastTap.t<320&&Math.hypot(x-lastTap.x,y-lastTap.y)<30){ var p=toMap(x,y); animZoom(p.x,p.y,vb.w/2,280); lastTap.t=0; }
+    else { closePanel(); lastTap={t:now,x:x,y:y}; }
+  }
+  var T=null;
+  function arr(e){ return Array.prototype.slice.call(e.touches); }
+  function begin(list){
+    rect=svg.getBoundingClientRect();
+    if(list.length>=2){ var a=list[0],b=list[1],mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2; T.mode='pinch'; T.d0=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1; T.w0=vb.w; T.anchor=toMap(mx,my); T.moved=true; T.pinched=true; }
+    else if(list.length===1){ T.mode='pan'; T.anchor=toMap(list[0].clientX,list[0].clientY); }
+  }
+  area.addEventListener('touchstart',function(e){ if(ignore(e.target)) return; e.preventDefault(); stopAnim(); var l=arr(e);
+    if(!T){ var t=l[0]; T={moved:false,pinched:false,sx:t.clientX,sy:t.clientY,target:e.target,vel:{x:0,y:0,t:performance.now(),lx:t.clientX,ly:t.clientY}}; }
+    begin(l); },{passive:false});
+  area.addEventListener('touchmove',function(e){ if(!T) return; e.preventDefault(); var l=arr(e);
+    if(T.mode==='pinch'&&l.length>=2){ var a=l[0],b=l[1],mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1;
+      vb.w=Math.min(Math.max(T.w0*T.d0/d,MINW),MAXW); vb.x=T.anchor.x-(mx-rect.left)*S(); vb.y=T.anchor.y-(my-rect.top)*S(); render(); }
+    else if(T.mode==='pan'&&l.length===1){ var t=l[0]; if(!T.moved&&Math.hypot(t.clientX-T.sx,t.clientY-T.sy)>8) T.moved=true; if(!T.moved) return;
+      vb.x=T.anchor.x-(t.clientX-rect.left)*S(); vb.y=T.anchor.y-(t.clientY-rect.top)*S(); render();
+      var now=performance.now(),dt=Math.max(1,now-T.vel.t); T.vel={x:.7*(t.clientX-T.vel.lx)/dt+.3*T.vel.x,y:.7*(t.clientY-T.vel.ly)/dt+.3*T.vel.y,t:now,lx:t.clientX,ly:t.clientY}; }
+  },{passive:false});
+  function endT(e){ if(!T) return; e.preventDefault(); var l=arr(e);
+    if(l.length>0){ begin(l); if(l.length===1){ var t=l[0]; T.vel={x:0,y:0,t:performance.now(),lx:t.clientX,ly:t.clientY}; } return; }
+    var g=T; T=null; if(e.type==='touchcancel') return;
+    if(!g.moved){ var c=e.changedTouches[0]; tapAt(g.target,c.clientX,c.clientY); } else if(!g.pinched) fling(g.vel); }
+  area.addEventListener('touchend',endT,{passive:false}); area.addEventListener('touchcancel',endT,{passive:false});
+  ['gesturestart','gesturechange','gestureend'].forEach(function(n){ area.addEventListener(n,function(e){ e.preventDefault(); },{passive:false}); });
+  function fling(v){ var vx=v.x,vy=v.y,last=performance.now(); if(Math.hypot(vx,vy)<.3||last-v.t>80) return; stopAnim();
+    (function step(now){ var dt=now-last; last=now; vb.x-=vx*dt*S(); vb.y-=vy*dt*S(); render(); var k=Math.pow(.994,dt); vx*=k; vy*=k; anim=Math.hypot(vx,vy)>.02?requestAnimationFrame(step):null; })(last); }
+  var M=null;
+  area.addEventListener('mousedown',function(e){ if(e.button!==0||ignore(e.target)) return; e.preventDefault(); stopAnim(); rect=svg.getBoundingClientRect();
+    M={sx:e.clientX,sy:e.clientY,moved:false,target:e.target,anchor:toMap(e.clientX,e.clientY),vel:{x:0,y:0,t:performance.now(),lx:e.clientX,ly:e.clientY}}; svg.classList.add('drag'); });
+  window.addEventListener('mousemove',function(e){ if(!M) return; if(!M.moved&&Math.hypot(e.clientX-M.sx,e.clientY-M.sy)>4) M.moved=true; if(!M.moved) return;
+    vb.x=M.anchor.x-(e.clientX-rect.left)*S(); vb.y=M.anchor.y-(e.clientY-rect.top)*S(); render();
+    var now=performance.now(),dt=Math.max(1,now-M.vel.t); M.vel={x:.7*(e.clientX-M.vel.lx)/dt+.3*M.vel.x,y:.7*(e.clientY-M.vel.ly)/dt+.3*M.vel.y,t:now,lx:e.clientX,ly:e.clientY}; });
+  window.addEventListener('mouseup',function(e){ if(!M) return; var g=M; M=null; svg.classList.remove('drag'); if(!g.moved) tapAt(g.target,e.clientX,e.clientY); else fling(g.vel); });
+  area.addEventListener('dblclick',function(e){ e.preventDefault(); });
+  var wAcc=0,wPt=null,wRaf=null;
+  area.addEventListener('wheel',function(e){ if(ignore(e.target)) return; e.preventDefault(); stopAnim();
+    var d=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?400:1); d=Math.max(-120,Math.min(120,d)); wAcc+=d*(e.ctrlKey?.01:.0015); wPt={x:e.clientX,y:e.clientY};
+    if(!wRaf) wRaf=requestAnimationFrame(function(){ wRaf=null; rect=svg.getBoundingClientRect(); var p=toMap(wPt.x,wPt.y); zoomAround(p.x,p.y,vb.w*Math.exp(Math.max(-.6,Math.min(.6,wAcc)))); wAcc=0; });
+  },{passive:false});
+  window.addEventListener('resize',function(){ var c=centerPt(); rect=svg.getBoundingClientRect(); vb.x=c.x-vb.w/2; vb.y=c.y-H()/2; render(); });
+  function fitCard(){
+    /* la fiche doit toujours tenir dans la carte : on réduit la hauteur des photos si besoin, puis on fait défiler le texte */
+    var area=document.querySelector('.carte'), box=panel.firstElementChild, ch=area.clientHeight, imgs=box.querySelectorAll('.pcar img'), MAXH=230, MINH=70;
+    imgs.forEach(function(im){ im.style.height=MAXH+'px'; }); box.style.maxHeight=''; box.style.overflowY='';
+    var over=box.offsetHeight-(ch-24);
+    if(over>0){ var nh=Math.max(MINH,MAXH-over); imgs.forEach(function(im){ im.style.height=nh+'px'; }); }
+    if(box.offsetHeight>ch-24){ box.style.maxHeight=(ch-24)+'px'; box.style.overflowY='auto'; }
+  }
+  function placeCard(){
+    if(cur<0) return; fitCard(); var pin=layer.querySelector('.mpin[data-i="'+cur+'"]'); if(!pin) return;
+    var car=area.getBoundingClientRect(), r=pin.getBoundingClientRect(), cx=r.left+r.width/2-car.left, cy=r.top+r.height/2-car.top;
+    var w=panel.firstElementChild.offsetWidth||250, h=panel.firstElementChild.offsetHeight||300;
+    var x=cx+28; if(x+w>car.width-12) x=cx-28-w;
+    if(x<12){ x=Math.min(Math.max(12,cx-w/2),car.width-w-12); var y2=cy+28; if(y2+h>car.height-12) y2=cy-28-h; panel.style.left=x+'px'; panel.style.top=Math.max(12,y2)+'px'; return; }
+    var y=Math.max(12,Math.min(cy-h/2,car.height-h-12)); panel.style.left=x+'px'; panel.style.top=y+'px';
+  }
+  function openPanel(i){
+    cur=i; var p=PLACES[i];
+    layer.querySelectorAll('.mpin').forEach(function(el){ el.classList.toggle('on',+el.getAttribute('data-i')===i); });
+    document.getElementById('pstep').textContent='Étape '+(i+1)+' / '+PLACES.length;
+    document.getElementById('ptitle').textContent=p.name;
+    document.getElementById('pdate').textContent=p.date||'';
+    var all=(p.img?[p.img]:[]).concat(p.photos||[]);
+    document.getElementById('pmore').textContent=all.length?'Glissez pour voir les '+all.length+' photos':'Photos bientôt';
+    var car=document.getElementById('pcar'), cnt=document.getElementById('pcount'); car.innerHTML=''; car.scrollLeft=0;
+    all.forEach(function(src,k){ var im=document.createElement('img'); im.src=src; im.alt=p.name+', photo '+(k+1); im.loading=k?'lazy':'eager'; if(!k) im.onload=placeCard; car.appendChild(im); });
+    car.style.display=all.length?'':'none'; cnt.style.display=all.length>1?'':'none'; cnt.textContent='1 / '+all.length;
+    panel.classList.add('open'); placeCard();
+  }
+  function closePanel(){ cur=-1; panel.classList.remove('open'); layer.querySelectorAll('.mpin.on').forEach(function(el){el.classList.remove('on');}); }
+  document.getElementById('close').onclick=closePanel;
+  MP.forEach(function(m){ if(m.label) return; m.el.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openPanel(+m.el.getAttribute('data-i')); } }); });
+  var pcar=document.getElementById('pcar');
+  pcar.addEventListener('scroll',function(){ var n=pcar.children.length; if(n>1){ var k=Math.round(pcar.scrollLeft/pcar.clientWidth); document.getElementById('pcount').textContent=(k+1)+' / '+n; } });
+  pcar.addEventListener('click',function(e){
+    var p=PLACES[cur]; if(!p) return; var imgs=[].slice.call(pcar.children); var k=Math.max(0,imgs.indexOf(e.target));
+    var items=imgs.map(function(im){return {src:im.getAttribute('src'),alt:im.alt};});
+    if(window.openLightbox) window.openLightbox(items,k);
+  });
+  document.addEventListener('keydown',function(e){ if(document.getElementById('lb').open) return; if(e.key==='Escape') closePanel(); if(cur<0) return;
+    if(e.key==='ArrowRight') openPanel((cur+1)%PLACES.length); if(e.key==='ArrowLeft') openPanel((cur+PLACES.length-1)%PLACES.length); });
+  showHome(false);
+})();
+</script>
+</body>
+</html>
