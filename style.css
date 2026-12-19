@@ -571,3 +571,5 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 .reportages .rep-sq img{width:auto;min-width:0;height:auto;aspect-ratio:auto;object-fit:contain;object-position:50% 50%!important}
 .reportages h1.rep-title{font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:-.01em;line-height:normal;font-size:1.15rem;margin:0 0 56px;padding:0;border:0}
 .reportages h1.rep-title::after{display:none}
+.reportages .rep-extra{margin-bottom:10px}
+@media(min-width:761px){.reportages .rep-feat-sl{align-items:start}}
