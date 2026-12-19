@@ -529,3 +529,5 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 .backlink:hover{text-decoration:underline;text-underline-offset:4px}
 .backlink:hover span{transform:translateX(-4px)}
 .backlink.bottom{margin:48px 0 0}
+/* Menu à 6 liens : tient sur une ligne sur téléphone */
+@media(max-width:760px){.mainnav{width:100%;justify-content:space-between;gap:0;flex-wrap:nowrap}.mainnav a{font-size:.6rem;letter-spacing:.02em;white-space:nowrap}}
