@@ -573,3 +573,5 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 .reportages h1.rep-title::after{display:none}
 .reportages .rep-extra{margin-bottom:10px}
 @media(min-width:761px){.reportages .rep-feat-sl{align-items:start}}
+.reportages .rep-feat{margin-bottom:110px}
+@media(max-width:760px){.reportages .rep-feat{margin-bottom:72px}}
