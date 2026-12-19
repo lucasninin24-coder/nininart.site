@@ -1,0 +1,67 @@
+[
+ {
+  "id": "sortir",
+  "name": "Sortir",
+  "price": 250,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [],
+  "description": "Peinture à l’huile sur bois toilé.\n15 x 15 cm. Encadré.",
+  "created": "2026-12-19",
+  "stock": 1
+ },
+ {
+  "id": "symbiose-i",
+  "name": "Symbiose I",
+  "price": 400,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [],
+  "description": "Peinture à l’huile sur bois toilé.\n22 x 42 cm. Encadré.",
+  "created": "2026-12-19",
+  "stock": 1
+ },
+ {
+  "id": "symbiose-ii",
+  "name": "Symbiose II",
+  "price": 350,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [],
+  "description": "Peinture à l’huile sur bois toilé.\n15 x 20 cm. Encadré.",
+  "created": "2026-12-19",
+  "stock": 1
+ },
+ {
+  "id": "contraste-ii",
+  "name": "Contraste II",
+  "price": 550,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [],
+  "description": "Peinture à l’huile sur toile.\n20 x 30 cm.",
+  "created": "2026-12-19",
+  "stock": 1
+ },
+ {
+  "id": "retable-contracolonia",
+  "name": "Retable Contracolonia",
+  "price": 2500,
+  "available": true,
+  "visible": false,
+  "category": "originaux",
+  "options": [],
+  "images": [],
+  "description": "Acrylique sur bois découpé à la main.\n80 x 94 cm ouvert.",
+  "created": "2026-12-19",
+  "stock": 1
+ }
+]

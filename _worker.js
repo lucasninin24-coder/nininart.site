@@ -69,7 +69,22 @@ function need(env, ...keys) {
 async function getProducts(env, request) {
   if (env.KV) {
     const v = await env.KV.get('products', 'json');
-    if (v) return v;
+    if (v) {
+      /* Œuvres ajoutées depuis le dépôt : insérées une seule fois dans la base (ensuite modifiables dans la gestion) */
+      try {
+        const done = (await env.KV.get('extras_done', 'json')) || [];
+        const r = await env.ASSETS.fetch(new Request(new URL('/produits-extra.json', request.url)));
+        const extra = r.ok ? await r.json() : [];
+        const fresh = extra.filter(p => !done.includes(p.id) && !v.some(x => x.id === p.id));
+        if (fresh.length || extra.some(p => !done.includes(p.id))) {
+          const out = fresh.length ? v.concat(fresh) : v;
+          if (fresh.length) await env.KV.put('products', JSON.stringify(out));
+          await env.KV.put('extras_done', JSON.stringify(extra.map(p => p.id)));
+          return out;
+        }
+      } catch (e) {}
+      return v;
+    }
   }
   const r = await env.ASSETS.fetch(new Request(new URL('/produits.json', request.url)));
   const list = await r.json();
