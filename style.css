@@ -608,3 +608,5 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 .reportages .rep-feat-wi .rep-video{position:relative}
 .reportages .rep-feat-wi .rep-video .docvid{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto!important;object-fit:cover}
 }
+.cp-more .cp-big{display:block;margin-bottom:6px}
+.cp-more .cp-big img{display:block}
