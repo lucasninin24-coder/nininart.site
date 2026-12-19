@@ -493,3 +493,7 @@ html.embed main section.carte{position:fixed!important;inset:0;height:100vh!impo
 @media(min-width:761px){
 .mapframe{display:block;flex:1 1 0;min-height:280px;width:100%;border:0;background:#dfe8ea}
 }
+/* Accueil, version ordinateur : la phrase sous la photo est plus grande et occupe toute la largeur de la ligne en dessous */
+@media(min-width:761px){
+.home-tag.home-bio{max-width:1100px;width:100%;padding-left:5vw;padding-right:5vw;font-size:1.3rem;line-height:1.65;box-sizing:border-box}
+}
