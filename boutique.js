@@ -4,6 +4,17 @@
   var memCart = [];
   function soldLabel(p) { return p.category === 'editions' ? 'Sold out' : 'Collection privée'; }
   var CATS = { originaux: 'Œuvre unique', editions: 'Édition', sculptures: 'Œuvre unique' };
+  /* Séries, dans l'ordre du catalogue (décembre 2026) */
+  var SERIES = [
+    ['ceremonia', 'CEREMONIA', ['chakana-la-collection','chakana-le-support','septembre-kulla-raymi','offrandes-numeriques']],
+    ['chroniques', 'Chroniques de Résistances', ['la-chola','l-eau','les-racines','fragment-02','fragment-03','fragment-05','fragment-06','fragment-08','affiche-chroniques-de-resistances','chroniques-de-resistances','01-mexico','02-la-resistance-oaxaca','03-desir-de-liberte-i-cuba','04-desir-de-liberte-ii-cuba','03-04-reve-de-liberte-cuba','05-apus-cusco','06-titicaca','07-chola','miroir-du-passe-i','09-miroir-du-passe-ii','08-09-miroir-du-passe-i-ii','10-memoire-collective','coffret-cartes-post-coloni-ales','coffret-premium-cartes-post-coloni-ales']],
+    ['creatures', 'Créatures', ['nino-01-10','nino-02-10','nino-03-10','nino-04-10','nino-05-10','nino-06-10','nino-07-10','nino-08-10','nino-09-10','nino-10-10','el-viaje-de-tlaloc-iii','el-viaje-de-tlaloc-ii','el-viaje-de-tlaloc-i','contrastes','condor','le-conte-des-reveurs','briser-le-mur','ouvrir','permis-de-construir','permis-de-construire','la-espera','le-silence','vestigios-de-modernidad']],
+    ['contracolonia', 'Contracolonia', ['jesus','la-mariana','gotico-latino-americano','la-joconda','argentine','guatemala','mexique','carnet-de-voyage','perou','equateur','el-chichicastenango','el-planton','la-hija-del-mais','el-hijo-del-oro','las-senoritas-de-chiapas','el-grito-maya']]
+  ];
+  var SERIE_OF = {}, RANK = {}, SERIE_NAME = {}, rk = 0;
+  SERIES.forEach(function (s) { SERIE_NAME[s[0]] = s[1]; s[2].forEach(function (id) { SERIE_OF[id] = s[0]; RANK[id] = rk++; }); });
+  function rankOf(p) { return RANK.hasOwnProperty(p.id) ? RANK[p.id] : 10000; }
+
 
   function readCart() {
     try { var v = localStorage.getItem(CART_KEY); return v ? JSON.parse(v) : memCart; }
@@ -75,15 +86,15 @@
 
   /* ---------- Catalogue ---------- */
   function initShop(root) {
-    var state = { cat: 'tout', dispo: false };
+    var state = { cat: 'tout', serie: 'tout', dispo: false };
     var grid = root.querySelector('.shop-grid');
     var count = root.querySelector('.shop-count');
     loadProducts().then(function (all) {
-      all.sort(function (a, b) { return (b.available - a.available) || b.created.localeCompare(a.created); });
+      all.sort(function (a, b) { return (b.available - a.available) || (rankOf(a) - rankOf(b)) || String(b.created || '').localeCompare(String(a.created || '')); });
       function render() {
         var list = all.filter(function (p) {
           var cat = p.category === 'editions' ? 'editions' : 'originaux';
-          return (state.cat === 'tout' || cat === state.cat) && (!state.dispo || p.available);
+          return (state.cat === 'tout' || cat === state.cat) && (state.serie === 'tout' || SERIE_OF[p.id] === state.serie) && (!state.dispo || p.available);
         });
         count.textContent = list.length + (list.length > 1 ? ' œuvres' : ' œuvre');
         grid.innerHTML = list.map(function (p) {
@@ -98,6 +109,13 @@
         b.addEventListener('click', function () {
           state.cat = b.dataset.cat;
           root.querySelectorAll('[data-cat]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+          render();
+        });
+      });
+      root.querySelectorAll('[data-serie]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          state.serie = b.dataset.serie;
+          root.querySelectorAll('[data-serie]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
           render();
         });
       });
@@ -130,7 +148,7 @@
             return '<button type="button" data-i="' + i + '" aria-label="Image ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '>' + imgTag(u, 200, '') + '</button>';
           }).join('') + '</div>' : '') + '</div>' +
           '<div class="pinfo">' +
-            '<p class="meta">' + esc(CATS[p.category] || 'Œuvre') + '</p>' +
+            '<p class="meta">' + esc(CATS[p.category] || 'Œuvre') + (SERIE_OF[p.id] ? ' · Série ' + esc(SERIE_NAME[SERIE_OF[p.id]]) : '') + '</p>' +
             '<h1>' + esc(p.name) + '</h1>' +
             '<p class="pprice">' + (p.available ? euro(p.price) : soldLabel(p)) + '</p>' +
             '<div class="pdesc">' + esc(p.description).replace(/\n/g, '<br>') + '</div>' +
@@ -214,7 +232,8 @@
           var ship = shopSettings.shipping[form.pays.value] || 0;
           if (shopSettings.freeFrom && total >= shopSettings.freeFrom) ship = 0;
           shipRow.hidden = false; grand.hidden = false;
-          shipRow.querySelector('strong').textContent = ship ? euro(ship) : 'Offerte';
+          shipRow.querySelector('span').textContent = form.pays.value === 'PICKUP' ? 'Retrait à l’atelier' : 'Livraison';
+          shipRow.querySelector('strong').textContent = ship ? euro(ship) : (form.pays.value === 'PICKUP' ? 'Offert' : 'Offerte');
           grand.querySelector('strong').textContent = euro(total + ship);
           root.querySelector('.small-ship').hidden = true;
         }

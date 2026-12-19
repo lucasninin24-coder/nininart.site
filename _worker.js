@@ -19,8 +19,8 @@
 const DEFAULT_SETTINGS = { shipping: { FR: 10, EU: 20, WORLD: 35 }, freeFrom: null };
 const EU = ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'];
 const WORLD = ['GB', 'CH', 'NO', 'IS', 'LI', 'MC', 'AD', 'US', 'CA', 'MX', 'AR', 'BR', 'CL', 'CO', 'PE', 'BO', 'EC', 'UY', 'PY', 'CR', 'GT', 'PA', 'DO', 'AU', 'NZ', 'JP', 'KR', 'SG', 'HK', 'TW', 'IL', 'AE', 'MA', 'TN', 'ZA', 'TR', 'IN', 'TH', 'MY', 'ID', 'PH', 'VN'];
-const ZONES = { FR: ['FR', 'MC'], EU: EU, WORLD: WORLD };
-const ZONE_LABEL = { FR: 'France', EU: 'Union européenne', WORLD: 'International' };
+const ZONES = { FR: ['FR', 'MC'], EU: EU, WORLD: WORLD, PICKUP: [] };
+const ZONE_LABEL = { FR: 'France', EU: 'Union européenne', WORLD: 'International', PICKUP: 'Retrait à l’atelier (Montrouge)' };
 const ADMIN_TTL = 7 * 24 * 3600;
 
 export default {
@@ -107,7 +107,7 @@ async function priceCart(env, request, items, zone) {
   const settings = await getSettings(env);
   const subtotal = lines.reduce((s, l) => s + l.unit * l.qty, 0);
   let shipping = cents(settings.shipping[zone] || 0);
-  if (settings.freeFrom != null && subtotal >= cents(settings.freeFrom)) shipping = 0;
+  if (zone === 'PICKUP' || (settings.freeFrom != null && subtotal >= cents(settings.freeFrom))) shipping = 0;
   return { lines, subtotal, shipping, total: subtotal + shipping, zone };
 }
 
@@ -191,8 +191,10 @@ async function stripeCreate(env, cart, ref, origin) {
     mode: 'payment',
     locale: 'fr',
     line_items,
-    shipping_address_collection: { allowed_countries: countries },
-    shipping_options: { 0: { shipping_rate_data: { type: 'fixed_amount', display_name: 'Livraison ' + ZONE_LABEL[cart.zone], fixed_amount: { amount: cart.shipping, currency: 'eur' } } } },
+    ...(cart.zone === 'PICKUP' ? {} : {
+      shipping_address_collection: { allowed_countries: countries },
+      shipping_options: { 0: { shipping_rate_data: { type: 'fixed_amount', display_name: 'Livraison ' + ZONE_LABEL[cart.zone], fixed_amount: { amount: cart.shipping, currency: 'eur' } } } }
+    }),
     phone_number_collection: { enabled: 'true' },
     allow_promotion_codes: 'true',
     client_reference_id: ref,
@@ -281,7 +283,7 @@ async function paypalCreate(env, cart, ref, origin) {
     payment_source: {
       paypal: {
         experience_context: {
-          brand_name: 'Ninin', locale: 'fr-FR', shipping_preference: 'GET_FROM_FILE', user_action: 'PAY_NOW',
+          brand_name: 'Ninin', locale: 'fr-FR', shipping_preference: cart.zone === 'PICKUP' ? 'NO_SHIPPING' : 'GET_FROM_FILE', user_action: 'PAY_NOW',
           return_url: origin + '/api/paypal-return?ref=' + ref, cancel_url: origin + '/panier.html'
         }
       }
@@ -327,7 +329,8 @@ async function recordOrder(env, ref, info) {
     client: info.client, address: info.address, zone: pending.zone,
     lines: pending.lines, subtotal: pending.subtotal, shipping: pending.shipping, total: pending.total
   };
-  if (info.address && info.address.country && !ZONES[pending.zone].includes(info.address.country)) {
+  if (pending.zone === 'PICKUP') order.note = 'RETRAIT À L’ATELIER (Montrouge) : pas de livraison, à convenir avec le client.';
+  else if (info.address && info.address.country && !ZONES[pending.zone].includes(info.address.country)) {
     order.note = 'Attention : adresse hors de la zone de livraison payée (' + ZONE_LABEL[pending.zone] + ').';
   }
   if (info.paid != null && info.paid !== pending.total) order.note = (order.note ? order.note + ' ' : '') + 'Montant payé : ' + money(info.paid) + ' €.';
@@ -349,9 +352,9 @@ async function notifyOrder(env, o) {
   const html = '<h2>Nouvelle commande ' + esc(o.ref) + '</h2>' +
     '<p>Paiement : ' + (o.provider === 'paypal' ? 'PayPal' : 'Carte (Stripe)') + '</p>' +
     '<p><strong>' + esc(o.client.name) + '</strong><br>' + esc(o.client.email) + '<br>' + esc(o.client.phone) + '</p>' +
-    '<p>' + [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.state, a.country].filter(Boolean).map(esc).join('<br>') + '</p>' +
+    (o.zone === 'PICKUP' ? '<p><strong>Retrait à l’atelier (Montrouge)</strong></p>' : '<p>' + [a.line1, a.line2, [a.postal_code, a.city].filter(Boolean).join(' '), a.state, a.country].filter(Boolean).map(esc).join('<br>') + '</p>') +
     '<ul>' + o.lines.map(l => '<li>' + esc(l.name) + (l.option ? ' – ' + esc(l.option) : '') + ' × ' + l.qty + ' : ' + e(l.unit * l.qty) + '</li>').join('') + '</ul>' +
-    '<p>Livraison : ' + e(o.shipping) + '<br><strong>Total : ' + e(o.total) + '</strong></p>' +
+    '<p>' + (o.zone === 'PICKUP' ? 'Retrait à l’atelier' : 'Livraison') + ' : ' + e(o.shipping) + '<br><strong>Total : ' + e(o.total) + '</strong></p>' +
     (o.note ? '<p style="color:#b00">' + esc(o.note) + '</p>' : '') +
     '<p>Détails et suivi : page « Gestion » du site, onglet Commandes.</p>';
   await brevoMail(env, { to: env.CONTACT_EMAIL, subject: 'Nouvelle commande ' + o.ref + ' – ' + e(o.total), html });
