@@ -588,3 +588,4 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 .reportages .rep-side .rep-extra{order:5;margin:6px 0 0}
 .reportages .rep-side .rep-sq:not(.rep-extra){order:6}
 }
+.reportages .vdesc p{margin:0 0 .7em;text-align:justify;hyphens:auto}.reportages .vdesc p:last-child{margin:0}
