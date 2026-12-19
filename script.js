@@ -38,9 +38,12 @@
 (function(){
   document.querySelectorAll('.slides').forEach(function(sl,n){
     var im=sl.querySelectorAll('img');if(im.length<2)return;var i=0;
-    setTimeout(function(){setInterval(function(){
+    var pj=!!sl.closest('.projets'),dk=function(){return window.matchMedia&&matchMedia('(min-width:761px)').matches};
+    function tick(){
       im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');
-    },sl.closest('.projets')?10000:3500)},sl.closest('.projets')?n*2500:n*900);
+      setTimeout(tick,pj?(dk()?18000:10000):3500);
+    }
+    setTimeout(function(){setTimeout(tick,pj?(dk()?18000:10000):3500)},pj?n*3000:n*900);
   });
 })();
 (function(){
