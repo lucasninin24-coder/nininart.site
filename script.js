@@ -40,7 +40,7 @@
     var im=sl.querySelectorAll('img');if(im.length<2)return;var i=0;
     setTimeout(function(){setInterval(function(){
       im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on');
-    },3500)},n*900);
+    },sl.closest('.projets')?10000:3500)},sl.closest('.projets')?n*2500:n*900);
   });
 })();
 (function(){
