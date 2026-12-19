@@ -575,3 +575,16 @@ main section.carte{height:72vh;min-height:480px;max-height:760px}
 @media(min-width:761px){.reportages .rep-feat-sl{align-items:start}}
 .reportages .rep-feat{margin-bottom:110px}
 @media(max-width:760px){.reportages .rep-feat{margin-bottom:72px}}
+
+/* Reportages, téléphone : vidéo, titre, texte, "Issu du projet", puis photos */
+@media(max-width:760px){
+.reportages .rep-feat{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:120px}
+.reportages .rep-side{display:contents}
+.reportages .rep-video{order:0}
+.reportages .rep-side h2{order:1;margin:10px 0 0}
+.reportages .rep-side .rep-meta{order:2;margin:0}
+.reportages .rep-side .vdesc{order:3;margin:0}
+.reportages .rep-side .vsrc{order:4;margin:0 0 6px}
+.reportages .rep-side .rep-extra{order:5;margin:6px 0 0}
+.reportages .rep-side .rep-sq:not(.rep-extra){order:6}
+}
