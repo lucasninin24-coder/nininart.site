@@ -756,3 +756,4 @@ main.press:not(.press-read){padding-top:60px}
 
 /* Accueil ordinateur : pas de césure des mots (Lucas, Ninin) */
 @media(min-width:761px){.home-tag.home-bio,.home-tag.home-bio *{hyphens:none;-webkit-hyphens:none}}
+@media(min-width:761px){.home-tag.home-bio,.home-tag.home-bio *{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal;overflow-wrap:normal}}
