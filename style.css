@@ -706,3 +706,12 @@ main.press.press-read{display:block;padding-top:50px;max-width:1280px}
 .press h1.press-title{font-size:4vw;line-height:1.15;margin:0 0 44px;white-space:nowrap}
 .reportages h1.rep-title::after,.press h1.press-title::after{content:"";display:block;width:48px;height:2px;background:var(--ink);margin-top:18px}
 }
+
+/* La ligne sous les titres : même style que sur l'accueil (fine, grise, pleine largeur) */
+.reportages h1.rep-title,.press h1.press-title{max-width:none}
+@media(min-width:761px){
+.reportages h1.rep-title::after,main.press:not(.press-read) h1.press-title::after{width:100%;height:0;background:none;border-top:1px solid var(--line);margin-top:30px}
+}
+@media(max-width:760px){
+.reportages h1.rep-title::after,.press h1.press-title::after{width:100%;height:0;background:none;border-top:1px solid var(--line);margin-top:20px}
+}
