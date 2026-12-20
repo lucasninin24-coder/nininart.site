@@ -730,3 +730,9 @@ main.contact-page form input,main.contact-page form textarea{font-size:1.12rem;p
 main.contact-page form textarea{min-height:200px}
 main.contact-page .meta{font-size:1.05rem}
 }
+
+/* Ordinateur : même espace entre le menu et le titre sur Projets, Reportages et Presse */
+@media(min-width:761px){
+main.reportages{padding-top:60px}
+main.press:not(.press-read){padding-top:60px}
+}
