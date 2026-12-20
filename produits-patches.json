@@ -1,3 +1,49 @@
 [
- {"key":"masquer-test-1","id":"test","set":{"visible":false}}
+ {
+  "key": "masquer-test-1",
+  "id": "test",
+  "set": {
+   "visible": false
+  }
+ },
+ {
+  "key": "photo-sortir-1",
+  "id": "sortir",
+  "set": {
+   "images": [
+    "img/oeuvres/sortir.jpg"
+   ],
+   "visible": true
+  }
+ },
+ {
+  "key": "photo-symbiose-i-1",
+  "id": "symbiose-i",
+  "set": {
+   "images": [
+    "img/oeuvres/symbiose-i.jpg"
+   ],
+   "visible": true
+  }
+ },
+ {
+  "key": "photo-symbiose-ii-1",
+  "id": "symbiose-ii",
+  "set": {
+   "images": [
+    "img/oeuvres/symbiose-ii.jpg"
+   ],
+   "visible": true
+  }
+ },
+ {
+  "key": "photo-contraste-ii-1",
+  "id": "contraste-ii",
+  "set": {
+   "images": [
+    "img/oeuvres/contraste-ii.jpg"
+   ],
+   "visible": true
+  }
+ }
 ]
