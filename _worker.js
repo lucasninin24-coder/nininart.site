@@ -395,7 +395,7 @@ async function brevo(env, path, body) {
 async function brevoMail(env, { to, subject, html, replyTo }) {
   need(env, 'BREVO_SENDER', 'CONTACT_EMAIL');
   return brevo(env, 'smtp/email', {
-    sender: { name: 'Site Ninin', email: env.BREVO_SENDER },
+    sender: { name: 'Ninin', email: env.BREVO_SENDER },
     to: [{ email: to }], subject, htmlContent: html,
     ...(replyTo ? { replyTo } : {})
   });
