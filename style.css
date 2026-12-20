@@ -694,3 +694,8 @@ main.press.press-read{display:block;padding-top:50px;max-width:1280px}
 .press h1.press-title{grid-column:1/-1;font-size:1.9rem;line-height:1.1;color:var(--ink);margin:0 0 0}
 @media(min-width:761px){main.press:not(.press-read) h1.press-title{margin-bottom:-90px}}
 @media(max-width:760px){.press h1.press-title{font-size:1.5rem;margin:0 0 24px}}
+
+/* Ordinateur : petite ligne sous les titres Reportages et Presse */
+@media(min-width:761px){
+.reportages h1.rep-title::after,main.press:not(.press-read) h1.press-title::after{content:"";display:block;width:64px;height:2px;background:var(--ink);margin-top:26px}
+}
