@@ -67,7 +67,7 @@
  {
   "id": "test",
   "name": "Test",
-  "price": 0.5,
+  "price": 1.0,
   "available": true,
   "visible": true,
   "category": "editions",
