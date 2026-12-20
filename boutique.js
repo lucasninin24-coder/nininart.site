@@ -148,7 +148,7 @@
         '<p class="back"><a href="boutique.html">← Boutique</a></p>' +
         '<div class="product">' +
           '<div class="pgallery"><div class="pmain">' + imgTag(p.images[0], 1400, p.name) + '</div>' +
-          (p.images.length > 1 ? '<div class="thumbs">' + p.images.map(function (u, i) {
+          (p.images.length > 1 ? '<div class="pthumbs">' + p.images.map(function (u, i) {
             return '<button type="button" data-i="' + i + '" aria-label="Image ' + (i + 1) + '"' + (i ? '' : ' aria-current="true"') + '>' + imgTag(u, 200, '') + '</button>';
           }).join('') + '</div>' : '') + '</div>' +
           '<div class="pinfo">' +
@@ -168,16 +168,29 @@
           '</div>' +
         '</div>';
       var main = root.querySelector('.pmain img');
-      root.querySelectorAll('.thumbs button').forEach(function (b) {
-        b.addEventListener('click', function () {
-          var u = p.images[+b.dataset.i];
-          main.dataset.full = u; main.src = img(u, 1400);
-          root.querySelectorAll('.thumbs button').forEach(function (x) { x.removeAttribute('aria-current'); });
-          b.setAttribute('aria-current', 'true');
+      var thumbs = root.querySelectorAll('.pthumbs button');
+      var cur = 0, swiped = false;
+      function setImg(i) {
+        var n = p.images.length; if (!main || n < 2) return;
+        cur = (i + n) % n;
+        var u = p.images[cur];
+        main.dataset.full = u; main.src = img(u, 1400);
+        thumbs.forEach(function (x, k) { if (k === cur) x.setAttribute('aria-current', 'true'); else x.removeAttribute('aria-current'); });
+      }
+      thumbs.forEach(function (b) { b.addEventListener('click', function () { setImg(+b.dataset.i); }); });
+      if (main) {
+        var pm = main.parentNode, tx = 0, ty = 0, tr = false;
+        pm.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { tr = false; return; } tr = true; swiped = false; tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+        pm.addEventListener('touchend', function (e) {
+          if (!tr) return; tr = false;
+          var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+          if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3) { swiped = true; setImg(dx < 0 ? cur + 1 : cur - 1); }
         });
-      });
-      var lb = document.getElementById('lb');
-      if (main && lb && lb.showModal) main.addEventListener('click', function () { lb.querySelector('img').src = main.src; lb.showModal(); });
+        main.addEventListener('click', function () {
+          if (swiped) { swiped = false; return; }
+          if (window.openLightbox) window.openLightbox(p.images.map(function (u) { return { src: img(u, 1800), alt: p.name }; }), cur);
+        });
+      }
       var f = root.querySelector('.addform');
       if (f) f.addEventListener('submit', function (e) {
         e.preventDefault();

@@ -678,3 +678,10 @@ main.press.press-read{display:block;padding-top:50px;max-width:1280px}
 @media(min-width:761px){.home-bio .bio-l1{margin-bottom:0}}
 @media(max-width:760px){.projets .slides img{transition:opacity 2s ease}}
 .shop-series{border-top:0;margin-top:-1px;justify-content:flex-start}
+
+/* Fiche article : toutes les petites photos visibles, glisser sur la grande photo */
+.pthumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pthumbs button{width:68px;height:68px;padding:4px;border:1px solid var(--line);background:#e4e4e4;cursor:pointer;display:grid;place-items:center}
+.pthumbs button img{max-width:100%;max-height:100%;object-fit:contain}
+.pthumbs button[aria-current=true]{border-color:var(--ink)}
+.pmain{touch-action:pan-y}
