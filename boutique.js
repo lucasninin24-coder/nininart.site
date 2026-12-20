@@ -275,7 +275,7 @@
           try { localStorage.setItem('nin_pickup', form.pays.value === 'PICKUP' ? '1' : '0'); } catch (e) {}
           fetch('/api/checkout', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ provider: b.dataset.pay, items: readCart(), zone: form.pays.value })
+            body: JSON.stringify({ provider: b.dataset.pay, items: readCart(), zone: form.pays.value, lang: (function () { try { return localStorage.getItem('nin_lang') || 'fr'; } catch (e) { return 'fr'; } })() })
           }).then(function (r) {
             if ((r.headers.get('content-type') || '').indexOf('json') < 0) throw new Error('offline');
             return r.json().then(function (d) { if (!r.ok || !d.url) throw new Error(d.error || 'Erreur'); return d; });

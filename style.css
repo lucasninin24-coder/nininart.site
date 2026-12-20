@@ -736,3 +736,14 @@ main.contact-page .meta{font-size:1.05rem}
 main.reportages{padding-top:60px}
 main.press:not(.press-read){padding-top:60px}
 }
+
+/* Sélecteur de langue FR · ES · EN (ordinateur et mobile) */
+.hright{display:flex;align-items:center;gap:18px}
+.langsw{display:inline-flex;align-items:center;gap:10px;font-size:.78rem;letter-spacing:.1em}
+.langsw button{background:none;border:0;padding:4px 0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;opacity:.55;border-bottom:1px solid transparent}
+.langsw button:hover{opacity:1}
+.langsw button[aria-pressed="true"]{opacity:1;border-bottom-color:currentColor}
+@media(max-width:760px){
+  .hright{display:contents}
+  .langsw{position:absolute;top:21px;right:calc(5vw + 40px);gap:9px;font-size:.72rem}
+}

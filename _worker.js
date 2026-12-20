@@ -171,9 +171,10 @@ async function checkout(request, env, url) {
   try { cart = await priceCart(env, request, body.items, body.zone); }
   catch (e) { return json({ error: e.message }, 400); }
   need(env, 'KV');
+  cart.lang = ['es', 'en'].includes(body.lang) ? body.lang : 'fr';
   const ref = newRef();
   const origin = url.origin;
-  const pending = { ref, ...cart, created: new Date().toISOString() };
+  const pending = { ref, ...cart, lang: ['es', 'en'].includes(body.lang) ? body.lang : 'fr', created: new Date().toISOString() };
   if (body.provider === 'paypal') {
     const order = await paypalCreate(env, cart, ref, origin);
     pending.provider = 'paypal'; pending.paypalId = order.id;
@@ -219,13 +220,13 @@ async function stripeCreate(env, cart, ref, origin) {
   const countries = {}; ZONES[cart.zone].forEach((c, i) => { countries[i] = c; });
   return stripe(env, 'checkout/sessions', 'POST', {
     mode: 'payment',
-    locale: 'fr',
+    locale: (cart.lang || 'fr'),
     line_items,
     ...(cart.zone === 'PICKUP' ? {} : {
       shipping_address_collection: { allowed_countries: countries },
-      shipping_options: { 0: { shipping_rate_data: { type: 'fixed_amount', display_name: 'Livraison ' + ZONE_LABEL[cart.zone], fixed_amount: { amount: cart.shipping, currency: 'eur' } } } }
+      shipping_options: { 0: { shipping_rate_data: { type: 'fixed_amount', display_name: (cart.lang === 'es' ? 'Envío ' : cart.lang === 'en' ? 'Delivery ' : 'Livraison ') + ZONE_LABEL[cart.zone], fixed_amount: { amount: cart.shipping, currency: 'eur' } } } }
     }),
-    ...(cart.zone === 'PICKUP' ? { custom_fields: { 0: { key: 'nom', label: { type: 'custom', custom: 'Nom et prénom' }, type: 'text', text: { minimum_length: 2, maximum_length: 100 } } } } : {}),
+    ...(cart.zone === 'PICKUP' ? { custom_fields: { 0: { key: 'nom', label: { type: 'custom', custom: cart.lang === 'es' ? 'Nombre y apellido' : cart.lang === 'en' ? 'First and last name' : 'Nom et prénom' }, type: 'text', text: { minimum_length: 2, maximum_length: 100 } } } } : {}),
     phone_number_collection: { enabled: 'true' },
     allow_promotion_codes: 'true',
     client_reference_id: ref,
@@ -316,7 +317,7 @@ async function paypalCreate(env, cart, ref, origin) {
     payment_source: {
       paypal: {
         experience_context: {
-          brand_name: 'Ninin', locale: 'fr-FR', shipping_preference: cart.zone === 'PICKUP' ? 'NO_SHIPPING' : 'GET_FROM_FILE', user_action: 'PAY_NOW',
+          brand_name: 'Ninin', locale: cart.lang === 'es' ? 'es-ES' : cart.lang === 'en' ? 'en-US' : 'fr-FR', shipping_preference: cart.zone === 'PICKUP' ? 'NO_SHIPPING' : 'GET_FROM_FILE', user_action: 'PAY_NOW',
           return_url: origin + '/api/paypal-return?ref=' + ref, cancel_url: origin + '/panier.html'
         }
       }
@@ -359,7 +360,7 @@ async function recordOrder(env, ref, info) {
   if (!pending) return;
   const order = {
     ref, provider: info.provider, payment: info.payment || null, status: 'payée', created: new Date().toISOString(),
-    client: info.client, address: info.address, zone: pending.zone,
+    client: info.client, address: info.address, zone: pending.zone, lang: pending.lang || 'fr',
     lines: pending.lines, subtotal: pending.subtotal, shipping: pending.shipping, total: pending.total
   };
   if (pending.zone === 'PICKUP') order.note = 'RETRAIT À L’ATELIER (Montrouge) : pas de livraison, à convenir avec le client.';
@@ -379,6 +380,26 @@ async function recordOrder(env, ref, info) {
   try { await notifyOrder(env, order); } catch (e) { /* l'e-mail est un plus, la commande est enregistrée */ }
   try { await confirmCustomer(env, order, products); } catch (e) { /* idem */ }
 }
+const MAILS = {
+  fr: { conf: 'Commande confirmée', num: 'Numéro de commande : ', thanks: 'Merci pour votre achat ! Votre paiement a bien été reçu. ',
+    prepPick: 'Je prépare votre commande avec soin et vous écris dès qu’elle est prête, à l’atelier.', prepShip: 'Je prépare votre envoi avec soin et vous écris dès qu’il part.',
+    pick: 'Retrait à l’atelier', ship: 'Livraison', free: 'offert', total: 'Total : ', q: 'Pour toute question, répondez simplement à ce message.',
+    subj: 'Votre commande ', ready: 'Votre commande est prête', gone: 'Votre commande est partie',
+    readyBody: 'Pour prendre rendez-vous à l’atelier, répondez à ce mail avec vos disponibilités : les jours et les heures qui vous conviennent pour le retrait.',
+    track: 'Numéro de suivi : ', more: 'Nous restons à disposition pour tout renseignement complémentaire : répondez simplement à ce mail.' },
+  es: { conf: 'Pedido confirmado', num: 'Número de pedido: ', thanks: '¡Gracias por su compra! Su pago se ha recibido correctamente. ',
+    prepPick: 'Preparo su pedido con esmero y le escribo en cuanto esté listo, en el taller.', prepShip: 'Preparo su envío con esmero y le escribo en cuanto salga.',
+    pick: 'Retiro en el taller', ship: 'Envío', free: 'gratis', total: 'Total: ', q: 'Para cualquier pregunta, responda simplemente a este mensaje.',
+    subj: 'Su pedido ', ready: 'Su pedido está listo', gone: 'Su pedido ha salido',
+    readyBody: 'Para concertar una cita en el taller, responda a este correo con su disponibilidad: los días y las horas que le convengan para el retiro.',
+    track: 'Número de seguimiento: ', more: 'Quedamos a su disposición para cualquier información adicional: responda simplemente a este correo.' },
+  en: { conf: 'Order confirmed', num: 'Order number: ', thanks: 'Thank you for your purchase! Your payment has been received. ',
+    prepPick: 'I am preparing your order with care and will write to you as soon as it is ready, at the studio.', prepShip: 'I am preparing your shipment with care and will write to you as soon as it leaves.',
+    pick: 'Pick-up at the studio', ship: 'Delivery', free: 'free', total: 'Total: ', q: 'If you have any questions, simply reply to this message.',
+    subj: 'Your order ', ready: 'Your order is ready', gone: 'Your order has shipped',
+    readyBody: 'To arrange a time at the studio, reply to this email with your availability: the days and hours that suit you for pick-up.',
+    track: 'Tracking number: ', more: 'We remain at your disposal for any further information: simply reply to this email.' }
+};
 function orderRows(o, products, origin, e) {
   return o.lines.map(l => {
     const p = products.find(x => x.id === l.id);
@@ -398,17 +419,18 @@ async function confirmCustomer(env, o, products) {
   const origin = env.__request ? new URL(env.__request.url).origin : 'https://nininart-site.pages.dev';
   const e = x => (x / 100).toFixed(2).replace('.', ',') + ' €';
   const pickup = o.zone === 'PICKUP';
+  const m = MAILS[o.lang] || MAILS.fr;
   const rows = orderRows(o, products, origin, e);
   const html = '<div style="font-family:Arial,Helvetica,sans-serif;color:#1c1c1c;max-width:560px">' +
-    '<h2 style="font-weight:600">Commande confirmée</h2>' +
-    '<p>Numéro de commande : <strong>' + esc(o.ref) + '</strong></p>' +
-    '<p>Merci pour votre achat ! Votre paiement a bien été reçu. ' +
-    (pickup ? 'Je prépare votre commande avec soin et vous écris dès qu’elle est prête, à l’atelier.' : 'Je prépare votre envoi avec soin et vous écris dès qu’il part.') + '</p>' +
+    '<h2 style="font-weight:600">' + m.conf + '</h2>' +
+    '<p>' + m.num + '<strong>' + esc(o.ref) + '</strong></p>' +
+    '<p>' + m.thanks +
+    (pickup ? m.prepPick : m.prepShip) + '</p>' +
     '<table role="presentation" style="border-collapse:collapse;width:100%">' + rows + '</table>' +
-    '<p style="border-top:1px solid #ddd;padding-top:10px">' + (pickup ? 'Retrait à l’atelier' : 'Livraison') + ' : ' + (o.shipping ? e(o.shipping) : 'offert') +
-    '<br><strong>Total : ' + e(o.total) + '</strong></p>' +
-    '<p>Pour toute question, répondez simplement à ce message.</p><p>NININ<br><a href="https://nininart.com">nininart.com</a></p></div>';
-  await brevoMail(env, { to, subject: 'Votre commande ' + o.ref + ' – NININ', html, replyTo: { email: env.CONTACT_EMAIL, name: 'NININ' }, bcc: env.CONTACT_EMAIL });
+    '<p style="border-top:1px solid #ddd;padding-top:10px">' + (pickup ? m.pick : m.ship) + ' : ' + (o.shipping ? e(o.shipping) : m.free) +
+    '<br><strong>' + m.total + e(o.total) + '</strong></p>' +
+    '<p>' + m.q + '</p><p>NININ<br><a href="https://nininart.com">nininart.com</a></p></div>';
+  await brevoMail(env, { to, subject: m.subj + o.ref + ' – NININ', html, replyTo: { email: env.CONTACT_EMAIL, name: 'NININ' }, bcc: env.CONTACT_EMAIL });
 }
 /* E-mail « commande partie » (envoi) ou « commande prête » (retrait atelier) */
 async function statusMail(env, request, o) {
@@ -419,17 +441,18 @@ async function statusMail(env, request, o) {
   const origin = new URL(request.url).origin;
   const e = x => (x / 100).toFixed(2).replace('.', ',') + ' €';
   const pickup = o.zone === 'PICKUP';
+  const m = MAILS[o.lang] || MAILS.fr;
   const rows = orderRows(o, products, origin, e);
   const body = pickup
-    ? '<p>Votre commande est prête.</p><p>Pour prendre rendez-vous à l’atelier, répondez à ce mail avec vos disponibilités : les jours et les heures qui vous conviennent pour le retrait.</p>'
-    : '<p>Votre commande est partie.</p>' + (o.tracking ? '<p>Numéro de suivi : <strong>' + esc(o.tracking) + '</strong></p>' : '') +
-      '<p>Nous restons à disposition pour tout renseignement complémentaire : répondez simplement à ce mail.</p>';
+    ? '<p>' + m.ready + '.</p><p>' + m.readyBody + '</p>'
+    : '<p>' + m.gone + '.</p>' + (o.tracking ? '<p>' + m.track + '<strong>' + esc(o.tracking) + '</strong></p>' : '') +
+      '<p>' + m.more + '</p>';
   const html = '<div style="font-family:Arial,Helvetica,sans-serif;color:#1c1c1c;max-width:560px">' +
-    '<h2 style="font-weight:600">' + (pickup ? 'Votre commande est prête' : 'Votre commande est partie') + '</h2>' +
-    '<p>Numéro de commande : <strong>' + esc(o.ref) + '</strong></p>' + body +
+    '<h2 style="font-weight:600">' + (pickup ? m.ready : m.gone) + '</h2>' +
+    '<p>' + m.num + '<strong>' + esc(o.ref) + '</strong></p>' + body +
     '<table role="presentation" style="border-collapse:collapse;width:100%">' + rows + '</table>' +
     '<p>NININ<br><a href="https://nininart.com">nininart.com</a></p></div>';
-  await brevoMail(env, { to, subject: (pickup ? 'Votre commande est prête – ' : 'Votre commande est partie – ') + o.ref, html, replyTo: { email: env.CONTACT_EMAIL, name: 'NININ' }, bcc: env.CONTACT_EMAIL });
+  await brevoMail(env, { to, subject: (pickup ? m.ready : m.gone) + ' – ' + o.ref, html, replyTo: { email: env.CONTACT_EMAIL, name: 'NININ' }, bcc: env.CONTACT_EMAIL });
   return true;
 }
 
