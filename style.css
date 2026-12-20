@@ -749,6 +749,7 @@ main.press:not(.press-read){padding-top:60px}
 .langsw li button[aria-pressed="true"]{color:var(--accent)}
 @media(max-width:760px){
   .hright{display:contents}
-  .langsw{position:absolute;top:12px;right:calc(5vw + 42px);font-size:.95rem}
-  .langsw .cur{padding:7px 10px}
+  .langsw{position:absolute;top:16px;right:calc(5vw + 40px);font-size:.8rem}
+  .langsw .cur{padding:5px 8px;gap:6px}
+  .langsw li button{padding:8px 10px}
 }
