@@ -272,6 +272,7 @@
           var btns = root.querySelectorAll('[data-pay]');
           btns.forEach(function (x) { x.disabled = true; });
           note.hidden = true;
+          try { localStorage.setItem('nin_pickup', form.pays.value === 'PICKUP' ? '1' : '0'); } catch (e) {}
           fetch('/api/checkout', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ provider: b.dataset.pay, items: readCart(), zone: form.pays.value })
@@ -327,6 +328,9 @@
     writeCart([]);
     var ref = new URLSearchParams(location.search).get('ref');
     if (ref && /^[\w-]+$/.test(ref)) ok.querySelector('.oref').textContent = 'Numéro de commande : ' + ref;
+    var pk = false; try { pk = localStorage.getItem('nin_pickup') === '1'; } catch (e) {}
+    var np = ok.querySelector('.okmsg');
+    if (np) np.textContent = 'Merci pour votre achat ! Vous allez recevoir un e-mail de confirmation du paiement. ' + (pk ? 'Je prépare votre commande avec soin et vous écris dès qu’elle est prête, à l’atelier.' : 'Je prépare votre envoi avec soin et vous écris dès qu’il part.');
   }
 
   updateBadge();
