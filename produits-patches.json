@@ -45,5 +45,17 @@
    ],
    "visible": true
   }
+ },
+ {
+  "key": "photo-retable-contracolonia-1",
+  "id": "retable-contracolonia",
+  "set": {
+   "images": [
+    "img/oeuvres/retable-contracolonia-1.jpg",
+    "img/oeuvres/retable-contracolonia-2.jpg",
+    "img/oeuvres/retable-contracolonia-3.jpg"
+   ],
+   "visible": true
+  }
  }
 ]
