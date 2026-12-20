@@ -362,6 +362,35 @@ async function recordOrder(env, ref, info) {
   await saveProducts(env, products);
   await env.KV.delete('pending:' + ref);
   try { await notifyOrder(env, order); } catch (e) { /* l'e-mail est un plus, la commande est enregistrée */ }
+  try { await confirmCustomer(env, order, products); } catch (e) { /* idem */ }
+}
+/* E-mail de confirmation envoyé à l'acheteur (copie cachée à l'artiste) */
+async function confirmCustomer(env, o, products) {
+  if (!env.BREVO_API_KEY || !env.CONTACT_EMAIL || !env.BREVO_SENDER) return;
+  const to = o.client && o.client.email;
+  if (!to || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return;
+  const origin = env.__request ? new URL(env.__request.url).origin : 'https://nininart-site.pages.dev';
+  const e = x => (x / 100).toFixed(2).replace('.', ',') + ' €';
+  const pickup = o.zone === 'PICKUP';
+  const rows = o.lines.map(l => {
+    const p = products.find(x => x.id === l.id);
+    let u = p && p.images && p.images[0] || '';
+    if (u.startsWith('/')) u = origin + u;
+    return '<tr><td style="padding:8px 12px 8px 0;vertical-align:top">' +
+      (u ? '<img src="' + esc(u) + '" alt="" width="96" style="display:block;width:96px;height:auto;border:0">' : '') + '</td>' +
+      '<td style="padding:8px 0;vertical-align:top"><strong>' + esc(l.name) + '</strong>' + (l.option ? '<br>' + esc(l.option) : '') +
+      '<br>' + (l.qty > 1 ? l.qty + ' × ' : '') + e(l.unit * l.qty) + '</td></tr>';
+  }).join('');
+  const html = '<div style="font-family:Arial,Helvetica,sans-serif;color:#1c1c1c;max-width:560px">' +
+    '<h2 style="font-weight:600">Commande confirmée</h2>' +
+    '<p>Numéro de commande : <strong>' + esc(o.ref) + '</strong></p>' +
+    '<p>Merci pour votre achat ! Votre paiement a bien été reçu. ' +
+    (pickup ? 'Je prépare votre commande avec soin et vous écris dès qu’elle est prête, à l’atelier.' : 'Je prépare votre envoi avec soin et vous écris dès qu’il part.') + '</p>' +
+    '<table role="presentation" style="border-collapse:collapse;width:100%">' + rows + '</table>' +
+    '<p style="border-top:1px solid #ddd;padding-top:10px">' + (pickup ? 'Retrait à l’atelier' : 'Livraison') + ' : ' + (o.shipping ? e(o.shipping) : 'offert') +
+    '<br><strong>Total : ' + e(o.total) + '</strong></p>' +
+    '<p>Pour toute question, répondez simplement à ce message.</p><p>NININ<br><a href="https://nininart.com">nininart.com</a></p></div>';
+  await brevoMail(env, { to, subject: 'Votre commande ' + o.ref + ' – NININ', html, replyTo: { email: env.CONTACT_EMAIL, name: 'NININ' }, bcc: env.CONTACT_EMAIL });
 }
 async function notifyOrder(env, o) {
   if (!env.BREVO_API_KEY || !env.CONTACT_EMAIL || !env.BREVO_SENDER) return;
@@ -392,12 +421,13 @@ async function brevo(env, path, body) {
   }
   return r.status === 204 ? {} : r.json().catch(() => ({}));
 }
-async function brevoMail(env, { to, subject, html, replyTo }) {
+async function brevoMail(env, { to, subject, html, replyTo, bcc }) {
   need(env, 'BREVO_SENDER', 'CONTACT_EMAIL');
   return brevo(env, 'smtp/email', {
     sender: { name: 'NININ', email: env.BREVO_SENDER },
     to: [{ email: to }], subject, htmlContent: html,
-    ...(replyTo ? { replyTo } : {})
+    ...(replyTo ? { replyTo } : {}),
+    ...(bcc ? { bcc: [{ email: bcc }] } : {})
   });
 }
 async function form(request, env, url) {
