@@ -48,6 +48,7 @@
     if (el.dataset.full && el.src !== el.dataset.full) el.src = el.dataset.full;
   };
   function imgTag(url, w, alt, extra) {
+    if (!url) return '<div class="noimg" style="aspect-ratio:1;background:#eee"></div>';
     return '<img src="' + esc(img(url, w)) + '" data-full="' + esc(url) + '" onerror="ninImgFallback(this)" alt="' + esc(alt || '') + '" ' + (extra || '') + '>';
   }
 

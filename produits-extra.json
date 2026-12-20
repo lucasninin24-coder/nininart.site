@@ -63,5 +63,18 @@
   "description": "Acrylique sur bois découpé à la main.\n80 x 94 cm ouvert.",
   "created": "2026-12-19",
   "stock": 1
+ },
+ {
+  "id": "test",
+  "name": "Test",
+  "price": 0.5,
+  "available": true,
+  "visible": true,
+  "category": "editions",
+  "options": [],
+  "images": [],
+  "description": "Article de test (à supprimer).",
+  "created": "2026-12-20",
+  "stock": 50
  }
 ]
