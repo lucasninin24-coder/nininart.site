@@ -715,3 +715,8 @@ main.press.press-read{display:block;padding-top:50px;max-width:1280px}
 @media(max-width:760px){
 .reportages h1.rep-title::after,.press h1.press-title::after{width:100%;height:0;background:none;border-top:1px solid var(--line);margin-top:20px}
 }
+
+/* Projets : titre de page, même style que Reportages et Presse */
+.projets h1.rep-title{font-weight:800;text-transform:uppercase;letter-spacing:-.01em;font-size:1.9rem;line-height:1.1;color:var(--ink);margin:0 0 90px;padding:0;border:0;max-width:none}
+.projets h1.rep-title::after{content:"";display:block;width:100%;height:0;border-top:1px solid var(--line);margin-top:30px}
+@media(max-width:760px){.projets h1.rep-title{font-size:4.5vw;line-height:1.15;margin:0 0 44px;text-wrap:balance}.projets h1.rep-title::after{margin-top:20px}}
