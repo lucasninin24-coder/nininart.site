@@ -320,7 +320,8 @@
     var fo = $('#fOrd').value;
     var list = S.orders.filter(function (o) { return !fo || o.status === fo; });
     $('#olist').innerHTML = list.map(function (o) {
-      var s = ST[o.status] || [o.status, ''];
+      var pk = o.zone === 'PICKUP';
+      var s = (pk && o.status === 'expédiée') ? ['Prête (retrait)', 'b-exp'] : (ST[o.status] || [o.status, '']);
       var d = new Date(o.created);
       return '<article class="order' + (o.example ? ' example' : '') + '" data-ref="' + esc(o.ref) + '">' +
         '<h3>' + (o.example ? 'Exemple de commande' : 'Commande ' + esc(o.ref)) + ' <span class="badge ' + s[1] + '">' + esc(s[0]) + '</span></h3>' +
@@ -333,9 +334,10 @@
         }).join('') +
         '<li><span>Livraison</span><span>' + euro(o.shipping / 100) + '</span></li>' +
         '<li class="tot"><span>Total</span><span>' + euro(o.total / 100) + '</span></li></ul>' +
-        '<div class="oact"><select aria-label="Statut"><option value="payée">À expédier</option><option value="expédiée">Expédiée</option><option value="annulée">Annulée</option></select>' +
-          '<input placeholder="N° de suivi (facultatif)" value="' + esc(o.tracking || '') + '" aria-label="Numéro de suivi">' +
+        '<div class="oact"><select aria-label="Statut"><option value="payée">' + (pk ? 'À préparer' : 'À expédier') + '</option><option value="expédiée">' + (pk ? 'Prête (retrait atelier)' : 'Expédiée') + '</option><option value="annulée">Annulée</option></select>' +
+          (pk ? '' : '<input placeholder="N° de suivi (facultatif)" value="' + esc(o.tracking || '') + '" aria-label="Numéro de suivi">') +
           '<button type="button" class="btn">Mettre à jour</button></div>' +
+        '<p class="date">Passer en « ' + (pk ? 'Prête' : 'Expédiée') + ' » envoie automatiquement un e-mail au client.</p>' +
       '</article>';
     }).join('') || (S.cloudNote
       ? '<p class="empty-o">Les commandes apparaissent ici sur le site en ligne (nininart.com).</p>'
@@ -348,11 +350,17 @@
     var b = e.target.closest('.oact .btn'); if (!b) return;
     var el = b.closest('.order');
     b.disabled = true;
-    api('order-status', { ref: el.dataset.ref, status: $('select', el).value, tracking: $('input', el).value })
+    api('order-status', { ref: el.dataset.ref, status: $('select', el).value, tracking: ($('input', el) || {}).value || '' })
       .then(function (d) {
         var i = S.orders.findIndex(function (o) { return o.ref === d.order.ref; });
         if (i >= 0) S.orders[i] = Object.assign(S.orders[i], d.order);
         renderOrders();
+        var el2 = $('.order[data-ref="' + d.order.ref + '"]');
+        if (el2 && d.order.status === 'expédiée') {
+          var m = document.createElement('p'); m.className = 'date';
+          m.textContent = d.mailed ? 'E-mail envoyé au client.' : 'Aucun nouvel e-mail envoyé (déjà prévenu, ou pas d’adresse e-mail).';
+          $('.oact', el2).insertAdjacentElement('afterend', m);
+        }
       }).catch(function (x) { alertInline(el, x.message); b.disabled = false; });
   });
   function alertInline(el, m) { var p = document.createElement('p'); p.className = 'err'; p.textContent = m; $('.oact', el).appendChild(p); }
