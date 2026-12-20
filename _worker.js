@@ -83,6 +83,18 @@ async function getProducts(env, request) {
           return out;
         }
       } catch (e) {}
+      /* Retouches ponctuelles venues du dépôt : appliquées une seule fois (ensuite modifiables dans la gestion) */
+      try {
+        const doneP = (await env.KV.get('patches_done', 'json')) || [];
+        const rp = await env.ASSETS.fetch(new Request(new URL('/produits-patches.json', request.url)));
+        const patches = rp.ok ? await rp.json() : [];
+        const todo = patches.filter(x => !doneP.includes(x.key));
+        if (todo.length) {
+          todo.forEach(x => { const p = v.find(q => q.id === x.id); if (p) Object.assign(p, x.set); });
+          await env.KV.put('products', JSON.stringify(v));
+          await env.KV.put('patches_done', JSON.stringify(doneP.concat(todo.map(x => x.key))));
+        }
+      } catch (e) {}
       return v;
     }
   }
