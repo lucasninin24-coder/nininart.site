@@ -177,7 +177,7 @@
         });
       });
       var lb = document.getElementById('lb');
-      if (lb && lb.showModal) main.addEventListener('click', function () { lb.querySelector('img').src = main.src; lb.showModal(); });
+      if (main && lb && lb.showModal) main.addEventListener('click', function () { lb.querySelector('img').src = main.src; lb.showModal(); });
       var f = root.querySelector('.addform');
       if (f) f.addEventListener('submit', function (e) {
         e.preventDefault();
