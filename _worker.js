@@ -213,6 +213,7 @@ async function stripeCreate(env, cart, ref, origin) {
       shipping_address_collection: { allowed_countries: countries },
       shipping_options: { 0: { shipping_rate_data: { type: 'fixed_amount', display_name: 'Livraison ' + ZONE_LABEL[cart.zone], fixed_amount: { amount: cart.shipping, currency: 'eur' } } } }
     }),
+    ...(cart.zone === 'PICKUP' ? { custom_fields: { 0: { key: 'nom', label: { type: 'custom', custom: 'Nom et prénom' }, type: 'text', text: { minimum_length: 2, maximum_length: 100 } } } } : {}),
     phone_number_collection: { enabled: 'true' },
     allow_promotion_codes: 'true',
     client_reference_id: ref,
@@ -236,9 +237,11 @@ async function recordStripe(env, s) {
   const cd = s.customer_details || {};
   const sh = (s.collected_information && s.collected_information.shipping_details) || s.shipping_details || {};
   const a = sh.address || cd.address || {};
+  const cf = (s.custom_fields || []).find(f => f.key === 'nom');
+  const customName = cf && cf.text && cf.text.value || '';
   await recordOrder(env, ref, {
     provider: 'stripe', payment: s.payment_intent,
-    client: { name: sh.name || cd.name || '', email: cd.email || '', phone: cd.phone || '' },
+    client: { name: sh.name || cd.name || customName || '', email: cd.email || '', phone: cd.phone || '' },
     address: { line1: a.line1, line2: a.line2, postal_code: a.postal_code, city: a.city, state: a.state, country: a.country },
     paid: s.amount_total
   });
