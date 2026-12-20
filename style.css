@@ -757,10 +757,3 @@ main.press:not(.press-read){padding-top:60px}
 /* Accueil ordinateur : pas de césure des mots (Lucas, Ninin) */
 @media(min-width:761px){.home-tag.home-bio,.home-tag.home-bio *{hyphens:none;-webkit-hyphens:none}}
 @media(min-width:761px){.home-tag.home-bio,.home-tag.home-bio *{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal;overflow-wrap:normal}}
-
-/* Accueil ordinateur : vidéo en boucle à la place du portrait (le portrait reste sur mobile) */
-.hero-yt{display:none}
-@media(min-width:761px){
-.hero-yt{display:block;position:absolute;inset:0;overflow:hidden;z-index:2;pointer-events:none;background:#000}
-.hero-yt iframe{position:absolute;top:50%;left:50%;border:0;transform:translate(-50%,-50%);width:max(100vw,calc(92vh*1.7778));height:max(56.25vw,92vh);opacity:0;transition:opacity 1s ease;pointer-events:none}
-}
