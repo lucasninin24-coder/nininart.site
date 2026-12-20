@@ -102,9 +102,9 @@
   var box;
   function mark() {
     if (!box) return;
-    box.querySelectorAll('button').forEach(function (b) {
-      var on = b.dataset.l === lang;
-      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    box.querySelector('.cur').firstChild.data = lang.toUpperCase();
+    box.querySelectorAll('li button').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.dataset.l === lang ? 'true' : 'false');
     });
   }
   function build() {
@@ -112,12 +112,20 @@
     if (!cart) return;
     box = document.createElement('div');
     box.className = 'langsw';
-    box.setAttribute('role', 'group');
-    box.setAttribute('aria-label', 'Langue');
-    box.innerHTML = '<button type="button" data-l="fr">FR</button><button type="button" data-l="es">ES</button><button type="button" data-l="en">EN</button>';
-    box.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (b) setLang(b.dataset.l);
+    box.innerHTML = '<button type="button" class="cur" aria-haspopup="listbox" aria-expanded="false" aria-label="Langue">FR<svg viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>' +
+      '<ul role="listbox" hidden><li><button type="button" data-l="fr">FR</button></li><li><button type="button" data-l="es">ES</button></li><li><button type="button" data-l="en">EN</button></li></ul>';
+    var cb = box.querySelector('.cur'), ul = box.querySelector('ul');
+    function close() { ul.hidden = true; cb.setAttribute('aria-expanded', 'false'); }
+    cb.addEventListener('click', function (e) {
+      e.stopPropagation();
+      ul.hidden = !ul.hidden; cb.setAttribute('aria-expanded', ul.hidden ? 'false' : 'true');
     });
+    ul.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      setLang(b.dataset.l); close();
+    });
+    document.addEventListener('click', close);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
     var wrap = document.createElement('div');
     wrap.className = 'hright';
     cart.parentNode.insertBefore(wrap, cart);
