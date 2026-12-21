@@ -66,6 +66,8 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
   aside{border-left:0;border-top:1px solid var(--line)}
   footer{padding:14px 16px}
 }
+.lbl{font:800 11px Poppins,sans-serif;letter-spacing:.2em;color:#9a948f;text-align:center;white-space:nowrap}
+.lbl.riv{font-style:italic;font-weight:400;letter-spacing:.05em;color:#7fa7b8;font-size:10px}
 </style>
 </head>
 <body>
@@ -153,17 +155,19 @@ const SPOTS = [
 const active = { cer:true, con:true };
 let zone = "all";
 
-const map = L.map("map", { zoomControl:true, scrollWheelZoom:true, worldCopyJump:true, attributionControl:true });
-map.attributionControl.setPrefix(false);
+const map = L.map("map", { zoomControl:true, scrollWheelZoom:true, worldCopyJump:true, attributionControl:false, minZoom:2, maxZoom:16 });
 map.getContainer().style.background = "#dfe7ec";
 /* Fond dessiné (contours des pays, intégré au site) : s'affiche toujours, même sans connexion aux tuiles */
 fetch("/img/pays.json").then(r => r.json()).then(g => {
   L.geoJSON(g, { interactive:false, style:{ color:"#ffffff", weight:1, fillColor:"#f0f0f0", fillOpacity:1 } }).addTo(map).bringToBack();
 }).catch(() => {});
-L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-  maxZoom: 19, subdomains: "abcd",
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
-}).addTo(map);
+/* Paris dessiné (périphérique et Seine), comme sur la carte de CEREMONIA */
+const PARIS_PERI = [[48.87961,2.24769],[48.89467,2.27067],[48.89843,2.30899],[48.9022,2.3473],[48.9022,2.37029],[48.89467,2.40094],[48.8909,2.43159],[48.87208,2.43925],[48.86455,2.44691],[48.85702,2.4699],[48.83819,2.44691],[48.8269,2.44691],[48.82313,2.41626],[48.8156,2.36262],[48.81937,2.31665],[48.8269,2.27067],[48.83443,2.25535],[48.84196,2.2247],[48.85325,2.23236],[48.87208,2.24002]];
+const PARIS_SEINE = [[48.83819,2.19405],[48.84196,2.2247],[48.84572,2.24769],[48.85325,2.26301],[48.85702,2.27067],[48.86078,2.286],[48.86455,2.30133],[48.85702,2.31665],[48.85702,2.33197],[48.85325,2.3473],[48.84949,2.35496],[48.84572,2.36262],[48.83819,2.37795],[48.83443,2.39327],[48.82313,2.41626],[48.8156,2.43925],[48.81183,2.45457]];
+L.polygon(PARIS_PERI, { interactive:false, color:"#c9c5c1", weight:2, fillColor:"#fafafa", fillOpacity:1 }).addTo(map);
+L.polyline(PARIS_SEINE, { interactive:false, color:"#a9c9d6", weight:7, opacity:1, lineCap:"round", lineJoin:"round" }).addTo(map);
+L.marker([48.8905, 2.3470], { interactive:false, icon:L.divIcon({ className:"lbl", html:"PARIS", iconSize:[80,16], iconAnchor:[40,8] }) }).addTo(map);
+L.marker([48.8560, 2.3500], { interactive:false, icon:L.divIcon({ className:"lbl riv", html:"Seine", iconSize:[60,14], iconAnchor:[30,7] }) }).addTo(map);
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
 
