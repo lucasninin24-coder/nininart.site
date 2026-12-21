@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Carte des fresques et œuvres dans l’espace public de Lucas Ninin : projets CEREMONIA et Contracolonia.">
+<title>Ninin – Peinture urbaine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --bg:#f0f0f0; --ink:#1e1e1e; --muted:#6b6b6b; --line:#d9d6d6; --card:#ffffff;
+  --cer:#b0412e; --chr:#2f5d8a; --con:#c58a1f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;font-size:15px;line-height:1.45}
+a{color:inherit}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:28px 40px 18px;flex-wrap:wrap}
+.brand h1{font-weight:800;font-size:44px;line-height:.95;letter-spacing:-.01em;text-transform:uppercase}
+.brand p{font-weight:600;font-size:15px;margin-top:10px}
+.contact{text-align:right;font-size:13px;color:var(--muted)}
+.contact a{text-decoration:none}
+.bar{display:flex;gap:8px;flex-wrap:wrap;padding:0 40px 16px;align-items:center}
+.bar .label{font-size:12px;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
+.chip{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font:600 13px Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip .dot{width:10px;height:10px;border-radius:50%}
+.chip[aria-pressed="false"]{opacity:.35}
+.chip.zone[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sep{width:1px;height:22px;background:var(--line);margin:0 8px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;height:calc(100vh - 150px);min-height:520px;border-top:1px solid var(--line)}
+#map{height:100%;background:#e6e4e1}
+aside{overflow-y:auto;border-left:1px solid var(--line);background:var(--bg)}
+.place{padding:18px 22px 6px}
+.place h2{font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:-.01em}
+.place .country{font-size:12px;color:var(--muted)}
+.item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 22px;cursor:pointer;border-bottom:1px solid transparent}
+.item:hover,.item.active{background:#e7e5e3}
+.item img{width:64px;height:64px;object-fit:cover;background:#ddd}
+.item h3{font-weight:600;font-size:14px;line-height:1.25}
+.item .meta{font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;margin-top:4px}
+.marker{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font:800 12px Poppins,sans-serif;display:flex;align-items:center;justify-content:center}
+.leaflet-popup-content-wrapper{border-radius:0;padding:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.leaflet-popup-content{margin:0;width:300px!important}
+.pop img{width:100%;height:200px;object-fit:cover;display:block;background:#ddd}
+.pop .body{padding:14px 16px 16px}
+.pop h3{font-weight:800;font-size:17px;line-height:1.2}
+.pop .loc{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 2px}
+.pop .meta{font-size:12px;color:var(--muted);margin:4px 0 8px}
+.pop p{font-size:13px}
+.pop .more{display:inline-block;margin-top:10px;font-weight:600;font-size:13px}
+.thumbs{display:flex;gap:4px;margin-top:10px}
+.thumbs img{width:56px;height:56px;object-fit:cover;cursor:pointer}
+footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:860px){
+  header{padding:20px 16px 12px}
+  .brand h1{font-size:34px}
+  .contact{text-align:left}
+  .bar{padding:0 16px 12px}
+  main{grid-template-columns:1fr;height:auto}
+  #map{height:62vh}
+  aside{border-left:0;border-top:1px solid var(--line)}
+  footer{padding:14px 16px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1><a href="https://nininart.com" style="text-decoration:none">Ninin</a></h1>
+    <p>Peinture urbaine – carte des fresques</p>
+  </div>
+  <div class="contact">
+    <a href="mailto:lucas@nininart.com">lucas@nininart.com</a><br>
+    <a href="https://nininart.com">nininart.com</a> · <a href="https://www.instagram.com/ninin_art">@ninin_art</a>
+  </div>
+</header>
+
+<div class="bar">
+  <span class="label">Projets</span>
+  <button class="chip proj" data-proj="cer" aria-pressed="true"><span class="dot" style="background:var(--cer)"></span>CEREMONIA</button>
+  <button class="chip proj" data-proj="con" aria-pressed="true"><span class="dot" style="background:var(--con)"></span>Contracolonia</button>
+  <span class="sep"></span>
+  <span class="label">Zone</span>
+  <button class="chip zone" data-zone="all" aria-pressed="true">Tout</button>
+  <button class="chip zone" data-zone="paris" aria-pressed="false">Paris</button>
+  <button class="chip zone" data-zone="latam" aria-pressed="false">Amérique latine</button>
+</div>
+
+<main>
+  <div id="map" aria-label="Carte des fresques et projets"></div>
+  <aside id="list" aria-label="Lieux"></aside>
+</main>
+
+<footer>© Lucas Ninin – Images : Ninin. Fond de carte © OpenStreetMap, © CARTO.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const IMG = "/img/";
+const PROJECTS = {
+  cer: { name: "CEREMONIA", years: "2026 – 2027", color: "var(--cer)", hex: "#b0412e", url: "https://nininart.com/ceremonia.html" },
+  con: { name: "Contracolonia", years: "2020 – 2023", color: "var(--con)", hex: "#c58a1f", url: "https://nininart.com/contracolonia.html" }
+};
+
+// Lieux regroupés par ville. Pour ajouter une fresque ou un collage : ajouter une entrée ici.
+const SPOTS = [
+  // ---------- CEREMONIA (Paris) ----------
+  { proj:"cer", zone:"paris", place:"Paris", country:"France", lat:48.8526, lng:2.4083,
+    title:"Kulla Raymi – Le Réveil", date:"Septembre 2026", where:"Centre Wangari, Paris 20e",
+    img:"ceremonia/s-mur.jpg", thumbs:["ceremonia/s-01.jpg","ceremonia/s-02.jpg","ceremonia/s-03.jpg"],
+    text:"À l’entrée du printemps austral, quand le jour et la nuit se partagent le temps, la fresque accueille le réveil de la terre." },
+  { proj:"cer", zone:"paris", place:"Paris", country:"France", lat:48.8330, lng:2.3305,
+    title:"La Mémoire", date:"12 octobre 2026", where:"Street Art Denfert – Exposition des 150, Paris 14e",
+    img:"ceremonia/o-06.jpg", thumbs:["ceremonia/o-01.jpg","ceremonia/o-02.jpg","ceremonia/o-03.jpg"],
+    text:"Journée de la résistance indigène : ouvrir les fenêtres pour laisser circuler la vérité sur l’histoire des Amériques." },
+  { proj:"cer", zone:"paris", place:"Paris", country:"France", lat:48.8217, lng:2.3716,
+    title:"Aya Marqay Killa – Offrandes numériques", date:"Novembre 2026", where:"Spot 13, Paris 13e",
+    img:"ceremonia/n-mur.jpg", thumbs:["ceremonia/n-01.jpg","ceremonia/n-02.jpg","ceremonia/n-03.jpg"],
+    text:"Dans les Andes, des bougies guident les âmes qui rentrent. Ici, ce sont nos écrans qui s’allument, et nos offrandes deviennent des likes." },
+
+  // ---------- CONTRACOLONIA (fresques co-créées) ----------
+  { proj:"con", zone:"latam", place:"Mexico", country:"Mexique", lat:19.4385, lng:-99.1420,
+    title:"El Plantón", date:"Décembre 2021", where:"Campement de la communauté Triqui, Mexico",
+    img:"contracolonia/mx-01.jpg", thumbs:["contracolonia/mx-04.jpg","reportages/mx-06.jpg"],
+    text:"D’après Fernand Léger, fresque réalisée avec la communauté Triqui, déplacée de son territoire et en lutte pour y retourner." },
+  { proj:"con", zone:"latam", place:"Yucatán", country:"Mexique", lat:20.97, lng:-89.62,
+    title:"Fresque du Yucatán", date:"2022", where:"Yucatán, Mexique",
+    img:"contracolonia/yu-02.jpg", thumbs:["contracolonia/yu-03.jpg"],
+    text:"Rencontre avec les communautés mayas du Yucatán et réalisation d’une fresque collective." },
+  { proj:"con", zone:"latam", place:"Chichicastenango", country:"Guatemala", lat:14.9431, lng:-91.1103,
+    title:"El Chichicastenango", date:"Janvier 2022", where:"Mairie de Chichicastenango",
+    img:"cc/chichi.jpg", thumbs:["reportages/ch-07.jpg","contracolonia/ch-02.jpg"],
+    text:"D’après Guernica de Picasso, fresque peinte avec les habitants en mémoire des victimes du génocide maya." },
+  { proj:"con", zone:"latam", place:"Saraguro", country:"Équateur", lat:-3.6220, lng:-79.2373,
+    title:"Fresque de Saraguro", date:"2022", where:"Fondation Machi Pierre, Saraguro",
+    img:"contracolonia/sa-02.jpg", thumbs:[],
+    text:"Résidence de recherche et de documentation auprès de la communauté Saraguro." },
+  { proj:"con", zone:"latam", place:"Choquecancha", country:"Pérou", lat:-13.10, lng:-72.08,
+    title:"Fresque de Choquecancha", date:"Février 2022", where:"Choquecancha, vallée de Lares",
+    img:"contracolonia/cq-01.jpg", thumbs:["contracolonia/cq-04.jpg","contracolonia/cq-06.jpg"],
+    text:"Peinte avec la communauté en lutte contre un projet d’extraction minière sur sa montagne." },
+  { proj:"con", zone:"latam", place:"Salta", country:"Argentine", lat:-24.7821, lng:-65.4232,
+    title:"Fresque de Salta", date:"Février 2022", where:"Communauté Wichí, Salta",
+    img:"contracolonia/sl-01.jpg", thumbs:["reportages/salta-entree.jpg"],
+    text:"Fresque réalisée avec la communauté Wichí, qui dénonce l’oubli de l’État." },
+
+];
+
+const active = { cer:true, con:true };
+let zone = "all";
+
+const map = L.map("map", { zoomControl:true, scrollWheelZoom:true, worldCopyJump:true });
+L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+  maxZoom: 19, subdomains: "abcd",
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/">CARTO</a>'
+}).addTo(map);
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c])); }
+
+function popupHtml(s){
+  const p = PROJECTS[s.proj];
+  const thumbs = s.thumbs.length
+    ? '<div class="thumbs">' + s.thumbs.map(t => `<img src="${IMG}${t}" alt="" loading="lazy" data-full="${IMG}${t}">`).join("") + "</div>"
+    : "";
+  return `<div class="pop">
+    <img class="main" src="${IMG}${s.img}" alt="${esc(s.title)}" loading="lazy">
+    <div class="body">
+      <span class="tag" style="background:${p.hex}">Projet ${esc(p.name)}</span>
+      <div class="loc">${esc(s.place)}, ${esc(s.country)}</div>
+      <h3>${esc(s.title)}</h3>
+      <div class="meta">${esc(s.date)} · ${esc(s.where)}</div>
+      <p>${esc(s.text)}</p>
+      ${thumbs}
+      <a class="more" href="${p.url}" target="_blank" rel="noopener">Voir le projet →</a>
+    </div></div>`;
+}
+
+
+SPOTS.forEach((s, i) => {
+  s.id = i;
+  const icon = L.divIcon({ className:"", html:`<div class="marker" style="background:${PROJECTS[s.proj].hex}"></div>`, iconSize:[22,22], iconAnchor:[11,11], popupAnchor:[0,-11] });
+  s.marker = L.marker([s.lat, s.lng], { icon, title:s.title }).bindPopup(popupHtml(s), { maxWidth:300, autoPanPadding:[30,30] });
+  s.marker.on("popupopen", e => {
+    highlight(s.id);
+    const el = e.popup.getElement();
+    el.querySelectorAll(".thumbs img").forEach(t => t.addEventListener("click", () => {
+      const main = el.querySelector("img.main"); const prev = main.src;
+      main.src = t.dataset.full; t.src = prev; t.dataset.full = prev;
+    }));
+  });
+});
+
+function visible(s){ return active[s.proj] && (zone === "all" || s.zone === zone); }
+
+function renderList(){
+  const list = document.getElementById("list");
+  const groups = new Map();
+  SPOTS.filter(visible).forEach(s => {
+    const key = s.place + "|" + s.country;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(s);
+  });
+  let html = "";
+  for (const [key, items] of groups){
+    const [place, country] = key.split("|");
+    html += `<div class="place"><h2>${esc(place)}</h2><div class="country">${esc(country)}</div></div>`;
+    html += items.map(s => {
+      const p = PROJECTS[s.proj];
+      return `<div class="item" data-id="${s.id}" tabindex="0" role="button">
+        <img src="${IMG}${s.img}" alt="" loading="lazy">
+        <div><h3>${esc(s.title)}</h3><div class="meta">${esc(s.date)}</div>
+        <span class="tag" style="background:${p.hex}">Projet ${esc(p.name)}</span></div></div>`;
+    }).join("");
+  }
+  list.innerHTML = html || '<div class="place"><div class="country">Aucun lieu pour ce filtre.</div></div>';
+  list.querySelectorAll(".item").forEach(el => {
+    const open = () => {
+      const s = SPOTS[+el.dataset.id];
+      map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), s.zone === "paris" ? 14 : 7), { duration:.8 });
+      setTimeout(() => s.marker.openPopup(), 850);
+    };
+    el.addEventListener("click", open);
+    el.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+  });
+}
+
+function highlight(id){
+  document.querySelectorAll(".item").forEach(el => el.classList.toggle("active", +el.dataset.id === id));
+  const el = document.querySelector(`.item[data-id="${id}"]`);
+  if (el) el.scrollIntoView({ block:"nearest", behavior:"smooth" });
+}
+
+function refresh(fit){
+  SPOTS.forEach(s => visible(s) ? s.marker.addTo(map) : s.marker.remove());
+  renderList();
+  if (fit){
+    const pts = SPOTS.filter(visible).map(s => [s.lat, s.lng]);
+    if (pts.length) map.fitBounds(pts, { padding:[50,50], maxZoom:13 });
+  }
+}
+
+document.querySelectorAll(".chip.proj").forEach(b => b.addEventListener("click", () => {
+  const k = b.dataset.proj; active[k] = !active[k];
+  b.setAttribute("aria-pressed", active[k]); refresh(true);
+}));
+document.querySelectorAll(".chip.zone").forEach(b => b.addEventListener("click", () => {
+  zone = b.dataset.zone;
+  document.querySelectorAll(".chip.zone").forEach(x => x.setAttribute("aria-pressed", x === b));
+  refresh(true);
+}));
+
+refresh(true);
+</script>
+</body>
+</html>
