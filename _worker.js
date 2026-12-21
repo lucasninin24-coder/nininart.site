@@ -34,7 +34,7 @@ export default {
       if (url.hostname.startsWith('gestion.') && (p === '/' || p === '/index.html')) {
         return await env.ASSETS.fetch(new Request(new URL('/admin.html', url), request));
       }
-      if (url.hostname.startsWith('peintureurbaine.') && (p === '/' || p === '/index.html')) {
+      if ((url.hostname.startsWith('peintureurbaine.') || url.hostname.startsWith('peinture-urbaine.')) && (p === '/' || p === '/index.html')) {
         return await env.ASSETS.fetch(new Request(new URL('/carte-street-art.html', url), request));
       }
       const res = await env.ASSETS.fetch(request);
