@@ -46,7 +46,13 @@ aside{overflow-y:auto;border-left:1px solid var(--line);background:var(--bg)}
 .marker{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font:800 12px Poppins,sans-serif;display:flex;align-items:center;justify-content:center}
 .leaflet-popup-content-wrapper{border-radius:0;padding:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
 .leaflet-popup-content{margin:0;width:300px!important}
-.pop img{width:100%;height:200px;object-fit:cover;display:block;background:#ddd}
+.gal{position:relative}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack img{flex:0 0 100%;width:100%;height:220px;object-fit:cover;display:block;background:#ddd;scroll-snap-align:center}
+.dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.4)}
+.dots i.on{background:#fff}
 .pop .body{padding:14px 16px 16px}
 .pop h3{font-weight:800;font-size:17px;line-height:1.2}
 .pop .loc{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 2px}
@@ -127,27 +133,27 @@ const SPOTS = [
   // ---------- CONTRACOLONIA (fresques co-créées) ----------
   { proj:"con", zone:"latam", place:"Mexico", country:"Mexique", lat:19.4385, lng:-99.1420,
     title:"El Plantón", date:"Décembre 2021", where:"Campement de la communauté Triqui, Mexico",
-    img:"contracolonia/mx-01.jpg", thumbs:["contracolonia/mx-04.jpg","reportages/mx-06.jpg"],
+    img:"contracolonia/mx-01.jpg", thumbs:["contracolonia/mx-04.jpg","contracolonia/mx-05.jpg","contracolonia/mx-06.jpg"],
     text:"D’après Fernand Léger, fresque réalisée avec la communauté Triqui, déplacée de son territoire et en lutte pour y retourner." },
   { proj:"con", zone:"latam", place:"Yucatán", country:"Mexique", lat:20.97, lng:-89.62,
     title:"Fresque du Yucatán", date:"2022", where:"Yucatán, Mexique",
-    img:"contracolonia/yu-02.jpg", thumbs:["contracolonia/yu-03.jpg"],
+    img:"contracolonia/yu-01.jpg", thumbs:["contracolonia/yu-08.jpg","contracolonia/yu-09.jpg","contracolonia/yu-03.jpg","contracolonia/yu-04.jpg","contracolonia/yu-07.jpg"],
     text:"Rencontre avec les communautés mayas du Yucatán et réalisation d’une fresque collective." },
   { proj:"con", zone:"latam", place:"Chichicastenango", country:"Guatemala", lat:14.9431, lng:-91.1103,
     title:"El Chichicastenango", date:"Janvier 2022", where:"Mairie de Chichicastenango",
-    img:"cc/chichi.jpg", thumbs:["reportages/ch-07.jpg","contracolonia/ch-02.jpg"],
+    img:"cc/chichi.jpg", thumbs:["contracolonia/ch-07.jpg","contracolonia/ch-06.jpg","contracolonia/ch-02.jpg","contracolonia/ch-03.jpg"],
     text:"D’après Guernica de Picasso, fresque peinte avec les habitants en mémoire des victimes du génocide maya." },
   { proj:"con", zone:"latam", place:"Saraguro", country:"Équateur", lat:-3.6220, lng:-79.2373,
     title:"Fresque de Saraguro", date:"2022", where:"Fondation Machi Pierre, Saraguro",
-    img:"contracolonia/sa-02.jpg", thumbs:[],
+    img:"contracolonia/sa-05.jpg", thumbs:["contracolonia/sa-03.jpg","contracolonia/sa-01.jpg","contracolonia/sa-02.jpg","contracolonia/sa-04.jpg"],
     text:"Résidence de recherche et de documentation auprès de la communauté Saraguro." },
   { proj:"con", zone:"latam", place:"Choquecancha", country:"Pérou", lat:-13.10, lng:-72.08,
     title:"Fresque de Choquecancha", date:"Février 2022", where:"Choquecancha, vallée de Lares",
-    img:"contracolonia/cq-01.jpg", thumbs:["contracolonia/cq-04.jpg","contracolonia/cq-06.jpg"],
+    img:"contracolonia/cq-01.jpg", thumbs:["contracolonia/cq-07.jpg","contracolonia/cq-02.jpg","contracolonia/cq-06.jpg","contracolonia/cq-04.jpg"],
     text:"Peinte avec la communauté en lutte contre un projet d’extraction minière sur sa montagne." },
   { proj:"con", zone:"latam", place:"Salta", country:"Argentine", lat:-24.7821, lng:-65.4232,
     title:"Fresque de Salta", date:"Février 2022", where:"Communauté Wichí, Salta",
-    img:"contracolonia/sl-01.jpg", thumbs:["reportages/salta-entree.jpg"],
+    img:"contracolonia/sl-01.jpg", thumbs:["contracolonia/sl-05.jpg","contracolonia/sl-02.jpg","contracolonia/sl-03.jpg","contracolonia/sl-04.jpg"],
     text:"Fresque réalisée avec la communauté Wichí, qui dénonce l’oubli de l’État." },
 
 ];
@@ -173,18 +179,17 @@ function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt
 
 function popupHtml(s){
   const p = PROJECTS[s.proj];
-  const thumbs = s.thumbs.length
-    ? '<div class="thumbs">' + s.thumbs.map(t => `<img src="${IMG}${t}" alt="" loading="lazy" data-full="${IMG}${t}">`).join("") + "</div>"
-    : "";
+  const photos = [s.img].concat(s.thumbs);
+  const gal = '<div class="gal"><div class="gtrack">' + photos.map((t, i) => `<img src="${IMG}${t}" alt="${esc(s.title)}${i ? " – photo " + (i + 1) : ""}" ${i ? 'loading="lazy"' : ""}>`).join("") + "</div>" +
+    (photos.length > 1 ? '<div class="dots">' + photos.map((t, i) => `<i class="${i ? "" : "on"}"></i>`).join("") + "</div>" : "") + "</div>";
   return `<div class="pop">
-    <img class="main" src="${IMG}${s.img}" alt="${esc(s.title)}" loading="lazy">
+    ${gal}
     <div class="body">
       <span class="tag" style="background:${p.hex}">Projet ${esc(p.name)}</span>
       <div class="loc">${esc(s.place)}, ${esc(s.country)}</div>
       <h3>${esc(s.title)}</h3>
       <div class="meta">${esc(s.date)} · ${esc(s.where)}</div>
       <p>${esc(s.text)}</p>
-      ${thumbs}
       <a class="more" href="${p.url}" target="_blank" rel="noopener">Voir le projet →</a>
     </div></div>`;
 }
@@ -197,10 +202,15 @@ SPOTS.forEach((s, i) => {
   s.marker.on("popupopen", e => {
     highlight(s.id);
     const el = e.popup.getElement();
-    el.querySelectorAll(".thumbs img").forEach(t => t.addEventListener("click", () => {
-      const main = el.querySelector("img.main"); const prev = main.src;
-      main.src = t.dataset.full; t.src = prev; t.dataset.full = prev;
-    }));
+    const tr = el.querySelector(".gtrack");
+    if (tr) {
+      const dots = el.querySelectorAll(".dots i");
+      tr.addEventListener("scroll", () => {
+        const k = Math.round(tr.scrollLeft / tr.clientWidth);
+        dots.forEach((d, j) => d.classList.toggle("on", j === k));
+      }, { passive:true });
+      L.DomEvent.disableClickPropagation(tr);
+    }
   });
 });
 
