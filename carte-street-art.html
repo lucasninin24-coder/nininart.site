@@ -71,11 +71,12 @@ aside{background:var(--bg);padding:10px 40px 30px;max-width:1200px;margin:0 auto
 .empty{padding:20px 0;color:var(--muted)}
 .marker{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font:800 12px Poppins,sans-serif;display:flex;align-items:center;justify-content:center}
 .leaflet-popup-content-wrapper{border-radius:0;padding:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-.leaflet-popup-content{margin:0;width:230px!important}
+/* La fiche ne dépasse jamais la carte : --pw et --ph sont calculés d'après la taille réelle de la carte */
+.leaflet-popup-content{margin:0;width:min(230px,var(--pw,230px))!important;max-height:var(--ph,400px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .gal{position:relative}
 .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .gtrack::-webkit-scrollbar{display:none}
-.gtrack img{flex:0 0 100%;width:100%;height:150px;object-fit:contain;display:block;background:#e7e5e3;scroll-snap-align:center;cursor:zoom-in}
+.gtrack img{flex:0 0 100%;width:100%;height:clamp(70px,calc(var(--ph,400px)*.42),150px);object-fit:contain;display:block;background:#e7e5e3;scroll-snap-align:center;cursor:zoom-in}
 .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.4)}
 .dots i.on{background:#fff}
@@ -87,6 +88,11 @@ aside{background:var(--bg);padding:10px 40px 30px;max-width:1200px;margin:0 auto
 .pop .more{display:inline-block;margin-top:8px;font-weight:600;font-size:12px}
 .thumbs{display:flex;gap:4px;margin-top:10px}
 .thumbs img{width:56px;height:56px;object-fit:cover;cursor:pointer}
+#map.petite .pop p{display:none}
+#map.petite .pop .body{padding:7px 10px 8px}
+#map.petite .pop .loc{margin-top:4px;font-size:11px}
+#map.petite .pop h3{font-size:13px}
+#map.petite .pop .meta{font-size:11px;line-height:1.3;margin:2px 0 0}
 footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
 @media (max-width:860px){
   header{padding:20px 16px 12px}
@@ -258,6 +264,15 @@ let zone = "all";
 
 const map = L.map("map", { zoomControl:true, scrollWheelZoom:true, worldCopyJump:true, attributionControl:false, minZoom:2, maxZoom:16 });
 map.getContainer().style.background = "#dfe7ec";
+/* Taille maximale des fiches : celle de la carte, moins la pointe, le point et une petite marge */
+function fitPopups(){
+  const el = map.getContainer(), h = el.clientHeight - 56, w = el.clientWidth - 24;
+  el.style.setProperty("--ph", Math.max(120, h) + "px");
+  el.style.setProperty("--pw", Math.max(140, w) + "px");
+  el.classList.toggle("petite", h < 360);
+}
+fitPopups();
+map.on("resize", () => { fitPopups(); SPOTS.forEach(s => { if (s.marker && s.marker.isPopupOpen()) s.marker.getPopup().update(); }); });
 /* Fond dessiné (contours des pays, intégré au site) : s'affiche toujours, même sans connexion aux tuiles */
 fetch("/img/pays.json").then(r => r.json()).then(g => {
   L.geoJSON(g, { interactive:false, style:{ color:"#ffffff", weight:1, fillColor:"#f0f0f0", fillOpacity:1 } }).addTo(map).bringToBack();
@@ -309,7 +324,7 @@ SPOTS.forEach((s, i) => {
   s.id = i;
   if (s.lat == null) return;
   const icon = L.divIcon({ className:"", html:`<div class="marker" style="background:${PROJECTS[s.proj].hex}"></div>`, iconSize:[22,22], iconAnchor:[11,11], popupAnchor:[0,-11] });
-  s.marker = L.marker([s.lat, s.lng], { icon, title:s.title }).bindPopup(popupHtml(s), { maxWidth:300, autoPanPadding:[30,30] });
+  s.marker = L.marker([s.lat, s.lng], { icon, title:s.title }).bindPopup(popupHtml(s), { maxWidth:300, autoPanPadding:[8,8] });
   s.marker.on("popupopen", e => {
     highlight(s.id);
     const el = e.popup.getElement();
@@ -392,7 +407,7 @@ document.querySelectorAll(".chip.zone").forEach(b => b.addEventListener("click",
   refresh(true);
 }));
 
-window.addEventListener("load", () => { map.invalidateSize(); refresh(true); });
+window.addEventListener("load", () => { map.invalidateSize(); fitPopups(); refresh(true); });
 refresh(true);
 </script>
 </body>
