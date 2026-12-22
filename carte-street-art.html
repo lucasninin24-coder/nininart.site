@@ -140,7 +140,7 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
  <div class="row">
   <span class="label">Zone</span>
   <button class="chip zone" data-zone="all" aria-pressed="true">Tout</button>
-  <button class="chip zone" data-zone="paris" aria-pressed="false">Paris</button>
+  <button class="chip zone" data-zone="france" aria-pressed="false">France</button>
   <button class="chip zone" data-zone="latam" aria-pressed="false">Amérique latine</button>
  </div>
 </div>
@@ -165,20 +165,37 @@ const PROJECTS = {
 // Lieux regroupés par ville. Pour ajouter une fresque ou un collage : ajouter une entrée ici.
 const SPOTS = [
   // ---------- CEREMONIA (Paris) ----------
-  { proj:"cer", zone:"paris", place:"Paris", country:"France", lat:48.8526, lng:2.4083,
+  { proj:"cer", zone:"france", place:"Paris", country:"France", lat:48.8526, lng:2.4083,
     title:"Kulla Raymi – Le Réveil", date:"Septembre 2026", where:"Centre Wangari, Paris 20e",
     img:"ceremonia/s-mur.jpg", thumbs:["ceremonia/s-01.jpg","ceremonia/s-02.jpg","ceremonia/s-03.jpg","ceremonia/s-04.jpg","ceremonia/s-05.jpg"],
     text:"À l’entrée du printemps austral, quand le jour et la nuit se partagent le temps, la fresque accueille le réveil de la terre." },
-  { proj:"cer", zone:"paris", place:"Paris", country:"France", lat:48.8330, lng:2.3305,
+  { proj:"cer", zone:"france", place:"Paris", country:"France", lat:48.8330, lng:2.3305,
     title:"La Mémoire", date:"12 octobre 2026", where:"Street Art Denfert – Exposition des 150, Paris 14e",
     img:"ceremonia/o-06.jpg", thumbs:["ceremonia/o-mur.jpg","ceremonia/o-01.jpg","ceremonia/o-02.jpg","ceremonia/o-03.jpg","ceremonia/o-04.jpg","ceremonia/o-05.jpg"],
     text:"Journée de la résistance indigène : ouvrir les fenêtres pour laisser circuler la vérité sur l’histoire des Amériques." },
-  { proj:"cer", zone:"paris", place:"Paris", country:"France", lat:48.8217, lng:2.3716,
+  { proj:"cer", zone:"france", place:"Paris", country:"France", lat:48.8217, lng:2.3716,
     title:"Aya Marqay Killa – Offrandes numériques", date:"Novembre 2026", where:"Spot 13, Paris 13e",
     img:"ceremonia/n-mur.jpg", thumbs:["ceremonia/n-01.jpg","ceremonia/n-02.jpg","ceremonia/n-03.jpg","ceremonia/n-04.jpg","ceremonia/n-05.jpg","ceremonia/n-06.jpg"],
     text:"Dans les Andes, des bougies guident les âmes qui rentrent. Ici, ce sont nos écrans qui s’allument, et nos offrandes deviennent des likes." },
 
-  // ---------- CRÉATURES (vide pour l'instant : œuvres de rue à ajouter ici avec proj:"cre")
+  // ---------- CRÉATURES ----------
+  { proj:"cre", zone:"france", place:"Paris", country:"France", lat:48.8456, lng:2.3156,
+    title:"Le Jeu", date:"2023", where:"Hôpital Necker, couloirs du sous-sol, Paris 15e",
+    img:"creatures/le-jeu.jpg", thumbs:[],
+    text:"Fresque murale réalisée à l’hôpital Necker dans le cadre de la réhabilitation des couloirs du sous-sol." },
+  { proj:"cre", zone:"france", place:"Paris", country:"France", lat:48.8890, lng:2.3400,
+    title:"S’envoler", date:"2024", where:"Collage de rue, acrylique sur papier, Paris 18e",
+    img:"creatures/senvoler.jpg", thumbs:[],
+    text:"Collage de rue peint à l’acrylique sur papier, posé dans les rues du 18e arrondissement." },
+  { proj:"cre", zone:"france", place:"Paris", country:"France", lat:48.8845, lng:2.3495,
+    title:"Disparaître", date:"2024", where:"Collage de rue, acrylique sur papier, Paris 18e",
+    img:"creatures/disparaitre.jpg", thumbs:[],
+    text:"Collage de rue peint à l’acrylique sur papier, posé dans les rues du 18e arrondissement." },
+  { proj:"cre", zone:"france", place:"Massy", country:"France", lat:48.7309, lng:2.2713,
+    title:"Réécrire la Peinture", date:"2024", where:"Bailleur social Toit et Joie, Massy (Essonne)",
+    img:"creatures/massy-1.jpg", thumbs:["creatures/massy-2.jpg","creatures/massy-3.jpg"],
+    text:"Série de huit peintures réalisées dans les cages d’escalier des immeubles du bailleur social Toit et Joie." },
+
   // ---------- CONTRACOLONIA (fresques co-créées) ----------
   { proj:"con", zone:"latam", place:"Mexico", country:"Mexique", lat:19.4385, lng:-99.1420,
     title:"El Plantón", date:"Décembre 2021", where:"Campement de la communauté Triqui, Mexico",
@@ -318,7 +335,7 @@ function renderList(){
     el.addEventListener("click", e => {
       if (e.target.closest("a,.car")) return;
       document.getElementById("map").scrollIntoView({ behavior:"smooth", block:"start" });
-      map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), s.zone === "paris" ? 14 : 7), { duration:.8 });
+      map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), s.country === "France" ? 13 : 7), { duration:.8 });
       setTimeout(() => s.marker.openPopup(), 850);
     });
   });
