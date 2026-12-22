@@ -47,10 +47,13 @@ aside{background:var(--bg);padding:10px 40px 30px;max-width:1200px;margin:0 auto
 .work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
 .work.has-map{cursor:pointer}
 .work.active{background:#e7e5e3;outline:10px solid #e7e5e3}
-.work .big{width:100%;height:auto;max-height:75vh;object-fit:contain;background:#e7e5e3;display:block;cursor:zoom-in}
-.work .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.work .th{position:relative;display:block}
-.work .th b{position:absolute;inset:0;background:rgba(0,0,0,.5);color:#fff;font:800 16px Poppins,sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.work .car{position:relative}
+.work .ct{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:#e7e5e3}
+.work .ct::-webkit-scrollbar{display:none}
+.work .ct img{flex:0 0 100%;width:100%;height:auto;max-height:75vh;object-fit:contain;display:block;scroll-snap-align:center;cursor:zoom-in}
+.work .ar{position:absolute;top:50%;margin-top:-20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);color:#1e1e1e;font:400 26px/1 Poppins,sans-serif;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.work .ar.l{left:8px}.work .ar.r{right:8px}
+.work .cn{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 8px;border-radius:999px;pointer-events:none}
 .work .info{padding-top:4px}
 .work .tg img{width:100%;aspect-ratio:1;object-fit:contain;background:#e7e5e3;cursor:zoom-in;display:block}
 .work h3{font-weight:800;font-size:19px;line-height:1.2}
@@ -187,7 +190,7 @@ const SPOTS = [
     text:"Rencontre avec les communautés mayas du Yucatán et réalisation d’une fresque collective." },
   { proj:"con", zone:"latam", place:"Chichicastenango", country:"Guatemala", lat:14.9431, lng:-91.1103,
     title:"El Chichicastenango", date:"Janvier 2022", where:"Mairie de Chichicastenango",
-    img:"contracolonia/ch-07.jpg", thumbs:["cc/fresque5.jpg","contracolonia/ch-06.jpg"],
+    img:"contracolonia/ch-07.jpg", thumbs:["cc/fresque5.jpg"],
     text:"D’après Guernica de Picasso, fresque peinte avec les habitants en mémoire des victimes du génocide maya." },
   { proj:"con", zone:"latam", place:"Saraguro", country:"Équateur", lat:-3.6220, lng:-79.2373,
     title:"Fresque de Saraguro", noList:true, date:"2022", where:"Fondation Machi Pierre, Saraguro",
@@ -293,10 +296,7 @@ function renderList(){
       const lieu = s.place ? esc(s.place) + ", " + esc(s.country) : "";
       const meta = [s.date, s.where].filter(Boolean).map(esc).join(" · ");
       return `<article class="work${s.marker ? " has-map" : ""}" data-id="${s.id}">
-        <div class="left">
-          <img class="big" src="${IMG}${s.img}" alt="${esc(s.title)}" loading="lazy">
-          ${th.length ? '<div class="tg">' + th.slice(0, 4).map((t, j) => `<span class="th"><img src="${IMG}${t}" alt="" loading="lazy" data-k="${j + 1}">${(j === 3 && th.length > 4) ? '<b>+' + (th.length - 4) + '</b>' : ""}</span>`).join("") + "</div>" : ""}
-        </div>
+        <div class="left"><div class="car"><div class="ct">${[s.img].concat(s.thumbs).map((t, j) => `<img src="${IMG}${t}" alt="${esc(s.title)}${j ? " – photo " + (j + 1) : ""}" ${j ? 'loading="lazy"' : ""} data-k="${j}">`).join("")}</div>${th.length ? '<button class="ar l" aria-label="Photo précédente">‹</button><button class="ar r" aria-label="Photo suivante">›</button><span class="cn">1 / ' + (th.length + 1) + "</span>" : ""}</div></div>
         <div class="info">
           <h3>${esc(s.title)}</h3>
           <div class="meta">${lieu ? "<strong>" + lieu + "</strong> · " : ""}${meta}</div>
@@ -308,12 +308,15 @@ function renderList(){
   });
   list.innerHTML = html || '<div class="empty">Aucune œuvre pour ce filtre pour le moment.</div>';
   list.querySelectorAll(".work").forEach(el => {
-    const s = SPOTS[+el.dataset.id], big = el.querySelector(".big");
-    big.addEventListener("click", e => { e.stopPropagation(); LB.open(photosOf(s), 0); });
-    el.querySelectorAll(".tg img").forEach(t => t.addEventListener("click", e => { e.stopPropagation(); LB.open(photosOf(s), +t.dataset.k); }));
+    const s = SPOTS[+el.dataset.id];
+    const ct = el.querySelector(".ct"), cn = el.querySelector(".cn");
+    ct.querySelectorAll("img").forEach(im => im.addEventListener("click", e => { e.stopPropagation(); LB.open(photosOf(s), +im.dataset.k); }));
+    const step = d => ct.scrollBy({ left:d * ct.clientWidth, behavior:"smooth" });
+    el.querySelectorAll(".ar").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); step(b.classList.contains("l") ? -1 : 1); }));
+    ct.addEventListener("scroll", () => { if (cn) cn.textContent = (Math.round(ct.scrollLeft / ct.clientWidth) + 1) + " / " + (s.thumbs.length + 1); }, { passive:true });
     if (!s.marker) return;
     el.addEventListener("click", e => {
-      if (e.target.closest("a,.tg")) return;
+      if (e.target.closest("a,.car")) return;
       document.getElementById("map").scrollIntoView({ behavior:"smooth", block:"start" });
       map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), s.zone === "paris" ? 14 : 7), { duration:.8 });
       setTimeout(() => s.marker.openPopup(), 850);
