@@ -111,7 +111,7 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
 <body>
 <header>
   <div class="brand">
-    <h1><a href="https://nininart.com" style="text-decoration:none">Ninin</a></h1>
+    <h1>Ninin</h1>
     <p>Peinture dans l’espace public</p>
   </div>
 </header>
@@ -125,7 +125,7 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
     <p>Son travail explore les origines ancestrales de l’Amérique latine et interroge la manière dont ces héritages façonnent les luttes historiques et contemporaines des peuples.</p>
     <p>Au contact des peuples autochtones rencontrés lors de divers projets (au Mexique, au Guatemala, en Équateur, au Pérou, Bolivie et en Argentine), il a pris conscience de l’existence de formes d’organisations sociales différentes, fondées sur des traditions ancestrales, plus respectueuses des êtres humains et de la nature.</p>
     <p>Sa démarche, à la fois introspective et collective, invite le spectateur à repenser les notions de territoire, d’identité et de résistance face aux enjeux contemporains.</p>
-    <p class="coord"><a href="mailto:lucas@nininart.com">lucas@nininart.com</a> · <a href="https://nininart.com">nininart.com</a> · <a href="https://www.instagram.com/ninin_art">@ninin_art</a></p>
+    <p class="coord"><a href="mailto:lucas@nininart.com">lucas@nininart.com</a> · nininart.com · @ninin_art</p>
   </div>
 </section>
 
@@ -301,7 +301,6 @@ function popupHtml(s){
       <h3>${esc(s.title)}</h3>
       <div class="meta">${esc(s.date)} · ${esc(s.where)}</div>
       <p>${esc(s.text)}</p>
-      <a class="more" href="${p.url}" target="_blank" rel="noopener">Voir le projet →</a>
     </div></div>`;
 }
 
@@ -347,7 +346,6 @@ function renderList(){
           <h3>${esc(s.title)}</h3>
           <div class="meta">${lieu ? "<strong>" + lieu + "</strong> · " : ""}${meta}</div>
           ${s.text ? "<p>" + esc(s.text) + "</p>" : ""}
-          <a class="more" href="${p.url}" target="_blank" rel="noopener">${k === "cre" ? "Voir dans la boutique" : "Voir le projet"} →</a>
         </div></article>`;
     }).join("");
     html += "</section>";
