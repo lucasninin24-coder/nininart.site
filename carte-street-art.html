@@ -13,7 +13,7 @@
 <style>
 :root{
   --bg:#f0f0f0; --ink:#1e1e1e; --muted:#6b6b6b; --line:#d9d6d6; --card:#ffffff;
-  --cer:#b0412e; --chr:#2f5d8a; --con:#c58a1f;
+  --cer:#b0412e; --cre:#2f7d6a; --chr:#2f5d8a; --con:#c58a1f;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%}
@@ -28,37 +28,43 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
 .bar .label{font-size:12px;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
 .chip{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font:600 13px Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .chip .dot{width:10px;height:10px;border-radius:50%}
-.chip[aria-pressed="false"]{opacity:.35}
-.chip.zone[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.chip[aria-pressed="false"]{opacity:.45}
+.chip.zone[aria-pressed="true"],.chip.ser[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .sep{width:1px;height:22px;background:var(--line);margin:0 8px}
-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:0;height:calc(100vh - 150px);min-height:520px;border-top:1px solid var(--line)}
-#map{height:100%;background:#e6e4e1}
-aside{overflow-y:auto;border-left:1px solid var(--line);background:var(--bg)}
-.place{padding:18px 22px 6px}
-.place h2{font-weight:800;font-size:18px;text-transform:uppercase;letter-spacing:-.01em}
-.place .country{font-size:12px;color:var(--muted)}
-.item{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:10px 22px;cursor:pointer;border-bottom:1px solid transparent}
-.item:hover,.item.active{background:#e7e5e3}
-.item img{width:64px;height:64px;object-fit:cover;background:#ddd}
-.item h3{font-weight:600;font-size:14px;line-height:1.25}
-.item .meta{font-size:12px;color:var(--muted)}
-.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff;margin-top:4px}
+main{display:block;border-top:1px solid var(--line)}
+#map{height:calc(100vh - 170px);min-height:460px;background:#e6e4e1}
+aside{background:var(--bg);padding:10px 40px 30px;max-width:1200px;margin:0 auto}
+.serie{margin-top:26px}
+.serie h2{font-weight:800;font-size:22px;text-transform:uppercase;letter-spacing:-.01em;display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.serie h2 i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.work{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.work.has-map{cursor:pointer}
+.work.active{background:#e7e5e3;outline:10px solid #e7e5e3}
+.work .big{width:100%;aspect-ratio:4/3;object-fit:cover;background:#ddd;display:block}
+.work .tg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.work .tg img{width:100%;aspect-ratio:1;object-fit:cover;background:#ddd;cursor:pointer;display:block}
+.work h3{font-weight:800;font-size:19px;line-height:1.2}
+.work .meta{font-size:12px;color:var(--muted);margin:5px 0 8px}
+.work p{font-size:14px}
+.work .more{display:inline-block;margin-top:8px;font-weight:600;font-size:13px}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;color:#fff}
+.empty{padding:20px 0;color:var(--muted)}
 .marker{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35);color:#fff;font:800 12px Poppins,sans-serif;display:flex;align-items:center;justify-content:center}
 .leaflet-popup-content-wrapper{border-radius:0;padding:0;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-.leaflet-popup-content{margin:0;width:300px!important}
+.leaflet-popup-content{margin:0;width:230px!important}
 .gal{position:relative}
 .gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .gtrack::-webkit-scrollbar{display:none}
-.gtrack img{flex:0 0 100%;width:100%;height:220px;object-fit:cover;display:block;background:#ddd;scroll-snap-align:center}
+.gtrack img{flex:0 0 100%;width:100%;height:150px;object-fit:cover;display:block;background:#ddd;scroll-snap-align:center}
 .dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:5px;pointer-events:none}
 .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.4)}
 .dots i.on{background:#fff}
-.pop .body{padding:14px 16px 16px}
-.pop h3{font-weight:800;font-size:17px;line-height:1.2}
+.pop .body{padding:10px 12px 12px}
+.pop h3{font-weight:800;font-size:14px;line-height:1.2}
 .pop .loc{font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 2px}
 .pop .meta{font-size:12px;color:var(--muted);margin:4px 0 8px}
-.pop p{font-size:13px}
-.pop .more{display:inline-block;margin-top:10px;font-weight:600;font-size:13px}
+.pop p{font-size:12px;line-height:1.35}
+.pop .more{display:inline-block;margin-top:8px;font-weight:600;font-size:12px}
 .thumbs{display:flex;gap:4px;margin-top:10px}
 .thumbs img{width:56px;height:56px;object-fit:cover;cursor:pointer}
 footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
@@ -67,9 +73,10 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
   .brand h1{font-size:34px}
   .contact{text-align:left}
   .bar{padding:0 16px 12px}
-  main{grid-template-columns:1fr;height:auto}
-  #map{height:62vh}
-  aside{border-left:0;border-top:1px solid var(--line)}
+  #map{height:42vh;min-height:280px}
+  aside{padding:6px 16px 24px}
+  .work{grid-template-columns:1fr;gap:12px}
+  .work .tg{margin-bottom:0}
   footer{padding:14px 16px}
 }
 .lbl{font:800 11px Poppins,sans-serif;letter-spacing:.2em;color:#9a948f;text-align:center;white-space:nowrap}
@@ -89,9 +96,11 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
 </header>
 
 <div class="bar">
-  <span class="label">Projets</span>
-  <button class="chip proj" data-proj="cer" aria-pressed="true"><span class="dot" style="background:var(--cer)"></span>CEREMONIA</button>
-  <button class="chip proj" data-proj="con" aria-pressed="true"><span class="dot" style="background:var(--con)"></span>Contracolonia</button>
+  <span class="label">Série</span>
+  <button class="chip ser" data-ser="all" aria-pressed="true">Tout</button>
+  <button class="chip ser" data-ser="cer" aria-pressed="false"><span class="dot" style="background:var(--cer)"></span>CEREMONIA</button>
+  <button class="chip ser" data-ser="cre" aria-pressed="false"><span class="dot" style="background:var(--cre)"></span>Créatures</button>
+  <button class="chip ser" data-ser="con" aria-pressed="false"><span class="dot" style="background:var(--con)"></span>Contracolonia</button>
   <span class="sep"></span>
   <span class="label">Zone</span>
   <button class="chip zone" data-zone="all" aria-pressed="true">Tout</button>
@@ -101,8 +110,8 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
 
 <main>
   <div id="map" aria-label="Carte des fresques et projets"></div>
-  <aside id="list" aria-label="Lieux"></aside>
-</main>
+  </main>
+<aside id="list" aria-label="Œuvres par série"></aside>
 
 <footer>© Lucas Ninin – Images : Ninin.</footer>
 
@@ -111,6 +120,7 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
 const IMG = "/img/";
 const PROJECTS = {
   cer: { name: "CEREMONIA", years: "2026 – 2027", color: "var(--cer)", hex: "#b0412e", url: "https://nininart.com/ceremonia.html" },
+  cre: { name: "Créatures", years: "", color: "var(--cre)", hex: "#2f7d6a", url: "https://nininart.com/boutique.html" },
   con: { name: "Contracolonia", years: "2020 – 2023", color: "var(--con)", hex: "#c58a1f", url: "https://nininart.com/contracolonia.html" }
 };
 
@@ -129,6 +139,20 @@ const SPOTS = [
     title:"Aya Marqay Killa – Offrandes numériques", date:"Novembre 2026", where:"Spot 13, Paris 13e",
     img:"ceremonia/n-mur.jpg", thumbs:["ceremonia/n-01.jpg","ceremonia/n-02.jpg","ceremonia/n-03.jpg"],
     text:"Dans les Andes, des bougies guident les âmes qui rentrent. Ici, ce sont nos écrans qui s’allument, et nos offrandes deviennent des likes." },
+
+  // ---------- CRÉATURES (œuvres sans emplacement sur la carte pour l'instant ; ajouter lat/lng pour les placer) ----------
+  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
+    title:"Sortir", date:"", where:"Peinture à l’huile sur bois toilé · 15 × 15 cm",
+    img:"oeuvres/sortir.jpg", thumbs:[], text:"" },
+  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
+    title:"Symbiose I", date:"", where:"Peinture à l’huile sur bois toilé · 22 × 42 cm",
+    img:"oeuvres/symbiose-i.jpg", thumbs:[], text:"" },
+  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
+    title:"Symbiose II", date:"", where:"Peinture à l’huile sur bois toilé · 15 × 20 cm",
+    img:"oeuvres/symbiose-ii.jpg", thumbs:[], text:"" },
+  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
+    title:"Contraste II", date:"", where:"Peinture à l’huile sur toile · 20 × 30 cm",
+    img:"oeuvres/contraste-ii.jpg", thumbs:[], text:"" },
 
   // ---------- CONTRACOLONIA (fresques co-créées) ----------
   { proj:"con", zone:"latam", place:"Mexico", country:"Mexique", lat:19.4385, lng:-99.1420,
@@ -158,7 +182,7 @@ const SPOTS = [
 
 ];
 
-const active = { cer:true, con:true };
+let serie = "all";
 let zone = "all";
 
 const map = L.map("map", { zoomControl:true, scrollWheelZoom:true, worldCopyJump:true, attributionControl:false, minZoom:2, maxZoom:16 });
@@ -185,7 +209,7 @@ function popupHtml(s){
   return `<div class="pop">
     ${gal}
     <div class="body">
-      <span class="tag" style="background:${p.hex}">Projet ${esc(p.name)}</span>
+      <span class="tag" style="background:${p.hex}">Série ${esc(p.name)}</span>
       <div class="loc">${esc(s.place)}, ${esc(s.country)}</div>
       <h3>${esc(s.title)}</h3>
       <div class="meta">${esc(s.date)} · ${esc(s.where)}</div>
@@ -197,6 +221,7 @@ function popupHtml(s){
 
 SPOTS.forEach((s, i) => {
   s.id = i;
+  if (s.lat == null) return;
   const icon = L.divIcon({ className:"", html:`<div class="marker" style="background:${PROJECTS[s.proj].hex}"></div>`, iconSize:[22,22], iconAnchor:[11,11], popupAnchor:[0,-11] });
   s.marker = L.marker([s.lat, s.lng], { icon, title:s.title }).bindPopup(popupHtml(s), { maxWidth:300, autoPanPadding:[30,30] });
   s.marker.on("popupopen", e => {
@@ -214,58 +239,66 @@ SPOTS.forEach((s, i) => {
   });
 });
 
-function visible(s){ return active[s.proj] && (zone === "all" || s.zone === zone); }
+function visible(s){ return (serie === "all" || s.proj === serie) && (zone === "all" || s.zone === zone); }
 
 function renderList(){
   const list = document.getElementById("list");
-  const groups = new Map();
-  SPOTS.filter(visible).forEach(s => {
-    const key = s.place + "|" + s.country;
-    if (!groups.has(key)) groups.set(key, []);
-    groups.get(key).push(s);
-  });
   let html = "";
-  for (const [key, items] of groups){
-    const [place, country] = key.split("|");
-    html += `<div class="place"><h2>${esc(place)}</h2><div class="country">${esc(country)}</div></div>`;
+  ["cer","cre","con"].forEach(k => {
+    const items = SPOTS.filter(s => s.proj === k && visible(s));
+    if (!items.length) return;
+    const p = PROJECTS[k];
+    html += `<section class="serie"><h2><i style="background:${p.hex}"></i>${esc(p.name)}</h2>`;
     html += items.map(s => {
-      const p = PROJECTS[s.proj];
-      return `<div class="item" data-id="${s.id}" tabindex="0" role="button">
-        <img src="${IMG}${s.img}" alt="" loading="lazy">
-        <div><h3>${esc(s.title)}</h3><div class="meta">${esc(s.date)}</div>
-        <span class="tag" style="background:${p.hex}">Projet ${esc(p.name)}</span></div></div>`;
+      const th = s.thumbs.slice(0, 3);
+      const lieu = s.place ? esc(s.place) + ", " + esc(s.country) : "";
+      const meta = [s.date, s.where].filter(Boolean).map(esc).join(" · ");
+      return `<article class="work${s.marker ? " has-map" : ""}" data-id="${s.id}">
+        <img class="big" src="${IMG}${s.img}" alt="${esc(s.title)}" loading="lazy">
+        <div>
+          ${th.length ? '<div class="tg">' + th.map(t => `<img src="${IMG}${t}" alt="" loading="lazy" data-full="${IMG}${t}">`).join("") + "</div>" : ""}
+          <h3>${esc(s.title)}</h3>
+          <div class="meta">${lieu ? "<strong>" + lieu + "</strong> · " : ""}${meta}</div>
+          ${s.text ? "<p>" + esc(s.text) + "</p>" : ""}
+          <a class="more" href="${p.url}" target="_blank" rel="noopener">${k === "cre" ? "Voir dans la boutique" : "Voir le projet"} →</a>
+        </div></article>`;
     }).join("");
-  }
-  list.innerHTML = html || '<div class="place"><div class="country">Aucun lieu pour ce filtre.</div></div>';
-  list.querySelectorAll(".item").forEach(el => {
-    const open = () => {
-      const s = SPOTS[+el.dataset.id];
+    html += "</section>";
+  });
+  list.innerHTML = html || '<div class="empty">Aucune œuvre pour ce filtre.</div>';
+  list.querySelectorAll(".work").forEach(el => {
+    const s = SPOTS[+el.dataset.id], big = el.querySelector(".big");
+    el.querySelectorAll(".tg img").forEach(t => t.addEventListener("click", e => {
+      e.stopPropagation();
+      const old = big.getAttribute("src"); big.src = t.dataset.full; t.src = old; t.dataset.full = old;
+    }));
+    if (!s.marker) return;
+    el.addEventListener("click", e => {
+      if (e.target.closest("a,.tg")) return;
+      document.getElementById("map").scrollIntoView({ behavior:"smooth", block:"start" });
       map.flyTo([s.lat, s.lng], Math.max(map.getZoom(), s.zone === "paris" ? 14 : 7), { duration:.8 });
       setTimeout(() => s.marker.openPopup(), 850);
-    };
-    el.addEventListener("click", open);
-    el.addEventListener("keydown", e => { if (e.key === "Enter") open(); });
+    });
   });
 }
 
 function highlight(id){
-  document.querySelectorAll(".item").forEach(el => el.classList.toggle("active", +el.dataset.id === id));
-  const el = document.querySelector(`.item[data-id="${id}"]`);
-  if (el) el.scrollIntoView({ block:"nearest", behavior:"smooth" });
+  document.querySelectorAll(".work").forEach(el => el.classList.toggle("active", +el.dataset.id === id));
 }
 
 function refresh(fit){
-  SPOTS.forEach(s => visible(s) ? s.marker.addTo(map) : s.marker.remove());
+  SPOTS.forEach(s => { if (s.marker) visible(s) ? s.marker.addTo(map) : s.marker.remove(); });
   renderList();
   if (fit){
-    const pts = SPOTS.filter(visible).map(s => [s.lat, s.lng]);
-    if (pts.length) map.fitBounds(pts, { padding:[50,50], maxZoom:13 });
+    const pts = SPOTS.filter(s => visible(s) && s.marker).map(s => [s.lat, s.lng]);
+    if (pts.length === 1) map.setView(pts[0], 9); else if (pts.length) map.fitBounds(pts, { padding:[50,50], maxZoom:13 });
   }
 }
 
-document.querySelectorAll(".chip.proj").forEach(b => b.addEventListener("click", () => {
-  const k = b.dataset.proj; active[k] = !active[k];
-  b.setAttribute("aria-pressed", active[k]); refresh(true);
+document.querySelectorAll(".chip.ser").forEach(b => b.addEventListener("click", () => {
+  serie = b.dataset.ser;
+  document.querySelectorAll(".chip.ser").forEach(x => x.setAttribute("aria-pressed", x === b));
+  refresh(true);
 }));
 document.querySelectorAll(".chip.zone").forEach(b => b.addEventListener("click", () => {
   zone = b.dataset.zone;
