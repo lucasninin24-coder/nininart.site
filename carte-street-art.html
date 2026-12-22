@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Carte des fresques et œuvres dans l’espace public de Lucas Ninin : projets CEREMONIA et Contracolonia.">
-<title>Ninin – Peinture urbaine</title>
+<title>Ninin – Peinture dans l’espace public</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
@@ -24,6 +24,12 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
 .brand p{font-weight:600;font-size:15px;margin-top:10px}
 .contact{text-align:right;font-size:13px;color:var(--muted)}
 .contact a{text-decoration:none}
+.bio{display:grid;grid-template-columns:150px minmax(0,760px);gap:28px;padding:6px 40px 26px;align-items:start}
+.bio .ph img{width:150px;height:190px;object-fit:cover;display:block;background:#ddd}
+.bio figcaption{font-size:10px;color:var(--muted);margin-top:4px}
+.bio h2{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.bio p{font-size:14px;margin-bottom:8px}
+.bio .coord{font-size:13px;color:var(--muted);margin-top:12px}
 .bar{display:flex;gap:10px 28px;flex-wrap:wrap;padding:0 40px 16px;align-items:center}
 .bar .row{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;white-space:nowrap}
 .bar .label{font-size:12px;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
@@ -72,7 +78,9 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
 @media (max-width:860px){
   header{padding:20px 16px 12px}
   .brand h1{font-size:34px}
-  .contact{text-align:left}
+  .bio{grid-template-columns:96px minmax(0,1fr);gap:14px;padding:4px 16px 18px}
+  .bio .ph img{width:96px;height:122px}
+  .bio p{font-size:13px}
   .bar{padding:0 16px 12px;flex-direction:column;align-items:flex-start;gap:8px}
   .bar .row{gap:5px;max-width:100%;overflow-x:auto}
   .chip{padding:5px 10px;font-size:12px;gap:5px}
@@ -91,13 +99,22 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
 <header>
   <div class="brand">
     <h1><a href="https://nininart.com" style="text-decoration:none">Ninin</a></h1>
-    <p>Peinture urbaine – carte des fresques</p>
-  </div>
-  <div class="contact">
-    <a href="mailto:lucas@nininart.com">lucas@nininart.com</a><br>
-    <a href="https://nininart.com">nininart.com</a> · <a href="https://www.instagram.com/ninin_art">@ninin_art</a>
+    <p>Peinture dans l’espace public</p>
   </div>
 </header>
+
+<section class="bio">
+  <figure class="ph"><img src="/img/portrait.jpg" alt="Ninin peignant dans son atelier"><figcaption>Crédit photo : Marie Gibert</figcaption></figure>
+  <div class="txt">
+    <h2>Biographie et démarche artistique</h2>
+    <p>Installé à Paris depuis plus de dix ans, Ninin est un artiste argentin originaire de Córdoba. Encouragé par sa grand-mère, elle-même peintre, il s’est formé à la peinture acrylique et à l’huile sous la tutelle de l’artiste Marta Miliani, avant de quitter son pays pour un voyage qui l’a mené en France.</p>
+    <p>En 2016, il rejoint le collectif La Cale, une étape déterminante qui lui permet de consolider une démarche artistique narrative et engagée.</p>
+    <p>Son travail explore les origines ancestrales de l’Amérique latine et interroge la manière dont ces héritages façonnent les luttes historiques et contemporaines des peuples.</p>
+    <p>Au contact des peuples autochtones rencontrés lors de divers projets (au Mexique, au Guatemala, en Équateur, au Pérou, Bolivie et en Argentine), il a pris conscience de l’existence de formes d’organisations sociales différentes, fondées sur des traditions ancestrales, plus respectueuses des êtres humains et de la nature.</p>
+    <p>Sa démarche, à la fois introspective et collective, invite le spectateur à repenser les notions de territoire, d’identité et de résistance face aux enjeux contemporains.</p>
+    <p class="coord"><a href="mailto:lucas@nininart.com">lucas@nininart.com</a> · <a href="https://nininart.com">nininart.com</a> · <a href="https://www.instagram.com/ninin_art">@ninin_art</a></p>
+  </div>
+</section>
 
 <div class="bar">
  <div class="row">
