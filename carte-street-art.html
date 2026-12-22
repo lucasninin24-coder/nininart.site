@@ -24,7 +24,8 @@ header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
 .brand p{font-weight:600;font-size:15px;margin-top:10px}
 .contact{text-align:right;font-size:13px;color:var(--muted)}
 .contact a{text-decoration:none}
-.bar{display:flex;gap:8px;flex-wrap:wrap;padding:0 40px 16px;align-items:center}
+.bar{display:flex;gap:10px 28px;flex-wrap:wrap;padding:0 40px 16px;align-items:center}
+.bar .row{display:flex;gap:8px;align-items:center;flex-wrap:nowrap;white-space:nowrap}
 .bar .label{font-size:12px;color:var(--muted);margin-right:4px;text-transform:uppercase;letter-spacing:.04em}
 .chip{border:1px solid var(--ink);background:transparent;border-radius:999px;padding:6px 14px;font:600 13px Poppins,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
 .chip .dot{width:10px;height:10px;border-radius:50%}
@@ -72,7 +73,10 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
   header{padding:20px 16px 12px}
   .brand h1{font-size:34px}
   .contact{text-align:left}
-  .bar{padding:0 16px 12px}
+  .bar{padding:0 16px 12px;flex-direction:column;align-items:flex-start;gap:8px}
+  .bar .row{gap:5px;max-width:100%;overflow-x:auto}
+  .chip{padding:5px 10px;font-size:12px;gap:5px}
+  .bar .label{margin-right:0}
   #map{height:42vh;min-height:280px}
   aside{padding:6px 16px 24px}
   .work{grid-template-columns:1fr;gap:12px}
@@ -96,16 +100,19 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
 </header>
 
 <div class="bar">
+ <div class="row">
   <span class="label">Série</span>
   <button class="chip ser" data-ser="all" aria-pressed="true">Tout</button>
   <button class="chip ser" data-ser="cer" aria-pressed="false"><span class="dot" style="background:var(--cer)"></span>CEREMONIA</button>
   <button class="chip ser" data-ser="cre" aria-pressed="false"><span class="dot" style="background:var(--cre)"></span>Créatures</button>
   <button class="chip ser" data-ser="con" aria-pressed="false"><span class="dot" style="background:var(--con)"></span>Contracolonia</button>
-  <span class="sep"></span>
+  </div>
+ <div class="row">
   <span class="label">Zone</span>
   <button class="chip zone" data-zone="all" aria-pressed="true">Tout</button>
   <button class="chip zone" data-zone="paris" aria-pressed="false">Paris</button>
   <button class="chip zone" data-zone="latam" aria-pressed="false">Amérique latine</button>
+ </div>
 </div>
 
 <main>
@@ -140,20 +147,7 @@ const SPOTS = [
     img:"ceremonia/n-mur.jpg", thumbs:["ceremonia/n-01.jpg","ceremonia/n-02.jpg","ceremonia/n-03.jpg"],
     text:"Dans les Andes, des bougies guident les âmes qui rentrent. Ici, ce sont nos écrans qui s’allument, et nos offrandes deviennent des likes." },
 
-  // ---------- CRÉATURES (œuvres sans emplacement sur la carte pour l'instant ; ajouter lat/lng pour les placer) ----------
-  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
-    title:"Sortir", date:"", where:"Peinture à l’huile sur bois toilé · 15 × 15 cm",
-    img:"oeuvres/sortir.jpg", thumbs:[], text:"" },
-  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
-    title:"Symbiose I", date:"", where:"Peinture à l’huile sur bois toilé · 22 × 42 cm",
-    img:"oeuvres/symbiose-i.jpg", thumbs:[], text:"" },
-  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
-    title:"Symbiose II", date:"", where:"Peinture à l’huile sur bois toilé · 15 × 20 cm",
-    img:"oeuvres/symbiose-ii.jpg", thumbs:[], text:"" },
-  { proj:"cre", zone:"", place:"", country:"", lat:null, lng:null,
-    title:"Contraste II", date:"", where:"Peinture à l’huile sur toile · 20 × 30 cm",
-    img:"oeuvres/contraste-ii.jpg", thumbs:[], text:"" },
-
+  // ---------- CRÉATURES (vide pour l'instant : œuvres de rue à ajouter ici avec proj:"cre")
   // ---------- CONTRACOLONIA (fresques co-créées) ----------
   { proj:"con", zone:"latam", place:"Mexico", country:"Mexique", lat:19.4385, lng:-99.1420,
     title:"El Plantón", date:"Décembre 2021", where:"Campement de la communauté Triqui, Mexico",
@@ -165,7 +159,7 @@ const SPOTS = [
     text:"Rencontre avec les communautés mayas du Yucatán et réalisation d’une fresque collective." },
   { proj:"con", zone:"latam", place:"Chichicastenango", country:"Guatemala", lat:14.9431, lng:-91.1103,
     title:"El Chichicastenango", date:"Janvier 2022", where:"Mairie de Chichicastenango",
-    img:"cc/chichi.jpg", thumbs:["contracolonia/ch-07.jpg","contracolonia/ch-06.jpg","contracolonia/ch-02.jpg","contracolonia/ch-03.jpg"],
+    img:"contracolonia/ch-07.jpg", thumbs:["contracolonia/ch-06.jpg","contracolonia/ch-02.jpg","contracolonia/ch-03.jpg"],
     text:"D’après Guernica de Picasso, fresque peinte avec les habitants en mémoire des victimes du génocide maya." },
   { proj:"con", zone:"latam", place:"Saraguro", country:"Équateur", lat:-3.6220, lng:-79.2373,
     title:"Fresque de Saraguro", date:"2022", where:"Fondation Machi Pierre, Saraguro",
@@ -265,7 +259,7 @@ function renderList(){
     }).join("");
     html += "</section>";
   });
-  list.innerHTML = html || '<div class="empty">Aucune œuvre pour ce filtre.</div>';
+  list.innerHTML = html || '<div class="empty">Aucune œuvre pour ce filtre pour le moment.</div>';
   list.querySelectorAll(".work").forEach(el => {
     const s = SPOTS[+el.dataset.id], big = el.querySelector(".big");
     el.querySelectorAll(".tg img").forEach(t => t.addEventListener("click", e => {
