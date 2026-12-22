@@ -48,7 +48,10 @@ aside{background:var(--bg);padding:10px 40px 30px;max-width:1200px;margin:0 auto
 .work.has-map{cursor:pointer}
 .work.active{background:#e7e5e3;outline:10px solid #e7e5e3}
 .work .big{width:100%;height:auto;max-height:75vh;object-fit:contain;background:#e7e5e3;display:block;cursor:zoom-in}
-.work .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
+.work .tg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.work .th{position:relative;display:block}
+.work .th b{position:absolute;inset:0;background:rgba(0,0,0,.5);color:#fff;font:800 16px Poppins,sans-serif;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.work .info{padding-top:4px}
 .work .tg img{width:100%;aspect-ratio:1;object-fit:contain;background:#e7e5e3;cursor:zoom-in;display:block}
 .work h3{font-weight:800;font-size:19px;line-height:1.2}
 .work .meta{font-size:12px;color:var(--muted);margin:5px 0 8px}
@@ -97,7 +100,6 @@ footer{padding:14px 40px;font-size:12px;color:var(--muted);border-top:1px solid 
   #map{height:42vh;min-height:280px}
   aside{padding:6px 16px 24px}
   .work{grid-template-columns:1fr;gap:12px}
-  .work .tg{margin-bottom:0}
   footer{padding:14px 16px}
 }
 .lbl{font:800 11px Poppins,sans-serif;letter-spacing:.2em;color:#9a948f;text-align:center;white-space:nowrap}
@@ -180,7 +182,7 @@ const SPOTS = [
     img:"contracolonia/mx-01.jpg", thumbs:["contracolonia/mx-04.jpg","contracolonia/mx-05.jpg","contracolonia/mx-06.jpg"],
     text:"D’après Fernand Léger, fresque réalisée avec la communauté Triqui, déplacée de son territoire et en lutte pour y retourner." },
   { proj:"con", zone:"latam", place:"Yucatán", country:"Mexique", lat:20.97, lng:-89.62,
-    title:"Fresque du Yucatán", date:"2022", where:"Yucatán, Mexique",
+    title:"El Grito Maya", date:"2022", where:"Yucatán, Mexique",
     img:"contracolonia/yu-01.jpg", thumbs:["contracolonia/yu-08.jpg","contracolonia/yu-09.jpg","contracolonia/yu-03.jpg","contracolonia/yu-04.jpg","contracolonia/yu-07.jpg"],
     text:"Rencontre avec les communautés mayas du Yucatán et réalisation d’une fresque collective." },
   { proj:"con", zone:"latam", place:"Chichicastenango", country:"Guatemala", lat:14.9431, lng:-91.1103,
@@ -192,11 +194,11 @@ const SPOTS = [
     img:"contracolonia/sa-05.jpg", thumbs:["contracolonia/sa-03.jpg","contracolonia/sa-01.jpg","contracolonia/sa-02.jpg","contracolonia/sa-04.jpg"],
     text:"Résidence de recherche et de documentation auprès de la communauté Saraguro." },
   { proj:"con", zone:"latam", place:"Choquecancha", country:"Pérou", lat:-13.10, lng:-72.08,
-    title:"Fresque de Choquecancha", date:"Février 2022", where:"Choquecancha, vallée de Lares",
+    title:"La Danza de la Montaña", date:"Février 2022", where:"Choquecancha, vallée de Lares",
     img:"contracolonia/cq-01.jpg", thumbs:["contracolonia/cq-07.jpg","contracolonia/cq-02.jpg","contracolonia/cq-06.jpg","contracolonia/cq-04.jpg"],
     text:"Peinte avec la communauté en lutte contre un projet d’extraction minière sur sa montagne." },
   { proj:"con", zone:"latam", place:"Salta", country:"Argentine", lat:-24.7821, lng:-65.4232,
-    title:"Fresque de Salta", date:"Février 2022", where:"Communauté Wichí, Salta",
+    title:"La Guerra del Agua", date:"Février 2022", where:"Communauté Wichí, Salta",
     img:"contracolonia/sl-01.jpg", thumbs:["contracolonia/sl-05.jpg","contracolonia/sl-02.jpg","contracolonia/sl-03.jpg","contracolonia/sl-04.jpg"],
     text:"Fresque réalisée avec la communauté Wichí, qui dénonce l’oubli de l’État." },
 
@@ -291,9 +293,11 @@ function renderList(){
       const lieu = s.place ? esc(s.place) + ", " + esc(s.country) : "";
       const meta = [s.date, s.where].filter(Boolean).map(esc).join(" · ");
       return `<article class="work${s.marker ? " has-map" : ""}" data-id="${s.id}">
-        <img class="big" src="${IMG}${s.img}" alt="${esc(s.title)}" loading="lazy">
-        <div>
-          ${th.length ? '<div class="tg">' + th.map((t, j) => `<img src="${IMG}${t}" alt="" loading="lazy" data-k="${j + 1}">`).join("") + "</div>" : ""}
+        <div class="left">
+          <img class="big" src="${IMG}${s.img}" alt="${esc(s.title)}" loading="lazy">
+          ${th.length ? '<div class="tg">' + th.slice(0, 4).map((t, j) => `<span class="th"><img src="${IMG}${t}" alt="" loading="lazy" data-k="${j + 1}">${(j === 3 && th.length > 4) ? '<b>+' + (th.length - 4) + '</b>' : ""}</span>`).join("") + "</div>" : ""}
+        </div>
+        <div class="info">
           <h3>${esc(s.title)}</h3>
           <div class="meta">${lieu ? "<strong>" + lieu + "</strong> · " : ""}${meta}</div>
           ${s.text ? "<p>" + esc(s.text) + "</p>" : ""}
