@@ -764,3 +764,5 @@ main.press:not(.press-read){padding-top:60px}
 @media(max-width:760px){.home-tag.home-bio{font-size:.8rem;line-height:1.65}}
 /* Visionneuse : photo toujours plein écran sans être coupée (portable) */
 dialog#lb img{width:94vw;height:90vh;max-width:94vw;max-height:90vh;object-fit:contain;background:transparent}
+/* Accueil portable : phrase encore plus petite */
+@media(max-width:760px){.home-tag.home-bio,.home-tag.home-bio .bio-l1{font-size:.74rem!important;line-height:1.6}}
