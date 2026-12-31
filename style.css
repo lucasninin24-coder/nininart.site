@@ -766,3 +766,5 @@ main.press:not(.press-read){padding-top:60px}
 dialog#lb img{width:94vw;height:90vh;max-width:94vw;max-height:90vh;object-fit:contain;background:transparent}
 /* Accueil portable : phrase encore plus petite */
 @media(max-width:760px){.home-tag.home-bio,.home-tag.home-bio .bio-l1{font-size:.74rem!important;line-height:1.6}}
+/* Accueil portable : phrase un peu plus grande, bloc carré (dernière ligne pleine, pas de mot seul) */
+@media(max-width:760px){.home-tag.home-bio,.home-tag.home-bio .bio-l1{font-size:.8rem!important}.home-tag.home-bio{text-align:justify;text-align-last:justify;text-wrap:balance;-webkit-text-wrap:balance;hyphens:none;-webkit-hyphens:none}.home-tag.home-bio .bio-l1{display:block;margin-bottom:.4em}}
