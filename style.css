@@ -759,3 +759,8 @@ main.press:not(.press-read){padding-top:60px}
 @media(min-width:761px){.home-tag.home-bio,.home-tag.home-bio *{hyphens:none!important;-webkit-hyphens:none!important;word-break:normal;overflow-wrap:normal}}
 /* Accueil ordinateur : photo de l'atelier (cadrée sur le visage et le geste) */
 @media(min-width:761px){.hero-photo img{object-position:50% 36%}}
+/* Accueil : phrase plus petite (ordinateur et portable) */
+@media(min-width:761px){.home-tag.home-bio{font-size:1.05rem;line-height:1.7}}
+@media(max-width:760px){.home-tag.home-bio{font-size:.8rem;line-height:1.65}}
+/* Visionneuse : photo toujours plein écran sans être coupée (portable) */
+dialog#lb img{width:94vw;height:90vh;max-width:94vw;max-height:90vh;object-fit:contain;background:transparent}
